@@ -206,6 +206,17 @@ curl -sS -X POST http://localhost:3000/api/sarvam-demo/narrate \
 
 The live routes apply bounded upload sizes, file type checks, timeouts, response limits and a server-side rate guard. The guard is in memory for each instance. A public deployment with a shared key should add a durable store or platform rate limit.
 
+### Deploy your own
+
+This repository deploys as a standard Next.js 15 application on Vercel or any Node.js 22 host.
+
+1. Import `oculusrex14/godfin-sarvam` into Vercel, or run `vercel --prod` from the project root.
+2. Set `NEXT_PUBLIC_SITE_URL` to the production origin, for example `https://your-domain.example`.
+3. Leave `SARVAM_API_KEY` unset for a credit-safe public walkthrough. The film, bill, audio and review workflows remain fully available.
+4. To enable the live API routes, add your own key and `SARVAM_DEMO_ENABLED=true` server-side, then add durable rate limiting for public traffic.
+
+The featured judge page at [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo) is live from the GODFIN production website.
+
 ## Verify
 
 ```bash
