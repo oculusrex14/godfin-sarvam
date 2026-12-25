@@ -2882,8 +2882,7 @@
   margin-top: 2px;
 }
 
-.sarvam-demo-root .sarvam-film-cta,
-.sarvam-demo-root .sarvam-film-repo {
+.sarvam-demo-root .sarvam-film-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2909,25 +2908,11 @@
   border-color: #e2ff96;
 }
 
-.sarvam-demo-root .sarvam-film-repo {
-  color: #f7fbf6;
-  background: rgba(247, 251, 246, 0.04);
-  border-color: rgba(232, 255, 243, 0.34);
-}
-
-.sarvam-demo-root .sarvam-film-repo:hover {
-  color: var(--navy);
-  background: #f7fbf6;
-  border-color: #f7fbf6;
-}
-
-.sarvam-demo-root .sarvam-film-cta:active,
-.sarvam-demo-root .sarvam-film-repo:active {
+.sarvam-demo-root .sarvam-film-cta:active {
   transform: translateY(1px);
 }
 
-.sarvam-demo-root .sarvam-film-cta:focus-visible,
-.sarvam-demo-root .sarvam-film-repo:focus-visible {
+.sarvam-demo-root .sarvam-film-cta:focus-visible {
   outline: 3px solid var(--lime);
   outline-offset: 3px;
 }

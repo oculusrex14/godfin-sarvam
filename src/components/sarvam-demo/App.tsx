@@ -428,6 +428,16 @@ export default function App({ surface = "standalone", tab: externalTab, onTabCha
                   <Icon name="scan" size={18} /> Scan a bill
                 </button>
               )}
+              {surface === "standalone" ? (
+                <a
+                  className="button secondary large"
+                  href="https://github.com/oculusrex14/godfin-sarvam"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub repository <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
               {emptyLedger ? (
                 <button className="text-button" disabled={sampleLoading} onClick={loadSampleLedger} type="button">
                   {sampleLoading ? "Loading example…" : "Load example ledger"}

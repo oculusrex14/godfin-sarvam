@@ -35,14 +35,6 @@ export default function DemoLanding() {
             <a className="sarvam-film-cta" href="/sarvam-integration">
               Try the app <span aria-hidden="true">→</span>
             </a>
-            <a
-              className="sarvam-film-repo"
-              href="https://github.com/oculusrex14/godfin-sarvam"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub repository <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </div>
       </section>
