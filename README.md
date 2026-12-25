@@ -61,7 +61,7 @@ The hosted demo uses verified Sarvam outputs bundled into the page, so visitors 
   <a href="public/video/godfin-sarvam-film.en.vtt">English captions</a>
 </p>
 
-The 50-second film shows Document AI reviewing a real-looking bill, Saaras v4 turning a payment note into a reviewed ₹4,000 UPI payment, and Mayura plus Bulbul narrating the remaining ₹14,160 balance in Hindi. It is rendered for the web at 1280 × 720, 30 fps.
+The 50-second film shows Document AI reviewing the featured GST bill, Saaras v4 turning a payment note into a reviewed ₹4,000 UPI payment, and Mayura plus Bulbul narrating the remaining ₹14,160 balance in Hindi. It is rendered for the web at 1280 × 720, 30 fps.
 
 ## Screens in action
 
