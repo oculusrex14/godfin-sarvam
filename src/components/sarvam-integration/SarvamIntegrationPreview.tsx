@@ -1,25 +1,10 @@
 "use client";
 
 import {
-  AlertCircle,
-  ArrowLeftRight,
   ArrowRight,
-  BookOpen,
-  Bot,
-  CalendarDays,
-  ChartNoAxesCombined,
-  CreditCard,
-  DollarSign,
-  FileText,
   Info,
-  LayoutDashboard,
   ReceiptText,
-  Scale,
-  Settings,
-  Shield,
   Sparkles,
-  Target,
-  Upload,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -34,48 +19,16 @@ import "@/app/sarvam-integration/sarvam-integration.css";
 export type PreviewView = "debtors" | "invoices";
 export type PreviewFlow = "scan" | "voice" | "narrate" | "summary" | null;
 
-type NavItem = {
+type PreviewNavigationItem = {
+  view: PreviewView;
   label: string;
   href: string;
   icon: LucideIcon;
-  current?: boolean;
 };
 
-const NAV_GROUPS: Array<{ label: string; items: NavItem[] }> = [
-  {
-    label: "Daily",
-    items: [
-      { label: "Dashboard", href: "https://godfin.dev/demo-app/index.html", icon: LayoutDashboard },
-      { label: "Transactions", href: "https://godfin.dev/demo-app/transactions", icon: ArrowLeftRight },
-      { label: "Review", href: "https://godfin.dev/demo-app/review", icon: AlertCircle },
-      { label: "Upload", href: "https://godfin.dev/demo-app/upload", icon: Upload },
-    ],
-  },
-  {
-    label: "Plan",
-    items: [
-      { label: "Budget", href: "https://godfin.dev/demo-app/budget", icon: Target },
-      { label: "Subscriptions", href: "https://godfin.dev/demo-app/subscriptions", icon: CreditCard },
-      { label: "Income", href: "https://godfin.dev/demo-app/income", icon: DollarSign },
-      { label: "Outlook", href: "https://godfin.dev/demo-app/outlook", icon: ChartNoAxesCombined },
-    ],
-  },
-  {
-    label: "Insights",
-    items: [
-      { label: "Reports", href: "https://godfin.dev/demo-app/reports", icon: FileText },
-      { label: "Cash Flow", href: "https://godfin.dev/demo-app/cash-flow", icon: CalendarDays },
-      { label: "Net Worth", href: "/sarvam-integration", icon: Scale, current: true },
-      { label: "Behavior Insights", href: "https://godfin.dev/demo-app/behavior-insights", icon: Sparkles },
-      { label: "Advisor", href: "https://godfin.dev/demo-app/advisor", icon: Bot },
-      { label: "Learn", href: "https://godfin.dev/demo-app/learn", icon: BookOpen },
-    ],
-  },
-];
-
-const SYSTEM_NAV: NavItem[] = [
-  { label: "Settings", href: "https://godfin.dev/demo-app/settings", icon: Settings },
-  { label: "Audit", href: "https://godfin.dev/demo-app/audit", icon: Shield },
+const PREVIEW_NAV_ITEMS: PreviewNavigationItem[] = [
+  { view: "invoices", label: "Invoice library", href: "/sarvam-integration", icon: ReceiptText },
+  { view: "debtors", label: "Debtors", href: "/sarvam-integration?view=debtors", icon: Users },
 ];
 
 function hardNavigate(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
@@ -108,44 +61,22 @@ function Brand() {
   );
 }
 
-function NavLinks({ includeSystem = false }: { includeSystem?: boolean }) {
+function NavLinks({ currentView }: { currentView: PreviewView }) {
   return (
-    <>
-      {NAV_GROUPS.map((group) => (
-        <div className="sap-nav-group" key={group.label}>
-          <div className="sap-nav-label">{group.label}</div>
-          {group.items.map(({ label, href, icon: Icon, current }) => (
-            current ? (
-              <Link
-                className="sap-nav-item"
-                href={href}
-                key={label}
-                aria-current="page"
-              >
-                <Icon size={16} aria-hidden="true" />
-                <span>{label}</span>
-              </Link>
-            ) : (
-              <a className="sap-nav-item" href={href} key={label}>
-                <Icon size={16} aria-hidden="true" />
-                <span>{label}</span>
-              </a>
-            )
-          ))}
-        </div>
+    <div className="sap-nav-group">
+      <div className="sap-nav-label">Sarvam preview</div>
+      {PREVIEW_NAV_ITEMS.map(({ view, label, href, icon: Icon }) => (
+        <a
+          aria-current={currentView === view ? "page" : undefined}
+          className="sap-nav-item"
+          href={href}
+          key={view}
+        >
+          <Icon size={16} aria-hidden="true" />
+          <span>{label}</span>
+        </a>
       ))}
-      {includeSystem ? (
-        <div className="sap-nav-group">
-          <div className="sap-nav-label">System</div>
-          {SYSTEM_NAV.map(({ label, href, icon: Icon }) => (
-            <a className="sap-nav-item" href={href} key={label}>
-              <Icon size={16} aria-hidden="true" />
-              <span>{label}</span>
-            </a>
-          ))}
-        </div>
-      ) : null}
-    </>
+    </div>
   );
 }
 
@@ -188,16 +119,8 @@ export default function SarvamIntegrationPreview({
 
         <aside className="sap-rail" aria-label="GODFIN app navigation preview">
           <Brand />
-          <nav className="sap-nav" aria-label="GODFIN app sections">
-            <NavLinks />
-          </nav>
-          <nav className="sap-system-nav" aria-label="GODFIN system sections">
-            {SYSTEM_NAV.map(({ label, href, icon: Icon }) => (
-              <a className="sap-nav-item" href={href} key={label}>
-                <Icon size={16} aria-hidden="true" />
-                <span>{label}</span>
-              </a>
-            ))}
+          <nav className="sap-nav" aria-label="Sarvam preview sections">
+            <NavLinks currentView={view} />
           </nav>
           <p className="sap-rail-foot">
             Sarvam preview
@@ -212,8 +135,8 @@ export default function SarvamIntegrationPreview({
               <summary aria-label="Open navigation menu">
                 <span className="sap-menu-lines" aria-hidden="true"><i/><i/><i/></span>
               </summary>
-              <nav aria-label="Mobile GODFIN app sections">
-                <NavLinks includeSystem />
+              <nav aria-label="Mobile Sarvam preview sections">
+                <NavLinks currentView={view} />
               </nav>
             </details>
           </div>
@@ -235,9 +158,9 @@ export default function SarvamIntegrationPreview({
                   built-in example ledger in your browser.
                 </p>
               </div>
-              <a className="sap-disclosure-link" href="https://godfin.dev/demo">
-                Open unchanged app demo <ArrowRight size={15} aria-hidden="true" />
-              </a>
+              <Link className="sap-disclosure-link" href="/sarvam-demo">
+                Watch the 50-second film <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
 
             <div className="sap-page-head">
@@ -252,9 +175,6 @@ export default function SarvamIntegrationPreview({
             </div>
 
             <nav className="sap-networth-tabs" aria-label="Net Worth sections">
-              <a href="https://godfin.dev/demo-app/net-worth">
-                <Scale size={15} aria-hidden="true" /> Overview
-              </a>
               <Link
                 href="/sarvam-integration?view=debtors"
                 aria-current={view === "debtors" ? "page" : undefined}
@@ -276,8 +196,9 @@ export default function SarvamIntegrationPreview({
               <p>
                 <strong>Try the planned workflow:</strong> read the featured bill with
                 Document AI, transcribe a payment note with Saaras v4, record or undo
-                a partial payment, then hear a translated portfolio summary. Other
-                sidebar destinations open the existing app demo.
+                a partial payment, then hear a translated portfolio summary. Switch
+                between the invoice library and debtor balances from the preview
+                navigation.
               </p>
             </div>
 
