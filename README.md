@@ -146,7 +146,7 @@ The browser-local ledger and the live API adapter share the same contracts. What
 
 | Flow | Direct link |
 |---|---|
-| Try the app | [Open the integration preview](https://godfin.dev/sarvam-integration) |
+| Try the app | [Open the interactive demo](https://godfin.dev/sarvam-integration) |
 | Scan a bill with Document AI | [Open the featured bill workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=scan) |
 | Speak a payment note with Saaras v4 | [Open the voice payment workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=voice) |
 | Hear a translated summary | [Open the portfolio narration workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=summary) |
@@ -218,7 +218,7 @@ This repository deploys as a standard Next.js 15 application on Vercel or any No
 3. Leave `SARVAM_API_KEY` unset for a credit-safe public walkthrough. The film, bill, audio and review workflows remain fully available.
 4. To enable the live API routes, add your own key and `SARVAM_DEMO_ENABLED=true` server-side, then add durable rate limiting for public traffic.
 
-The landing page and film are live at [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo), and the interactive workflow is live at [godfin.dev/sarvam-integration](https://godfin.dev/sarvam-integration). Both are served from the GODFIN production website.
+The landing page and film are live at [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo), and the interactive demo is live at [godfin.dev/sarvam-integration](https://godfin.dev/sarvam-integration). Both are served from the GODFIN production website.
 
 ## Verify
 

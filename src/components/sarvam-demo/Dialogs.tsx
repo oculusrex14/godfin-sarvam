@@ -356,7 +356,6 @@ export function ScanDialog({ debtors, today, onClose, onInvoiceSaved }) {
               <span className="uploaded-badge"><Icon name="check" size={14} /> Uploaded</span>
               <strong>{bill.filename}</strong>
               <small>{Math.round(bill.sizeBytes / 1024)} KB · PNG image</small>
-              <a href={bill.source.url} rel="noreferrer" target="_blank">Example bill source ↗</a>
             </div>
           </div>
 

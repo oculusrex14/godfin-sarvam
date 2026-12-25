@@ -9,9 +9,9 @@ import "../sarvam-demo/sarvam-demo.css";
 import "./sarvam-integration.css";
 
 export const metadata: Metadata = {
-  title: "GODFIN × Sarvam integration preview",
+  title: "GODFIN × Sarvam interactive demo",
   description:
-    "Preview planned Sarvam invoice capture, Saaras v4 speech-to-text and Mayura + Bulbul spoken summaries inside GODFIN’s Net Worth navigation.",
+    "Try Sarvam invoice capture, Saaras v4 speech-to-text and Mayura + Bulbul spoken summaries inside GODFIN’s Net Worth workflow.",
   robots: { index: false, follow: false },
 };
 
