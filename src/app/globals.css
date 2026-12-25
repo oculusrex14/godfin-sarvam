@@ -1,0 +1,174 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0c2729;
+  --navy: #0b2427;
+  --navy-2: #123439;
+  --paper: #f6f8f7;
+  --paper-2: #e7eeeb;
+  --teal: #008173;
+  --teal-dark: #086256;
+  --lime: #cefa68;
+  --amber: #ffca65;
+  --muted: #415b5c;
+  --line: #c9d4d0;
+  --white-line: #e8fff332;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --top: 76px;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-padding-top: calc(var(--top) + 24px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 470 16px/1.6 Manrope, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 0.23em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, summary, select { cursor: pointer; }
+button { background: transparent; border: 0; padding: 0; }
+img, video { display: block; max-width: 100%; height: auto; }
+svg { vertical-align: middle; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #197abc; outline-offset: 4px; }
+::selection { color: #0b2427; background: var(--lime); }
+.shell { width: min(90%, 1200px); margin-inline: auto; }
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -200px;
+  z-index: 60;
+  padding: 12px;
+  color: var(--ink);
+  background: white;
+}
+.skip:focus { top: 1rem; }
+
+.site-header,
+.site-footer { color: #f7fbf6; background: var(--navy); }
+.site-header {
+  position: sticky;
+  z-index: 32;
+  top: 0;
+  border-bottom: 1px solid var(--white-line);
+}
+.site-header a,
+.site-footer a { display: inline-flex; align-items: center; text-decoration: none; }
+.nav-row,
+.desktop-nav,
+.nav-actions,
+.godfin-logo { display: flex; align-items: center; }
+.nav-row {
+  min-height: calc(var(--top) - 1px);
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 570;
+}
+.nav-row a { min-height: 44px; }
+.brand-lockup { gap: 8px; }
+.godfin-logo { gap: 10px; font-size: 19px; font-weight: 800; line-height: 1; letter-spacing: 0.015em; }
+.brand-times { color: var(--lime); font-weight: 600; }
+.brand-partner { color: #f7fbf6; font-weight: 760; letter-spacing: -0.02em; }
+.desktop-nav,
+.nav-actions { gap: clamp(18px, 2.2vw, 32px); }
+.desktop-nav a { color: #d0dfdb; }
+.nav-row a:hover,
+.site-footer a:hover { color: var(--lime); }
+.nav-row .nav-demo {
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 17px;
+  border: 1px solid #86a19c;
+  border-radius: 6px;
+  font-weight: 690;
+}
+.nav-row .nav-demo:hover { border-color: currentColor; }
+.mobile-nav { display: none; }
+
+.site-footer {
+  padding: clamp(44px, 5vw, 72px) 0 28px;
+  border-top: 1px solid var(--white-line);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1.1fr;
+  gap: 3vw;
+}
+.footer-intro p { max-width: 33ch; margin: 16px 0 14px; color: #c6d6d5; font-size: 14px; line-height: 1.6; }
+.footer-intro small { display: block; max-width: 38ch; color: #a8bfbc; font-size: 12px; line-height: 1.6; }
+.footer-grid nav { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: 14px; }
+.footer-grid nav a { min-height: 32px; color: #c6d6d5; }
+.footer-grid strong { margin-bottom: 7px; font-size: 12px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: #f7fbf6; }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 1px solid var(--white-line);
+  color: #a8bfbc;
+  font-size: 12px;
+}
+.footer-bottom span:nth-child(2) { margin-right: auto; }
+
+@media (max-width: 1020px) {
+  :root { --top: 66px; }
+  .desktop-nav { display: none; }
+  .mobile-nav { display: block; }
+  .mobile-nav summary {
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    width: 46px;
+    min-height: 44px;
+    padding: 12px;
+    margin-right: -8px;
+    list-style: none;
+  }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav summary span { display: block; width: 22px; height: 2px; background: currentColor; }
+  .mobile-nav[open] summary span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .mobile-nav[open] summary span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .mobile-nav nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - var(--top));
+    padding: 4px 5% 18px;
+    overflow-y: auto;
+    background: var(--navy);
+    box-shadow: 0 16px 28px #0b242728;
+  }
+  .mobile-nav a { display: flex; min-height: 48px; border-top: 1px solid var(--white-line); font-size: 15px; }
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; row-gap: 32px; }
+  .footer-intro { grid-column: 1 / -1; }
+}
+
+@media (max-width: 620px) {
+  .nav-actions { gap: 10px; }
+  .godfin-logo { gap: 7px; font-size: 16px; }
+  .godfin-logo img { width: 32px; height: 32px; }
+  .brand-times, .brand-partner { display: none; }
+  .nav-row .nav-demo { min-height: 42px; padding-inline: 11px; font-size: 12.5px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+  .footer-bottom span:nth-child(2) { flex-basis: 100%; order: 4; margin-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

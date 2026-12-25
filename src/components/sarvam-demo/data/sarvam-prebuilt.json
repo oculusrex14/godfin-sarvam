@@ -1,0 +1,782 @@
+{
+  "generatedAt": "2026-12-25T07:13:56.684Z",
+  "provider": "sarvam",
+  "models": {
+    "document_ai": "sarvam-vision-v1",
+    "speech_to_text": "saaras:v4",
+    "translation": "mayura:v1",
+    "text_to_speech": "bulbul:v4-flash"
+  },
+  "featuredBill": {
+    "filename": "featured-bill.png",
+    "assetPath": "/sarvam-demo/featured-bill.png",
+    "mimeType": "image/png",
+    "sizeBytes": 146376,
+    "jobId": "01a2ac01-f467-767a-be5e-c5c34e7e2717",
+    "status": "completed",
+    "mode": "basic",
+    "language": "en-IN",
+    "fields": {
+      "kind": "invoice",
+      "counterparty_name": "Sharma General Store",
+      "debtor_name": "Verma Sweets & Namkeen",
+      "invoice_number": "INV-2026-042",
+      "issue_date": "2026-11-22",
+      "due_date": "2026-12-22",
+      "currency": "INR",
+      "subtotal_minor": 285000,
+      "tax_minor": 32030,
+      "total_minor": 317030,
+      "subtotal": 2850,
+      "tax": 320.3,
+      "total": 3170.3,
+      "line_items": [
+        {
+          "description": "Notebook A4 (pack of 6)",
+          "quantity": 5,
+          "amount_minor": 151200,
+          "amount": 1512
+        },
+        {
+          "description": "Refined Oil 1L",
+          "quantity": 2,
+          "amount_minor": 32550,
+          "amount": 325.5
+        },
+        {
+          "description": "Namkeen Mixture 400g",
+          "quantity": 5,
+          "amount_minor": 61600,
+          "amount": 616
+        },
+        {
+          "description": "Steel Tiffin Box",
+          "quantity": 2,
+          "amount_minor": 71680,
+          "amount": 716.8
+        }
+      ]
+    },
+    "annotations": {
+      "document_type": {
+        "confidence": 0.9857,
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "region_norm": [
+              0.438125,
+              0.057,
+              0.56125,
+              0.096
+            ]
+          }
+        ]
+      },
+      "counterparty_name": {
+        "confidence": 0.98,
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "bbox_norm": [
+              0.211875,
+              0.165,
+              0.36375,
+              0.182
+            ],
+            "region_norm": [
+              0.20375,
+              0.156,
+              0.37125,
+              0.192
+            ]
+          }
+        ]
+      },
+      "debtor_name": {
+        "confidence": 0.9664,
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "bbox_norm": [
+              0.224375,
+              0.378,
+              0.3625,
+              0.391
+            ],
+            "region_norm": [
+              0.21687499999999998,
+              0.37,
+              0.370625,
+              0.4
+            ]
+          }
+        ]
+      },
+      "invoice_number": {
+        "confidence": 0.986,
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "bbox_norm": [
+              0.709375,
+              0.18,
+              0.78875,
+              0.194
+            ],
+            "region_norm": [
+              0.654375,
+              0.16999999999999998,
+              0.79625,
+              0.202
+            ]
+          }
+        ]
+      },
+      "issue_date": {
+        "confidence": 0.9273,
+        "normalized_value": "2026-11-22",
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "bbox_norm": [
+              0.743125,
+              0.209,
+              0.78875,
+              0.218
+            ],
+            "region_norm": [
+              0.71375,
+              0.19899999999999998,
+              0.79625,
+              0.226
+            ]
+          }
+        ]
+      },
+      "due_date": {
+        "confidence": 0.9877,
+        "normalized_value": "2026-12-22",
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "bbox_norm": [
+              0.74375,
+              0.23,
+              0.78875,
+              0.239
+            ],
+            "region_norm": [
+              0.698125,
+              0.221,
+              0.79625,
+              0.247
+            ]
+          }
+        ]
+      },
+      "currency": {
+        "confidence": 0.9915,
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "bbox_norm": [
+              0.775625,
+              0.27,
+              0.78875,
+              0.279
+            ],
+            "region_norm": [
+              0.73125,
+              0.261,
+              0.795,
+              0.289
+            ]
+          }
+        ]
+      },
+      "subtotal": {
+        "confidence": 0.9897,
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "region_norm": [
+              0.715,
+              0.692,
+              0.79625,
+              0.719
+            ]
+          }
+        ]
+      },
+      "tax": {
+        "confidence": 0.9922,
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "region_norm": [
+              0.7175,
+              0.753,
+              0.79625,
+              0.78
+            ]
+          }
+        ]
+      },
+      "total_amount": {
+        "confidence": 0.9912,
+        "sources": [
+          {
+            "page_num": 1,
+            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+            "filename": "featured-bill.png",
+            "bbox_norm": [
+              0.71,
+              0.827,
+              0.78875,
+              0.851
+            ],
+            "region_norm": [
+              0.7025,
+              0.817,
+              0.795625,
+              0.858
+            ]
+          }
+        ]
+      },
+      "line_items": [
+        {
+          "description": {
+            "confidence": 1,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          },
+          "quantity": {
+            "confidence": 0.9311,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          },
+          "amount": {
+            "confidence": 0.9311,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "description": {
+            "confidence": 1,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          },
+          "quantity": {
+            "confidence": 0.9311,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          },
+          "amount": {
+            "confidence": 1,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "description": {
+            "confidence": 1,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          },
+          "quantity": {
+            "confidence": 0.9311,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          },
+          "amount": {
+            "confidence": 1,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "description": {
+            "confidence": 1,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          },
+          "quantity": {
+            "confidence": 0.9311,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          },
+          "amount": {
+            "confidence": 1,
+            "sources": [
+              {
+                "page_num": 1,
+                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
+                "filename": "featured-bill.png",
+                "region_norm": [
+                  0.20485,
+                  0.479,
+                  0.7938999999999999,
+                  0.652
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "usage": {
+      "pages_total": 1,
+      "pages_processed": 1,
+      "pages_succeeded": 1,
+      "pages_failed": 0,
+      "pages_discarded": 0
+    },
+    "source": {
+      "title": "Tax invoice screenshot from the Simple Invoicing project docs",
+      "url": "https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software/blob/main/docs/screenshots/invoice-pdf.png",
+      "author": "Simple Invoicing Contributors",
+      "license": "MIT"
+    }
+  },
+  "featuredVoiceNote": {
+    "filename": "featured-payment-note.mp3",
+    "audioUrl": "/sarvam-demo/audio/featured-payment-note.mp3",
+    "mimeType": "audio/mpeg",
+    "sizeBytes": 48000,
+    "durationSeconds": 3,
+    "sourceText": "Received 4,000 rupees today by UPI.",
+    "transcript": "Received 4000 rupees today by UPI.",
+    "languageCode": "en-IN",
+    "model": "saaras:v4",
+    "transcriptionMode": "transcribe",
+    "ttsModel": "bulbul:v4-flash",
+    "ttsSpeaker": "sarang_en_narration"
+  },
+  "narrations": {
+    "summary": {
+      "bn-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "গ্রাহকদের কাছ থেকে পাওয়া অতিরিক্ত অর্থ: 19,656 টাকা। প্রদেয় তারিখের অতীত পরিমাণ: 14,160 টাকা। Meera Traders এর 14,160 টাকা পাওনা আছে। খোলা চালান: 2. যারা টাকা পাওনা আছে: 2 জন।",
+        "translated_text": "গ্রাহকদের কাছ থেকে পাওয়া অতিরিক্ত অর্থ: 19,656 টাকা। প্রদেয় তারিখের অতীত পরিমাণ: 14,160 টাকা। Meera Traders এর 14,160 টাকা পাওনা আছে। খোলা চালান: 2. যারা টাকা পাওনা আছে: 2 জন।",
+        "translation_applied": true,
+        "language_code": "bn-IN",
+        "requested_language_code": "bn-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "roopa_bn_conversational",
+        "audio_url": "/sarvam-demo/audio/summary-bn-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 17.9
+      },
+      "en-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "translated_text": null,
+        "translation_applied": false,
+        "language_code": "en-IN",
+        "requested_language_code": "en-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "sarang_en_narration",
+        "audio_url": "/sarvam-demo/audio/summary-en-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 21.94
+      },
+      "gu-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "ગ્રાહકો પાસેથી બાકી રકમ: 19,656 રૂપિયા. જે રકમ તેની મુદત પૂરી થઈ ગઈ છે: 14,160 રૂપિયા. Meera Traders એ 14,160 રૂપિયા ચૂકવવાના છે. ખુલ્લા ઇન્વોઇસીસ: 2. જે ગ્રાહકો પૈસા ચૂકવવાના છે: 2.",
+        "translated_text": "ગ્રાહકો પાસેથી બાકી રકમ: 19,656 રૂપિયા. જે રકમ તેની મુદત પૂરી થઈ ગઈ છે: 14,160 રૂપિયા. Meera Traders એ 14,160 રૂપિયા ચૂકવવાના છે. ખુલ્લા ઇન્વોઇસીસ: 2. જે ગ્રાહકો પૈસા ચૂકવવાના છે: 2.",
+        "translation_applied": true,
+        "language_code": "gu-IN",
+        "requested_language_code": "gu-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "pooja_gu_customer",
+        "audio_url": "/sarvam-demo/audio/summary-gu-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 18.91
+      },
+      "hi-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "ग्राहकों से बकाया धन: 19,656 रुपये। बकाया राशि नियत तारीख से अधिक हो गई: 14,160 रुपये। Meera Traders का 14,160 रुपये बकाया हैं। खुले चालान: 2 जिन ग्राहकों पर पैसा बकाया है: 2",
+        "translated_text": "ग्राहकों से बकाया धन: 19,656 रुपये। बकाया राशि नियत तारीख से अधिक हो गई: 14,160 रुपये। Meera Traders का 14,160 रुपये बकाया हैं। खुले चालान: 2 जिन ग्राहकों पर पैसा बकाया है: 2",
+        "translation_applied": true,
+        "language_code": "hi-IN",
+        "requested_language_code": "hi-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "ishita_hi_banking",
+        "audio_url": "/sarvam-demo/audio/summary-hi-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 17.74
+      },
+      "kn-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "ಗ್ರಾಹಕರಿಂದ ಬಾಕಿ ಉಳಿದ ಹಣ: 19,656 ರೂಪಾಯಿಗಳು. ಬಾಕಿ ಇರುವ ದಿನಾಂಕ ಮೀರಿದ ಮೊತ್ತ: 14,160 ರೂಪಾಯಿಗಳು. Meera Traders ಅವರು 14,160 ರೂಪಾಯಿಗಳನ್ನು ಪಾವತಿಸಬೇಕಾಗಿದೆ. ತೆರೆದ ಇನ್‌ವಾಯ್ಸುಗಳು: 2. ಹಣ ಪಾವತಿಸಬೇಕಾದ ಗ್ರಾಹಕರು: 2.",
+        "translated_text": "ಗ್ರಾಹಕರಿಂದ ಬಾಕಿ ಉಳಿದ ಹಣ: 19,656 ರೂಪಾಯಿಗಳು. ಬಾಕಿ ಇರುವ ದಿನಾಂಕ ಮೀರಿದ ಮೊತ್ತ: 14,160 ರೂಪಾಯಿಗಳು. Meera Traders ಅವರು 14,160 ರೂಪಾಯಿಗಳನ್ನು ಪಾವತಿಸಬೇಕಾಗಿದೆ. ತೆರೆದ ಇನ್‌ವಾಯ್ಸುಗಳು: 2. ಹಣ ಪಾವತಿಸಬೇಕಾದ ಗ್ರಾಹಕರು: 2.",
+        "translation_applied": true,
+        "language_code": "kn-IN",
+        "requested_language_code": "kn-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "chaitra_kn_narration",
+        "audio_url": "/sarvam-demo/audio/summary-kn-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 22.61
+      },
+      "ml-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "ഉപഭോക്താക്കളിൽ നിന്നുള്ള കുടിശ്ശിക തുക: 19,656 രൂപ. കടംതട്ടിയ തീയതി കഴിഞ്ഞ തുക: 14,160 രൂപ. Meera Tradersന് 14,160 രൂപ കുടിശ്ശികയുണ്ട്. തുറന്ന ഇൻവോയ്‌സുകൾ: 2. പണം കടപ്പെട്ടിരിക്കുന്ന ഉപഭോക്താക്കൾ: 2.",
+        "translated_text": "ഉപഭോക്താക്കളിൽ നിന്നുള്ള കുടിശ്ശിക തുക: 19,656 രൂപ. കടംതട്ടിയ തീയതി കഴിഞ്ഞ തുക: 14,160 രൂപ. Meera Tradersന് 14,160 രൂപ കുടിശ്ശികയുണ്ട്. തുറന്ന ഇൻവോയ്‌സുകൾ: 2. പണം കടപ്പെട്ടിരിക്കുന്ന ഉപഭോക്താക്കൾ: 2.",
+        "translation_applied": true,
+        "language_code": "ml-IN",
+        "requested_language_code": "ml-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "sreejith_ml_customer",
+        "audio_url": "/sarvam-demo/audio/summary-ml-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 17.95
+      },
+      "mr-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "ग्राहकांकडून प्रलंबित रक्कम: 19,656 रुपये. देय तारीख ओलांडलेली रक्कम: 14,160 रुपये. Meera Traders चा 14,160 रुपये देणे बाकी आहे. खुले चालान: 2 जे ग्राहक पैसे देणे आहेत: 2",
+        "translated_text": "ग्राहकांकडून प्रलंबित रक्कम: 19,656 रुपये. देय तारीख ओलांडलेली रक्कम: 14,160 रुपये. Meera Traders चा 14,160 रुपये देणे बाकी आहे. खुले चालान: 2 जे ग्राहक पैसे देणे आहेत: 2",
+        "translation_applied": true,
+        "language_code": "mr-IN",
+        "requested_language_code": "mr-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "neha_mr_narration",
+        "audio_url": "/sarvam-demo/audio/summary-mr-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 18.07
+      },
+      "od-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "ଗ୍ରାହକମାନଙ୍କଠାରୁ ବାକି ପଡ଼ିଥିବା ଅର୍ଥ: 19,656 ଟଙ୍କା। ପରିଶୋଧ ତାରିଖ ଅତିକ୍ରମ କରିଥିବା ପରିମାଣ: 14,160 ଟଙ୍କା। Meera Tradersଙ୍କର 14,160 ଟଙ୍କା ବାକି ଅଛି। ଖୋଲା ଇନଭଏସସ୍: 2. ଯେଉଁ ଗ୍ରାହକମାନେ ଋଣ କରିଛନ୍ତି: 2 ।",
+        "translated_text": "ଗ୍ରାହକମାନଙ୍କଠାରୁ ବାକି ପଡ଼ିଥିବା ଅର୍ଥ: 19,656 ଟଙ୍କା। ପରିଶୋଧ ତାରିଖ ଅତିକ୍ରମ କରିଥିବା ପରିମାଣ: 14,160 ଟଙ୍କା। Meera Tradersଙ୍କର 14,160 ଟଙ୍କା ବାକି ଅଛି। ଖୋଲା ଇନଭଏସସ୍: 2. ଯେଉଁ ଗ୍ରାହକମାନେ ଋଣ କରିଛନ୍ତି: 2 ।",
+        "translation_applied": true,
+        "language_code": "od-IN",
+        "requested_language_code": "od-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "ipsita_or_customer",
+        "audio_url": "/sarvam-demo/audio/summary-od-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 21.43
+      },
+      "pa-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "ਗਾਹਕਾਂ ਵੱਲੋਂ ਬਕਾਇਆ ਰਾਸ਼ੀ: 19,656 ਰੁਪਏ। ਬਕਾਇਆ ਰਕਮ ਉਸਦੀ ਨਿਰਧਾਰਤ ਮਿਤੀ ਤੋਂ ਪਾਰ ਹੋ ਗਈ ਹੈਃ 14,160 ਰੁਪਏ। Meera Traders ਦਾ 14,160 ਰੁਪਏ ਬਕਾਇਆ ਹਨ। ਖੁੱਲ੍ਹੇ ਇਨਵਾਇਸ: 2 ਜਿਹੜੇ ਗਾਹਕ ਪੈਸੇ ਦੇਣ ਵਾਲੇ ਹਨ: 2",
+        "translated_text": "ਗਾਹਕਾਂ ਵੱਲੋਂ ਬਕਾਇਆ ਰਾਸ਼ੀ: 19,656 ਰੁਪਏ। ਬਕਾਇਆ ਰਕਮ ਉਸਦੀ ਨਿਰਧਾਰਤ ਮਿਤੀ ਤੋਂ ਪਾਰ ਹੋ ਗਈ ਹੈਃ 14,160 ਰੁਪਏ। Meera Traders ਦਾ 14,160 ਰੁਪਏ ਬਕਾਇਆ ਹਨ। ਖੁੱਲ੍ਹੇ ਇਨਵਾਇਸ: 2 ਜਿਹੜੇ ਗਾਹਕ ਪੈਸੇ ਦੇਣ ਵਾਲੇ ਹਨ: 2",
+        "translation_applied": true,
+        "language_code": "pa-IN",
+        "requested_language_code": "pa-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "harpreet_pa_narration",
+        "audio_url": "/sarvam-demo/audio/summary-pa-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 16.97
+      },
+      "ta-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "வாடிக்கையாளர்களிடமிருந்து நிலுவையிலுள்ள பணம்: 19,656 ரூபாய். நிலுவையிலிருந்த தொகை செலுத்த வேண்டிய தேதியை தாண்டியது: 14,160 ரூபாய். Meera Traders க்கு 14,160 ரூபாய் கடன் உள்ளது. திறந்த விலைப்பட்டியல்கள்: 2. பணம் செலுத்த வேண்டிய வாடிக்கையாளர்கள்: 2.",
+        "translated_text": "வாடிக்கையாளர்களிடமிருந்து நிலுவையிலுள்ள பணம்: 19,656 ரூபாய். நிலுவையிலிருந்த தொகை செலுத்த வேண்டிய தேதியை தாண்டியது: 14,160 ரூபாய். Meera Traders க்கு 14,160 ரூபாய் கடன் உள்ளது. திறந்த விலைப்பட்டியல்கள்: 2. பணம் செலுத்த வேண்டிய வாடிக்கையாளர்கள்: 2.",
+        "translation_applied": true,
+        "language_code": "ta-IN",
+        "requested_language_code": "ta-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "meenakshi_ta_narration",
+        "audio_url": "/sarvam-demo/audio/summary-ta-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 23.71
+      },
+      "te-IN": {
+        "english": "Outstanding money from customers: 19,656 rupees. Amount that is past its due date: 14,160 rupees. Meera Traders owes 14,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+        "text": "వినియోగదారుల నుండి చెల్లించని మొత్తం: 19,656 రూపాయలు. చెల్లింపు గడువు తేదీ దాటిన మొత్తం: 14,160 రూపాయలు. Meera Traders కి 14,160 రూపాయలు అప్పు ఉంది. తెరిచిన ఇన్వాయిస్‌లు: 2. డబ్బు చెల్లించాల్సిన వినియోగదారులు: 2.",
+        "translated_text": "వినియోగదారుల నుండి చెల్లించని మొత్తం: 19,656 రూపాయలు. చెల్లింపు గడువు తేదీ దాటిన మొత్తం: 14,160 రూపాయలు. Meera Traders కి 14,160 రూపాయలు అప్పు ఉంది. తెరిచిన ఇన్వాయిస్‌లు: 2. డబ్బు చెల్లించాల్సిన వినియోగదారులు: 2.",
+        "translation_applied": true,
+        "language_code": "te-IN",
+        "requested_language_code": "te-IN",
+        "model": "bulbul:v4-flash",
+        "speaker": "kavitha_te_narration",
+        "audio_url": "/sarvam-demo/audio/summary-te-IN.mp3",
+        "mime_type": "audio/mpeg",
+        "duration_seconds": 23.04
+      }
+    },
+    "debtors": {
+      "Meera Traders": {
+        "en-IN": {
+          "english": "Meera Traders owes 14,160 rupees across 1 open invoice. 14,160 rupees is overdue. No payments have been recorded yet.",
+          "text": "Meera Traders owes 14,160 rupees across 1 open invoice. 14,160 rupees is overdue. No payments have been recorded yet.",
+          "translated_text": null,
+          "translation_applied": false,
+          "language_code": "en-IN",
+          "requested_language_code": "en-IN",
+          "model": "bulbul:v4-flash",
+          "speaker": "sarang_en_narration",
+          "audio_url": "/sarvam-demo/audio/debtor-meera-traders-en-IN.mp3",
+          "mime_type": "audio/mpeg",
+          "duration_seconds": 13.78
+        }
+      },
+      "Arun Stationery": {
+        "en-IN": {
+          "english": "Arun Stationery owes 5,496 rupees across 1 open invoice. Payments received total 3,000 rupees. The last payment recorded was on 25 December 2026.",
+          "text": "Arun Stationery owes 5,496 rupees across 1 open invoice. Payments received total 3,000 rupees. The last payment recorded was on 25 December 2026.",
+          "translated_text": null,
+          "translation_applied": false,
+          "language_code": "en-IN",
+          "requested_language_code": "en-IN",
+          "model": "bulbul:v4-flash",
+          "speaker": "sarang_en_narration",
+          "audio_url": "/sarvam-demo/audio/debtor-arun-stationery-en-IN.mp3",
+          "mime_type": "audio/mpeg",
+          "duration_seconds": 16.3
+        }
+      },
+      "Kavya Interiors": {
+        "en-IN": {
+          "english": "Kavya Interiors has no outstanding balance.",
+          "text": "Kavya Interiors has no outstanding balance.",
+          "translated_text": null,
+          "translation_applied": false,
+          "language_code": "en-IN",
+          "requested_language_code": "en-IN",
+          "model": "bulbul:v4-flash",
+          "speaker": "sarang_en_narration",
+          "audio_url": "/sarvam-demo/audio/debtor-kavya-interiors-en-IN.mp3",
+          "mime_type": "audio/mpeg",
+          "duration_seconds": 4.08
+        }
+      }
+    },
+    "summaryVariants": [
+      {
+        "key": "after-featured-bill",
+        "entries": {
+          "en-IN": {
+            "english": "Outstanding money from customers: 22,826 rupees and 30 paise. Amount that is past its due date: 17,330 rupees and 30 paise. Meera Traders owes 14,160 rupees. Open invoices: 3. Customers who owe money: 3.",
+            "text": "Outstanding money from customers: 22,826 rupees and 30 paise. Amount that is past its due date: 17,330 rupees and 30 paise. Meera Traders owes 14,160 rupees. Open invoices: 3. Customers who owe money: 3.",
+            "translated_text": null,
+            "translation_applied": false,
+            "language_code": "en-IN",
+            "requested_language_code": "en-IN",
+            "model": "bulbul:v4-flash",
+            "speaker": "sarang_en_narration",
+            "audio_url": "/sarvam-demo/audio/summary-en-IN-after-featured-bill.mp3",
+            "mime_type": "audio/mpeg",
+            "duration_seconds": 23.71
+          }
+        }
+      },
+      {
+        "key": "after-payment",
+        "entries": {
+          "en-IN": {
+            "english": "Outstanding money from customers: 15,656 rupees. Amount that is past its due date: 10,160 rupees. Meera Traders owes 10,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+            "text": "Outstanding money from customers: 15,656 rupees. Amount that is past its due date: 10,160 rupees. Meera Traders owes 10,160 rupees. Open invoices: 2. Customers who owe money: 2.",
+            "translated_text": null,
+            "translation_applied": false,
+            "language_code": "en-IN",
+            "requested_language_code": "en-IN",
+            "model": "bulbul:v4-flash",
+            "speaker": "sarang_en_narration",
+            "audio_url": "/sarvam-demo/audio/summary-en-IN-after-payment.mp3",
+            "mime_type": "audio/mpeg",
+            "duration_seconds": 21.7
+          }
+        }
+      },
+      {
+        "key": "after-featured-bill-and-payment",
+        "entries": {
+          "en-IN": {
+            "english": "Outstanding money from customers: 18,826 rupees and 30 paise. Amount that is past its due date: 13,330 rupees and 30 paise. Meera Traders owes 10,160 rupees. Open invoices: 3. Customers who owe money: 3.",
+            "text": "Outstanding money from customers: 18,826 rupees and 30 paise. Amount that is past its due date: 13,330 rupees and 30 paise. Meera Traders owes 10,160 rupees. Open invoices: 3. Customers who owe money: 3.",
+            "translated_text": null,
+            "translation_applied": false,
+            "language_code": "en-IN",
+            "requested_language_code": "en-IN",
+            "model": "bulbul:v4-flash",
+            "speaker": "sarang_en_narration",
+            "audio_url": "/sarvam-demo/audio/summary-en-IN-after-featured-bill-and-payment.mp3",
+            "mime_type": "audio/mpeg",
+            "duration_seconds": 23.47
+          }
+        }
+      }
+    ],
+    "debtorVariants": {
+      "Verma Sweets & Namkeen": {
+        "en-IN": [
+          {
+            "english": "Verma Sweets & Namkeen owes 3,170 rupees and 30 paise across 1 open invoice. 3,170 rupees and 30 paise is overdue. No payments have been recorded yet.",
+            "text": "Verma Sweets & Namkeen owes 3,170 rupees and 30 paise across 1 open invoice. 3,170 rupees and 30 paise is overdue. No payments have been recorded yet.",
+            "translated_text": null,
+            "translation_applied": false,
+            "language_code": "en-IN",
+            "requested_language_code": "en-IN",
+            "model": "bulbul:v4-flash",
+            "speaker": "sarang_en_narration",
+            "audio_url": "/sarvam-demo/audio/debtor-verma-sweets-namkeen-en-IN-variant.mp3",
+            "mime_type": "audio/mpeg",
+            "duration_seconds": 17.3
+          }
+        ]
+      },
+      "Meera Traders": {
+        "en-IN": [
+          {
+            "english": "Meera Traders owes 10,160 rupees across 1 open invoice. 10,160 rupees is overdue. Payments received total 4,000 rupees. The last payment recorded was on 25 December 2026.",
+            "text": "Meera Traders owes 10,160 rupees across 1 open invoice. 10,160 rupees is overdue. Payments received total 4,000 rupees. The last payment recorded was on 25 December 2026.",
+            "translated_text": null,
+            "translation_applied": false,
+            "language_code": "en-IN",
+            "requested_language_code": "en-IN",
+            "model": "bulbul:v4-flash",
+            "speaker": "sarang_en_narration",
+            "audio_url": "/sarvam-demo/audio/debtor-meera-traders-en-IN-variant.mp3",
+            "mime_type": "audio/mpeg",
+            "duration_seconds": 19.08
+          }
+        ]
+      }
+    }
+  }
+}

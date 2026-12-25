@@ -1,0 +1,10 @@
+Featured example bill for the GODFIN x Sarvam walkthrough
+
+File: featured-bill.png
+Title: Tax invoice screenshot from the Simple Invoicing project docs
+Source: https://github.com/nikhilb2/simple-invoicing-free-gst-billing-software/blob/main/docs/screenshots/invoice-pdf.png
+Author: Simple Invoicing Contributors
+License: MIT
+Retrieved: 25 December 2026
+
+The invoice contains example names, contact details and payment details only.

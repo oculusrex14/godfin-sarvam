@@ -1,0 +1,48 @@
+# Judge walkthrough
+
+## One-minute path
+
+1. Open [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo) and watch the 50-second film at the top.
+2. Choose **Try the workflow** or open the scan flow directly.
+3. Confirm the featured bill is uploaded, tick the consent box and choose **Send to Sarvam Document AI**.
+4. Review the 4 line items, ₹3,170.30 total, vendor, buyer and page citations. Save the invoice to the example ledger.
+5. Open the voice payment flow, tick consent and choose **Transcribe with Saaras v4**. Check the transcript and amount hint, then record the reviewed payment.
+6. Return to the landing page, choose a language and press **Hear summary**. Listen to the Bulbul v4 Flash playback and check that the numbers match the ledger.
+7. Visit the Edge section to see why GODFIN has requested access to Sarvam's on-device stack.
+
+## Direct links
+
+| Step | Link |
+|---|---|
+| Film and landing page | [Open overview](https://godfin.dev/sarvam-demo) |
+| Scan featured bill | [Open Document AI flow](https://godfin.dev/sarvam-integration?view=invoices&flow=scan) |
+| Transcribe payment note | [Open Saaras flow](https://godfin.dev/sarvam-integration?view=invoices&flow=voice) |
+| Hear portfolio summary | [Open narration flow](https://godfin.dev/sarvam-integration?view=invoices&flow=summary) |
+| Jump to narration controls | [Open landing at narration](https://godfin.dev/sarvam-integration?view=invoices&flow=narrate) |
+| Browse debtors | [Open debtor view](https://godfin.dev/sarvam-integration?view=debtors) |
+
+## Two-minute path with manual controls
+
+After saving the featured bill, open **Invoices and debtors** below the summary. Switch between **Invoices** and **Debtors**, search for a debtor and filter by status. Open **Details** on an invoice to see its line items and payments. Record or undo a partial payment. Then choose a narration language and compare the readable 11-language coverage with the number totals in the ledger.
+
+The initial ledger has three example debtors and three invoices. **Reset example** returns it to the starting state.
+
+## What the judges should notice
+
+- The bill is not saved automatically after Document AI extraction. Human review is required.
+- Saaras v4 returns text. GODFIN does not submit the payment until the reviewed form is accepted.
+- Mayura translates the sentence template while GODFIN computes and verifies amounts afterwards.
+- Bulbul v4 Flash narration always has a readable text alternative.
+- The film and hosted walkthrough use verified bundled outputs. Visitors do not spend Sarvam credits.
+- The public repository contains the live server adapters, request tests and consent handling for all four Sarvam models.
+- Sarvam Edge is documented as a proposed on-device fit with access requested. It is not claimed as shipped.
+
+## Local reproduction
+
+```bash
+npm install
+npm run verify
+npm run dev
+```
+
+Open `http://localhost:3000`. To exercise live routes, add your own server-side key to `.env.local` as described in the README.
