@@ -3,18 +3,19 @@
 ## One-minute path
 
 1. Open [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo) and watch the 50-second film at the top.
-2. Choose **Try the workflow** or open the scan flow directly.
+2. Choose **Try the app**, then **Scan a bill** to open [godfin.dev/sarvam-integration](https://godfin.dev/sarvam-integration), or open the scan flow directly.
 3. Confirm the featured bill is uploaded, tick the consent box and choose **Send to Sarvam Document AI**.
 4. Review the 4 line items, ₹3,170.30 total, vendor, buyer and page citations. Save the invoice to the example ledger.
 5. Open the voice payment flow, tick consent and choose **Transcribe with Saaras v4**. Check the transcript and amount hint, then record the reviewed payment.
-6. Return to the landing page, choose a language and press **Hear summary**. Listen to the Bulbul v4 Flash playback and check that the numbers match the ledger.
+6. Choose a language and press **Hear summary**, or use **Read more about the integrations** to return to the landing page first. Listen to the Bulbul v4 Flash playback and check that the numbers match the ledger.
 7. Visit the Edge section to see why GODFIN has requested access to Sarvam's on-device stack.
 
 ## Direct links
 
 | Step | Link |
 |---|---|
-| Film and landing page | [Open overview](https://godfin.dev/sarvam-demo) |
+| Try the app | [Open the integration preview](https://godfin.dev/sarvam-integration) |
+| Film and landing page | [Read more about the integrations](https://godfin.dev/sarvam-demo) |
 | Scan featured bill | [Open Document AI flow](https://godfin.dev/sarvam-integration?view=invoices&flow=scan) |
 | Transcribe payment note | [Open Saaras flow](https://godfin.dev/sarvam-integration?view=invoices&flow=voice) |
 | Hear portfolio summary | [Open narration flow](https://godfin.dev/sarvam-integration?view=invoices&flow=summary) |

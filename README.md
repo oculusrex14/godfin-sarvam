@@ -12,14 +12,16 @@
 </p>
 
 <p align="center">
-  <a href="https://godfin.dev/sarvam-demo"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-godfin.dev%2Fsarvam--demo-0b2427?style=for-the-badge&labelColor=008173&logo=googlechrome&logoColor=white"></a>
+  <a href="https://godfin.dev/sarvam-integration"><img alt="Try the app" src="https://img.shields.io/badge/Try_the_app-godfin.dev%2Fsarvam--integration-0b2427?style=for-the-badge&labelColor=008173&logo=googlechrome&logoColor=white"></a>
   <a href="https://github.com/oculusrex14/godfin-sarvam/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/oculusrex14/godfin-sarvam/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Sarvam Year-End Hackathon 2026" src="https://img.shields.io/badge/Sarvam_Year--End_Hackathon-2026-cefa68?style=for-the-badge&labelColor=0b2427">
   <img alt="Track 03" src="https://img.shields.io/badge/Track_03-Save_More_Money-0b2427?style=for-the-badge">
 </p>
 
 <p align="center">
-  <a href="https://godfin.dev/sarvam-demo"><strong>Try the live demo →</strong></a>
+  <a href="https://godfin.dev/sarvam-integration"><strong>Try the app →</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://godfin.dev/sarvam-demo"><strong>Read more about the integrations →</strong></a>
   &nbsp;·&nbsp;
   <a href="#the-film"><strong>Watch the 50-second film ↓</strong></a>
   &nbsp;·&nbsp;
@@ -144,11 +146,12 @@ The browser-local ledger and the live API adapter share the same contracts. What
 
 | Flow | Direct link |
 |---|---|
+| Try the app | [Open the integration preview](https://godfin.dev/sarvam-integration) |
 | Scan a bill with Document AI | [Open the featured bill workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=scan) |
 | Speak a payment note with Saaras v4 | [Open the voice payment workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=voice) |
 | Hear a translated summary | [Open the portfolio narration workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=summary) |
 | Review debtors and balances | [Open the debtor view](https://godfin.dev/sarvam-integration?view=debtors) |
-| Watch the film and read the full story | [Open the landing page](https://godfin.dev/sarvam-demo) |
+| Read more about the integrations | [Open the landing page and film](https://godfin.dev/sarvam-demo) |
 
 ## Privacy, consent and credit safety
 
@@ -171,7 +174,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for the landing page and film. The prebuilt judge walkthrough works without any environment variables.
+Open [http://localhost:3000](http://localhost:3000) for the landing page and film, and [http://localhost:3000/sarvam-integration](http://localhost:3000/sarvam-integration) to try the app. The prebuilt judge walkthrough works without any environment variables.
 
 ### Enable live Sarvam API routes
 
@@ -215,7 +218,7 @@ This repository deploys as a standard Next.js 15 application on Vercel or any No
 3. Leave `SARVAM_API_KEY` unset for a credit-safe public walkthrough. The film, bill, audio and review workflows remain fully available.
 4. To enable the live API routes, add your own key and `SARVAM_DEMO_ENABLED=true` server-side, then add durable rate limiting for public traffic.
 
-The featured judge page at [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo) is live from the GODFIN production website.
+The landing page and film are live at [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo), and the interactive workflow is live at [godfin.dev/sarvam-integration](https://godfin.dev/sarvam-integration). Both are served from the GODFIN production website.
 
 ## Verify
 
@@ -271,7 +274,8 @@ For GODFIN, Edge would mean that bill scans, payment voice notes and spoken bala
 | Event | Sarvam Year-End Hackathon · 25–30 December 2026 |
 | Main track | **Track 03 — Save More Money** |
 | Public repository | This clean, self-contained repository |
-| Live judge page | [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo) |
+| Try the app | [godfin.dev/sarvam-integration](https://godfin.dev/sarvam-integration) |
+| Landing page and film | [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo) |
 | Film | 50 seconds, English captions, bundled in the page and repository |
 | Actual Sarvam API calls | Yes. Server adapters and tests cover all four models. Hosted visitors use verified bundled outputs to protect credits. |
 | Sarvam Edge | Access requested. Proposed on-device fit, no claim of implementation. |
@@ -283,5 +287,7 @@ More detail lives in [docs/SUBMISSION.md](docs/SUBMISSION.md), [docs/DEMO_GUIDE.
 
 <p align="center">
   <strong>Built in India, for India's languages.</strong><br>
+  <a href="https://godfin.dev/sarvam-integration">Try the app</a> ·
+  <a href="https://godfin.dev/sarvam-demo">Read more about the integrations</a> ·
   <a href="https://godfin.dev">godfin.dev</a> · <a href="https://github.com/oculusrex14/godfin-sarvam">GitHub</a> · <a href="https://www.sarvam.ai/year-end-hackathon">Sarvam Year-End Hackathon</a>
 </p>

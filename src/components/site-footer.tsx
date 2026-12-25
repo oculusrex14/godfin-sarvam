@@ -21,12 +21,12 @@ export function SiteFooter() {
             <strong>Demo</strong>
             <Link href="/">Overview</Link>
             <Link href="/#film">The film</Link>
-            <Link href="/sarvam-integration?view=invoices&flow=scan">Sarvam workflow</Link>
+            <Link href="/sarvam-integration">Try the app</Link>
           </nav>
           <nav aria-label="Project">
             <strong>Project</strong>
             <a href={repoUrl} rel="noreferrer" target="_blank">GitHub repository ↗</a>
-            <a href={liveUrl} rel="noreferrer" target="_blank">Live judge page ↗</a>
+            <a href={liveUrl} rel="noreferrer" target="_blank">Read more about the integrations ↗</a>
             <a href="https://godfin.dev" rel="noreferrer" target="_blank">godfin.dev ↗</a>
           </nav>
           <nav aria-label="Sarvam">

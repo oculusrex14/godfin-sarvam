@@ -30,8 +30,8 @@ export function SiteHeader() {
           <a href={repoUrl} rel="noreferrer" target="_blank">GitHub ↗</a>
         </nav>
         <div className="nav-actions">
-          <Link className="nav-demo" href="/sarvam-integration?view=invoices&flow=scan">
-            Try the workflow
+          <Link className="nav-demo" href="/sarvam-integration">
+            Try the app
           </Link>
           <details className="mobile-nav" ref={menu}>
             <summary aria-label="Menu">
@@ -44,7 +44,7 @@ export function SiteHeader() {
               <Link href="/#voice-heading">Voice pipeline</Link>
               <Link href="/#sarvam-edge">Edge</Link>
               <a href={repoUrl} rel="noreferrer" target="_blank">GitHub ↗</a>
-              <Link href="/sarvam-integration?view=invoices&flow=scan">Try the workflow</Link>
+              <Link href="/sarvam-integration">Try the app</Link>
             </nav>
           </details>
         </div>

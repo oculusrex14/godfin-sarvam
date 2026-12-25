@@ -159,7 +159,7 @@ export default function SarvamIntegrationPreview({
                 </p>
               </div>
               <Link className="sap-disclosure-link" href="/sarvam-demo">
-                Watch the 50-second film <ArrowRight size={15} aria-hidden="true" />
+                Read more about the integrations <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
 

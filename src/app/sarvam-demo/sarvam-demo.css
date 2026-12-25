@@ -2874,6 +2874,64 @@
   background: #041416;
 }
 
+.sarvam-demo-root .sarvam-film-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 2px;
+}
+
+.sarvam-demo-root .sarvam-film-cta,
+.sarvam-demo-root .sarvam-film-repo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: 700 13px/1.3 var(--sans);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 0.16s, border-color 0.16s, color 0.16s, transform 0.16s;
+}
+
+.sarvam-demo-root .sarvam-film-cta {
+  color: var(--navy);
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+.sarvam-demo-root .sarvam-film-cta:hover {
+  background: #e2ff96;
+  border-color: #e2ff96;
+}
+
+.sarvam-demo-root .sarvam-film-repo {
+  color: #f7fbf6;
+  background: rgba(247, 251, 246, 0.04);
+  border-color: rgba(232, 255, 243, 0.34);
+}
+
+.sarvam-demo-root .sarvam-film-repo:hover {
+  color: var(--navy);
+  background: #f7fbf6;
+  border-color: #f7fbf6;
+}
+
+.sarvam-demo-root .sarvam-film-cta:active,
+.sarvam-demo-root .sarvam-film-repo:active {
+  transform: translateY(1px);
+}
+
+.sarvam-demo-root .sarvam-film-cta:focus-visible,
+.sarvam-demo-root .sarvam-film-repo:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
 .sarvam-demo-root .sarvam-film + .app-frame .hero {
   padding-top: clamp(34px, 4.2vw, 56px);
 }
