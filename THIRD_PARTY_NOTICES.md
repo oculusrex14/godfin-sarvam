@@ -62,6 +62,8 @@ The sample invoice image at `public/sarvam-demo/featured-bill.png` comes from th
 
 The voice examples under `public/sarvam-demo/audio/` were produced with Sarvam AI speech APIs for this hackathon walkthrough. The film, poster, banner, social card and interface screenshots were created for the GODFIN × Sarvam hackathon entry. Sarvam names and marks belong to Sarvam AI. Their appearance here identifies the integration described by this project and does not imply endorsement of GODFIN.
 
+The Day 2 film uses GODFIN’s Diallo artwork and a character performance produced with Higgsfield from those references. Its instrumental score was made with ACE Music. Sound supplied isolated effects for the final mix. The film uses original motion design and shortened on-screen summaries of the Sarvam recordings. [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) was used during video restoration. The repository distributes the finished video, poster and English captions.
+
 ## Project licence
 
 Original GODFIN × Sarvam repository material is distributed under the PolyForm Noncommercial License 1.0.0 in [`LICENSE`](LICENSE). Third-party components remain under their respective licences above.

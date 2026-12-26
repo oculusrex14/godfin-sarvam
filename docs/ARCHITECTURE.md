@@ -7,7 +7,9 @@ This repository is a single Next.js 15 App Router application. It avoids GODFIN'
 ```text
 App Router
   /                                  same landing experience as /sarvam-demo
-  /sarvam-demo                       film, story, capabilities, ledger and Edge section
+  /sarvam-demo                       five-day roadmap
+  /sarvam-day1                       film, receivables, language tools and Edge section
+  /sarvam-demo/day-2                 film and eight recorded AI answers
   /sarvam-integration?view=…&flow=…  app-style walkthrough, deep links open each dialog
   /api/sarvam-demo/status            configuration and capability status
   /api/sarvam-demo/extract           live Document AI adapter
@@ -15,7 +17,13 @@ App Router
   /api/sarvam-demo/narrate           live Mayura plus Bulbul narration
 ```
 
-## Browser layer
+## Day 2 · Advisor and Companion
+
+The [Day 2 page](../src/app/sarvam-demo/day-2/page.tsx) supplies the film, captions and context. Its [question picker](../src/app/sarvam-demo/day-2/questions.tsx) reads only the eight [recorded replies](../examples/day-2/answers.json). It never reads the Day 1 ledger, imports the desktop app, asks for credentials or calls a model.
+
+The separate [Token Factory example](../examples/day-2/token-factory.mjs) runs under Node.js. It replays a selected answer by default. Only an explicit `--live` command with a key sends a question and its evidence to `POST /v2/chat/completions`. The request omits the recorded reply and next step. A reply has no path to a write operation. See [Day 2](DAY_2.md) for the model selection and local inference design.
+
+## Day 1 · Browser layer
 
 `src/components/sarvam-demo/App.tsx` is the main client surface. It loads the example ledger from `browserLedgerApi.ts`, filters invoices and debtors, opens review dialogs and manages narration playback.
 

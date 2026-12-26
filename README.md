@@ -1,71 +1,83 @@
 <p align="center">
-  <a href="https://godfin.dev/sarvam-demo">
-    <img src="assets/banner.png" alt="GODFIN × Sarvam — A new year money resolution, built in India. Sarvam Year-End Hackathon 2026, Track 03 — Save More Money." width="100%">
+  <a href="https://raw.githubusercontent.com/oculusrex14/godfin-sarvam/main/public/video/godfin-sarvam-day2-film.mp4">
+    <img src="public/video/godfin-sarvam-day2-film.poster.webp" alt="Watch the Day 2 film. Diallo and the ₹830 question, with Sarvam 105B on Token Factory." width="100%">
   </a>
 </p>
 
 <h1 align="center">GODFIN × Sarvam</h1>
 
 <p align="center">
-  <strong>Know who owes you. Get it collected, in India's languages.</strong><br>
-  A privacy-first receivables workflow for freelancers, studios and small businesses.
-</p>
-
-<p align="center">
-  <a href="https://godfin.dev/sarvam-integration"><img alt="Try the app" src="https://img.shields.io/badge/Try_the_app-godfin.dev%2Fsarvam--integration-0b2427?style=for-the-badge&labelColor=008173&logo=googlechrome&logoColor=white"></a>
-  <a href="https://github.com/oculusrex14/godfin-sarvam/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/oculusrex14/godfin-sarvam/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Sarvam Year-End Hackathon 2026" src="https://img.shields.io/badge/Sarvam_Year--End_Hackathon-2026-cefa68?style=for-the-badge&labelColor=0b2427">
-  <img alt="Track 03" src="https://img.shields.io/badge/Track_03-Save_More_Money-0b2427?style=for-the-badge">
+  <strong>What could you save this month?</strong><br>
+  Follow a bill into the ledger, ask about spending and spot a renewal worth checking.
 </p>
 
 <p align="center">
   <a href="https://godfin.dev/sarvam-integration"><strong>Try the app →</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://godfin.dev/sarvam-demo"><strong>Read more about the integrations →</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#the-film"><strong>Watch the 50-second film ↓</strong></a>
-  &nbsp;·&nbsp;
-  <a href="docs/SARVAM_INTEGRATION.md"><strong>Sarvam integration evidence →</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://godfin.dev/sarvam-demo">Read more about the integrations</a>
+  &nbsp; · &nbsp;
+  <a href="docs/DAY_2.md">Day 2 integration guide</a>
 </p>
-
----
-
-## The short version
-
-GODFIN is a local-first personal finance product built in India. This hackathon edition isolates one complete money-in workflow, who owes you, how much is overdue and how to get paid. It connects a private invoice ledger to four Sarvam capabilities, Document AI Extract, Saaras v4 speech to text, Mayura Translate and Bulbul v4 Flash text to speech.
-
-It fits **Track 03 — Save More Money** because unpaid receivables are trapped savings for freelancers and small studios. The demo helps them recover that money faster, understand it in their own language and stay in control of every change.
-
-The hosted demo uses verified Sarvam outputs bundled into the page, so visitors consume **zero Sarvam credits**. The repository also includes the server-side integration code that calls Sarvam live when a deployer supplies their own API key.
-
-## What is inside the demo
-
-- **A film at the top of the page.** The 50-second product film plays in a native accessible video player with English captions.
-- **A real receivables ledger.** Three example debtors, invoices, partial payments, payment undo, archive guards and integer-paise arithmetic run in the browser.
-- **Document AI review.** A featured GST bill from the internet becomes 4 line items, ₹3,170.30 in total, vendor, buyer, dates and page citations. Every field remains editable before saving.
-- **Voice payment review.** A featured payment note is transcribed by Saaras v4 into "Received 4000 rupees today by UPI." GODFIN suggests amount and date hints for human review.
-- **Accessible narration.** Portfolio and debtor balances are spoken in English plus 10 Indian languages with Mayura template translation, local number insertion, a numeric guard and Bulbul v4 Flash audio.
-- **A privacy section and an Edge thesis.** The page explains BYOK cloud access, explicit consent, deterministic money rules and why GODFIN has requested access to Sarvam Edge for on-device processing.
-
-## The film
-
-<a href="https://godfin.dev/sarvam-demo#film">
-  <img src="public/video/godfin-sarvam-film.poster.webp" alt="Watch the 50-second GODFIN × Sarvam film" width="100%">
-</a>
 
 <p align="center">
-  <a href="https://godfin.dev/sarvam-demo#film"><strong>▶ Watch the film on the demo page</strong></a>
-  &nbsp;·&nbsp;
-  <a href="public/video/godfin-sarvam-film.mp4">MP4</a>
-  &nbsp;·&nbsp;
-  <a href="public/video/godfin-sarvam-film.webm">WebM</a>
-  &nbsp;·&nbsp;
-  <a href="public/video/godfin-sarvam-film.en.vtt">English captions</a>
+  <a href="https://github.com/oculusrex14/godfin-sarvam/actions/workflows/ci.yml"><img src="https://github.com/oculusrex14/godfin-sarvam/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img alt="Sarvam Year-End Hackathon 2026" src="https://img.shields.io/badge/Sarvam_Year--End_Hackathon-2026-0b2427">
+  <img alt="Track 03 · Save More Money" src="https://img.shields.io/badge/Track_03-Save_More_Money-cefa68">
 </p>
 
-The 50-second film shows Document AI reviewing the featured GST bill, Saaras v4 turning a payment note into a reviewed ₹4,000 UPI payment, and Mayura plus Bulbul narrating the remaining ₹14,160 balance in Hindi. It is rendered for the web at 1280 × 720, 30 fps.
+## Day 2 · The ₹830 question
 
-## Screens in action
+Two subscriptions cost this household about ₹1,830 a month. The ₹1,000 course has two recent uses. The ₹830 storage plan has no usage record. **Does anyone still need that storage?** Diallo can point out the gap. You decide whether to pause the plan. At the same price, a year on pause could save about **₹9,960**.
+
+[**▶ Watch Day 2 · 82 seconds**](https://raw.githubusercontent.com/oculusrex14/godfin-sarvam/main/public/video/godfin-sarvam-day2-film.mp4) &nbsp; · &nbsp; [English captions](public/video/godfin-sarvam-day2-film.en.vtt) &nbsp; · &nbsp; [Read the recorded answers](examples/day-2/answers.json)
+
+| In the film | Ask GODFIN | Check the result |
+| --- | --- | --- |
+| 00:30 · Advisor | Where did my money go this month? | ₹44,000 income less ₹11,000 spending leaves ₹33,000, or 75% of income. |
+| 00:42 · Budgets | How much room do I have? | ₹2,000 for dining and ₹500 for entertainment remain within the two budgets. |
+| 00:48 · Companion | How’s my emergency fund going? | ₹8,000 saved towards ₹50,000 puts the goal at 16%. |
+| 00:53 · Renewals | Where can I save more? | Check storage usage before the 12 September renewal. |
+
+### Sarvam at the heart of GODFIN’s AI
+
+GODFIN supplies the question and the figures it needs. Sarvam 105B on Token Factory explains them. Advisor shows the arithmetic and Diallo offers a shorter check-in. The film shortens replies for readability. The walkthrough preserves all eight original answers and their supporting figures.
+
+```mermaid
+flowchart LR
+  A["GODFIN · selected figures"] --> B["Token Factory · Sarvam 105B"]
+  B --> C["Advisor"]
+  B --> D["Diallo"]
+  C --> E["Check the figures"]
+  D --> E
+  E --> F["You decide"]
+```
+
+Replay an example with Node.js 22 or later. The default command works offline without a key.
+
+```bash
+node examples/day-2/token-factory.mjs --list
+node examples/day-2/token-factory.mjs goal
+node examples/day-2/token-factory.mjs audit
+```
+
+The [standalone example](examples/day-2/token-factory.mjs) also supports a single paid request with your own key and an explicit `--live` flag. The [Day 2 guide](docs/DAY_2.md) explains the two recorded models, how to select another available model, and the trade-offs in self-hosting open weights.
+
+## Day 1 · Get paid in your language
+
+<a href="https://raw.githubusercontent.com/oculusrex14/godfin-sarvam/main/public/video/godfin-sarvam-film.mp4">
+  <img src="assets/banner.png" alt="Day 1. Turn a bill, a voice note and an outstanding balance into a reviewed payment workflow." width="100%">
+</a>
+
+[**▶ Watch Day 1 · 50 seconds**](https://raw.githubusercontent.com/oculusrex14/godfin-sarvam/main/public/video/godfin-sarvam-film.mp4) &nbsp; · &nbsp; [English captions](public/video/godfin-sarvam-film.en.vtt) &nbsp; · &nbsp; [Integration evidence](docs/SARVAM_INTEGRATION.md)
+
+| Try a workflow | What to look for |
+| --- | --- |
+| [Scan the featured bill](https://godfin.dev/sarvam-integration?view=invoices&flow=scan) | Check the four line items and the ₹3,170.30 total against Document AI’s page references. |
+| [Log a payment](https://godfin.dev/sarvam-integration?view=invoices&flow=voice) | Review the ₹4,000 UPI payment that Saaras v4 transcribed from a voice note. |
+| [Hear a balance](https://godfin.dev/sarvam-integration?view=invoices&flow=summary) | Mayura translates the explanation. Bulbul reads the verified balance aloud. |
+
+<details>
+<summary><strong>See the Day 1 screens</strong></summary>
 
 <table>
   <tr>
@@ -94,7 +106,10 @@ The 50-second film shows Document AI reviewing the featured GST bill, Saaras v4 
   </tr>
 </table>
 
-## Sarvam in the product
+</details>
+
+<details>
+<summary><strong>Day 1 models, endpoints and language coverage</strong></summary>
 
 | Sarvam capability | What it does here | Live request | Code |
 |---|---|---|---|
@@ -113,70 +128,23 @@ The exact request shapes, model names, language rules, failure paths and guardra
 | Mayura Translate and Bulbul v4 Flash output | English plus 10 Indian languages, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. |
 | Fallback | Saaras transcripts remain readable and editable for every supported language. Spoken output falls back to English for languages outside the voice set. |
 
-## The end-to-end flow
+</details>
 
-```mermaid
-flowchart LR
-  subgraph Browser["GODFIN web demo"]
-    UI["Invoices · review dialogs · ledger"]
-    Store["Browser-local ledger"]
-    Assets["Verified bundled Sarvam outputs"]
-    Film["50-second film"]
-  end
-
-  subgraph Server["Optional live API routes"]
-    API["/api/sarvam-demo/*"]
-    Guard["Consent · type · size · rate limit"]
-    Adapter["Sarvam server adapter"]
-  end
-
-  Sarvam["Sarvam APIs"]
-
-  UI --> Store
-  UI -. hosted demo path .-> Assets
-  Film --> UI
-  UI -. BYOK or self-hosted path .-> API
-  API --> Guard --> Adapter --> Sarvam
-  Sarvam --> Adapter --> Guard --> UI
-```
-
-The browser-local ledger and the live API adapter share the same contracts. Whatever path a deployer chooses, the ledger only changes after a person reviews and approves an invoice or payment.
-
-## See each flow on the live page
-
-| Flow | Direct link |
-|---|---|
-| Try the app | [Open the interactive demo](https://godfin.dev/sarvam-integration) |
-| Scan a bill with Document AI | [Open the featured bill workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=scan) |
-| Speak a payment note with Saaras v4 | [Open the voice payment workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=voice) |
-| Hear a translated summary | [Open the portfolio narration workflow](https://godfin.dev/sarvam-integration?view=invoices&flow=summary) |
-| Review debtors and balances | [Open the debtor view](https://godfin.dev/sarvam-integration?view=debtors) |
-| Read more about the integrations | [Open the landing page and film](https://godfin.dev/sarvam-demo) |
-
-## Privacy, consent and credit safety
-
-- **Zero visitor credit use.** The hosted page plays bundled outputs that were generated by real Sarvam calls. A visitor never triggers a paid call by clicking around the demo.
-- **BYOK for live routes.** The repository includes the real server code for Document AI, Saaras, Mayura and Bulbul. Deployers can add their own `SARVAM_API_KEY` server-side to enable the live API routes.
-- **Consent gates are visible.** The scan and voice dialogs explain clearly that the cloud step sends a bill or recording to Sarvam servers. On-device processing is discussed separately as the Sarvam Edge proposal.
-- **Keys stay server-side.** No Sarvam key is exposed through a `NEXT_PUBLIC_` variable or sent to the browser.
-- **Deterministic money rules.** Ledger arithmetic, overpayment checks, undo, archive guards and narration number checks are ordinary application code. Sarvam outputs stay proposals until reviewed.
-- **Local browser data.** The demo keeps its ledger and source preview in the visitor's browser session. No account, customer data, billing system or desktop vault is included in this public repository.
-- **Sarvam Edge access has been requested.** GODFIN has asked to evaluate Edge for on-device document and voice processing. No Edge code is bundled here.
-
-## Run it locally
-
-Requirements are Node.js 22 or newer and npm.
+## Run both days
 
 ```bash
 git clone https://github.com/oculusrex14/godfin-sarvam.git
 cd godfin-sarvam
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for the landing page and film, and [http://localhost:3000/sarvam-integration](http://localhost:3000/sarvam-integration) to try the app. The prebuilt judge walkthrough works without any environment variables.
+Open the [five-day roadmap](http://localhost:3000/sarvam-demo), [Day 1](http://localhost:3000/sarvam-day1) or [Day 2](http://localhost:3000/sarvam-demo/day-2). The last three checkpoints describe planned experiments. Browser walkthroughs use bundled outputs and need no provider credentials.
 
-### Enable live Sarvam API routes
+<details>
+<summary><strong>Optional Day 1 live API setup</strong></summary>
+
+Use your own key for server requests. These can consume credits.
 
 ```bash
 cp .env.example .env.local
@@ -209,85 +177,22 @@ curl -sS -X POST http://localhost:3000/api/sarvam-demo/narrate \
 
 The live routes apply bounded upload sizes, file type checks, timeouts, response limits and a server-side rate guard. The guard is in memory for each instance. A public deployment with a shared key should add a durable store or platform rate limit.
 
-### Deploy your own
+</details>
 
-This repository deploys as a standard Next.js 15 application on Vercel or any Node.js 22 host.
+## What stays private
 
-1. Import `oculusrex14/godfin-sarvam` into Vercel, or run `vercel --prod` from the project root.
-2. Set `NEXT_PUBLIC_SITE_URL` to the production origin, for example `https://your-domain.example`.
-3. Leave `SARVAM_API_KEY` unset for a credit-safe public walkthrough. The film, bill, audio and review workflows remain fully available.
-4. To enable the live API routes, add your own key and `SARVAM_DEMO_ENABLED=true` server-side, then add durable rate limiting for public traffic.
+- The public project contains examples, films, the standalone walkthroughs and the Sarvam calls needed to reproduce them. The desktop app and customer records stay outside the repository.
+- The Day 1 ledger stays in the browser. The Day 2 questions use a fixed example household and never change the ledger, transfer money or cancel a plan.
+- GODFIN has requested [Sarvam Edge access](docs/SARVAM_EDGE.md) to explore on-device processing. The current recorded outputs came from hosted models.
 
-The landing page and film are live at [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo), and the interactive demo is live at [godfin.dev/sarvam-integration](https://godfin.dev/sarvam-integration). Both are served from the GODFIN production website.
-
-## Verify
-
-```bash
-npm run verify
-```
-
-The command runs lint, TypeScript, unit and contract tests, prebuilt media checks and a production Next.js build. The tests cover
-
-- Document AI request shape, authentication header, response normalization, dates, lines and citations
-- Saaras v4 multipart transcription and language code mapping
-- Mayura template translation and Bulbul v4 Flash model and speaker selection
-- number preservation across Indic digits and English fallback when a translation drifts
-- prebuilt manifest integrity and every audio, bill, film, caption, poster and font asset
-- deterministic ledger narration templates and template injection rejection
-
-## Project structure
-
-```text
-src/
-  app/
-    page.tsx                         Landing page, film and demo
-    sarvam-demo/                     Standalone /sarvam-demo route and scoped styles
-    sarvam-integration/              App-style walkthrough route
-    api/sarvam-demo/                 Live Sarvam-backed route handlers
-  components/
-    sarvam-demo/                     Ledger UI, dialogs, forms, prebuilt manifest
-    sarvam-integration/              Deep-linkable walkthrough shell
-  lib/
-    sarvam-demo-core.ts              Narration templates, numeric guard, validation
-    sarvam-demo-server.ts            Real Sarvam API client
-    sarvam-demo-guard.ts             Server-side rate guard
-public/
-  video/                             Film MP4, WebM, poster and captions
-  sarvam-demo/                       Featured bill and verified audio clips
-  fonts/                             Manrope font and its licence
-assets/                              Banner, social card and README screenshots
-docs/                                Integration evidence, architecture, guide and checklist
-tests/                               Node test suites
-scripts/                             Asset verification
-```
-
-## Sarvam Edge
-
-GODFIN is local-first, so the Edge integration matters to us. Sarvam Edge is Sarvam's on-device stack for Indian languages. Its speech stack is positioned under 1 GB and its variants target Qualcomm, NVIDIA, Intel and Apple Silicon. Vision OCR has been shown reading an Odia document offline on a laptop.
-
-For GODFIN, Edge would mean that bill scans, payment voice notes and spoken balances could be processed on the same computer that holds the ledger. That is why **we have requested access to evaluate Sarvam Edge for GODFIN's desktop app**. The current demo uses the hosted Sarvam APIs and describes Edge as the next privacy step. Read more in [docs/SARVAM_EDGE.md](docs/SARVAM_EDGE.md).
-
-## Hackathon context
-
-| Item | Status |
-|---|---|
-| Event | Sarvam Year-End Hackathon · 25–30 December 2026 |
-| Main track | **Track 03 — Save More Money** |
-| Public repository | This clean, self-contained repository |
-| Try the app | [godfin.dev/sarvam-integration](https://godfin.dev/sarvam-integration) |
-| Landing page and film | [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo) |
-| Film | 50 seconds, English captions, bundled in the page and repository |
-| Actual Sarvam API calls | Yes. Server adapters and tests cover all four models. Hosted visitors use verified bundled outputs to protect credits. |
-| Sarvam Edge | Access requested. Proposed on-device fit, no claim of implementation. |
-| Licence | PolyForm Noncommercial 1.0.0. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). |
-
-More detail lives in [docs/SUBMISSION.md](docs/SUBMISSION.md), [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Run `npm run verify` for lint, type checks, tests, bundled media checks and the production build. Start with the [walkthrough](docs/DEMO_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [privacy notes](docs/PRIVACY.md) or [submission overview](docs/SUBMISSION.md).
 
 ---
 
 <p align="center">
-  <strong>Built in India, for India's languages.</strong><br>
+  <strong>Built in India, for India.</strong><br>
   <a href="https://godfin.dev/sarvam-integration">Try the app</a> ·
   <a href="https://godfin.dev/sarvam-demo">Read more about the integrations</a> ·
-  <a href="https://godfin.dev">godfin.dev</a> · <a href="https://github.com/oculusrex14/godfin-sarvam">GitHub</a> · <a href="https://www.sarvam.ai/year-end-hackathon">Sarvam Year-End Hackathon</a>
+  <a href="LICENSE">PolyForm Noncommercial 1.0.0</a> ·
+  <a href="THIRD_PARTY_NOTICES.md">Credits</a>
 </p>

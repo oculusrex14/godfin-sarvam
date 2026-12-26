@@ -1,0 +1,218 @@
+[
+  {
+    "id": "where-money-went",
+    "workflow": "advisor",
+    "model": "sarvam-105b",
+    "question": "Where did my money go in July, and how much did I keep?",
+    "answer": "In July 2026, your verified income was ₹44,000, and your included spending was ₹11,000, comprising Food & Dining ₹10,000 and Entertainment ₹1,000. You kept ₹33,000, reflecting a 75% savings rate.",
+    "next_step": "Review the Reports or Transactions section to inspect the detailed July breakdown.",
+    "evidence": [
+      {
+        "label": "Verified income · July 2026",
+        "value": "₹44,000"
+      },
+      {
+        "label": "Included spending · July 2026",
+        "value": "₹11,000"
+      },
+      {
+        "label": "Left after spending",
+        "value": "₹33,000 · 75% savings rate"
+      },
+      {
+        "label": "Food & Dining · largest category",
+        "value": "₹10,000"
+      }
+    ]
+  },
+  {
+    "id": "budget-behaviour",
+    "workflow": "advisor",
+    "model": "sarvam-105b",
+    "question": "Am I staying within my budget, and what spending habits should I notice?",
+    "answer": "Your July 2026 category budgets remain within limits, with ₹2,000 left in Food & Dining and ₹500 left in Entertainment, leaving ₹2,500 across both. For January–June 2026, notice your 72.7% discretionary ratio and the six flexible purchases of ₹500 or less totalling ₹1,860, which was 6.2% of included spending.",
+    "next_step": "Review the Behavior Insights section for January–June 2026 to examine your discretionary ratio and small flexible purchases.",
+    "evidence": [
+      {
+        "label": "Food & Dining budget",
+        "value": "₹2,000 left of ₹12,000"
+      },
+      {
+        "label": "Entertainment budget",
+        "value": "₹500 left of ₹1,500"
+      },
+      {
+        "label": "Budget left across both categories",
+        "value": "₹2,500"
+      },
+      {
+        "label": "Budget adherence · Jan–Jun 2026",
+        "value": "83.3% of months within the ₹12,000 limit"
+      },
+      {
+        "label": "Discretionary share · Jan–Jun 2026",
+        "value": "72.7% of spending"
+      }
+    ]
+  },
+  {
+    "id": "watch-first",
+    "workflow": "advisor",
+    "model": "sarvam-105b",
+    "question": "Which spending habit from my behaviour insights should I watch first?",
+    "answer": "You should first watch the January–June 2026 discretionary ratio of 72.7%, which connects to the six flexible purchases of ₹500 or less that totalled ₹1,860, representing 6.2% of included spending.",
+    "next_step": "Review the Behavior Insights section for January–June 2026 to analyse these flexible purchases.",
+    "evidence": [
+      {
+        "label": "Discretionary ratio · Jan–Jun 2026",
+        "value": "72.7%"
+      },
+      {
+        "label": "Small purchases ≤ ₹500",
+        "value": "₹1,860 across 6 purchases · 6.2% of included spending"
+      },
+      {
+        "label": "Budget adherence · Jan–Jun 2026",
+        "value": "83.3% of months"
+      },
+      {
+        "label": "Routine stability",
+        "value": "87.5 / 100"
+      }
+    ]
+  },
+  {
+    "id": "save-more",
+    "workflow": "advisor",
+    "model": "sarvam-105b",
+    "question": "Where can I save more without making life harder?",
+    "answer": "You can save more by pausing the Cloud storage plan at ₹830 per month since no usage check is recorded, while keeping the confirmed Online course plan active with its recent uses. You also have ₹2,500 remaining across your July Food & Dining and Entertainment category budgets to direct toward your goals. Nothing is cancelled without your approval.",
+    "next_step": "Check Cloud storage usage before 12 Sep 2026 to confirm pausing.",
+    "evidence": [
+      {
+        "label": "Cloud storage plan",
+        "value": "₹830/month · no usage check recorded"
+      },
+      {
+        "label": "Potential saving if paused",
+        "value": "₹830/month · ₹9,960/year"
+      },
+      {
+        "label": "Food & Dining budget left",
+        "value": "₹2,000"
+      },
+      {
+        "label": "Emergency fund still needed",
+        "value": "₹42,000 by 30 Jun 2027"
+      }
+    ]
+  },
+  {
+    "id": "checkin",
+    "workflow": "companion",
+    "model": "sarvam-105b-conversations",
+    "question": "Give me a quick money check-in for July.",
+    "answer": "In July 2026, verified income was ₹44,000 against included spending of ₹11,000, leaving ₹33,000 and a 75% savings rate. You have ₹2,500 remaining across your active category budgets and a net worth of ₹88,300.",
+    "next_step": "Open the July 2026 report to review your income, spending and savings.",
+    "evidence": [
+      {
+        "label": "Verified income · July 2026",
+        "value": "₹44,000"
+      },
+      {
+        "label": "Included spending",
+        "value": "₹11,000"
+      },
+      {
+        "label": "Left after spending",
+        "value": "₹33,000 · 75% savings rate"
+      },
+      {
+        "label": "Category budgets left",
+        "value": "₹2,500"
+      },
+      {
+        "label": "Net worth · 31 Jul 2026",
+        "value": "₹88,300"
+      }
+    ]
+  },
+  {
+    "id": "goal",
+    "workflow": "companion",
+    "model": "sarvam-105b-conversations",
+    "question": "How is my emergency fund going?",
+    "answer": "Your emergency fund has ₹8,000 saved out of ₹50,000, which is 16%, and you still need ₹42,000 by 30 June 2027. The progress is steady, so you can keep tracking it in your goals.",
+    "next_step": "Open Budget & Goals to plan your monthly contribution toward the emergency fund.",
+    "evidence": [
+      {
+        "label": "Emergency fund",
+        "value": "₹8,000 of ₹50,000 · 16%"
+      },
+      {
+        "label": "Still needed",
+        "value": "₹42,000"
+      },
+      {
+        "label": "Target date",
+        "value": "30 June 2027"
+      }
+    ]
+  },
+  {
+    "id": "companion-subs",
+    "workflow": "companion",
+    "model": "sarvam-105b-conversations",
+    "question": "What am I paying for every month?",
+    "answer": "You pay ₹1,830 per month for two confirmed subscriptions: the Online course plan at ₹1,000 and the Cloud storage plan at about ₹830. CINEMA STREAMING ₹1,000 and CITY POWER ₹1,850 are unconfirmed estimates, not confirmed subscriptions.",
+    "next_step": "Check your Cloud storage usage before the next payment on 12 Sep 2026.",
+    "evidence": [
+      {
+        "label": "Confirmed subscriptions",
+        "value": "₹1,830/month · 2 active"
+      },
+      {
+        "label": "Annual projection",
+        "value": "₹21,960/year"
+      },
+      {
+        "label": "Online course plan",
+        "value": "₹1,000/month · 2 recent uses"
+      },
+      {
+        "label": "Cloud storage plan",
+        "value": "≈ ₹830/month · no usage check recorded"
+      }
+    ]
+  },
+  {
+    "id": "audit",
+    "workflow": "subscriptions",
+    "model": "sarvam-105b",
+    "question": "What do my subscriptions cost per month?",
+    "answer": "Your confirmed active subscriptions total ₹1,830 per month or ₹21,960 per year: the Online course plan at ₹1,000 per month with 2 recent uses, and the Cloud storage plan at about ₹830 per month with no usage check recorded and next due 12 Sep 2026. Pausing the Cloud storage plan is the clearest saving, offering about ₹830 per month or ₹9,960 per year. CINEMA STREAMING ₹1,000 and CITY POWER ₹1,850 are unconfirmed estimates rather than confirmed subscriptions.",
+    "next_step": "Review Cloud storage usage before 12 Sep 2026 and decide whether to pause it.",
+    "evidence": [
+      {
+        "label": "Confirmed subscriptions",
+        "value": "₹1,830/month · ₹21,960/year"
+      },
+      {
+        "label": "Online course plan",
+        "value": "₹1,000/month · next 7 Sep 2026 · 2 uses"
+      },
+      {
+        "label": "Cloud storage plan",
+        "value": "$10 ≈ ₹830/month · next 12 Sep 2026 · no usage check recorded"
+      },
+      {
+        "label": "Potential saving if paused",
+        "value": "₹830/month · ₹9,960/year"
+      },
+      {
+        "label": "Unconfirmed estimates",
+        "value": "CINEMA STREAMING ₹1,000/mo · CITY POWER ₹1,850/mo"
+      }
+    ]
+  }
+]

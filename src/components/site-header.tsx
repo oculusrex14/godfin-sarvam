@@ -23,10 +23,10 @@ export function SiteHeader() {
           <span className="brand-partner">Sarvam</span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          <Link href="/#top">The demo</Link>
-          <Link href="/#integrations-heading">Sarvam in GODFIN</Link>
-          <Link href="/#voice-heading">Voice pipeline</Link>
-          <Link href="/#sarvam-edge">Edge</Link>
+          <Link href="/sarvam-demo">Roadmap</Link>
+          <Link href="/sarvam-day1">Day 1 · Bills</Link>
+          <Link href="/sarvam-demo/day-2">Day 2 · AI</Link>
+          <Link href="/sarvam-day1#sarvam-edge">Edge</Link>
           <a href={repoUrl} rel="noreferrer" target="_blank">GitHub ↗</a>
         </nav>
         <div className="nav-actions">
@@ -39,10 +39,10 @@ export function SiteHeader() {
               <span />
             </summary>
             <nav aria-label="Mobile navigation" onClick={closeMenu}>
-              <Link href="/#top">The demo</Link>
-              <Link href="/#integrations-heading">Sarvam in GODFIN</Link>
-              <Link href="/#voice-heading">Voice pipeline</Link>
-              <Link href="/#sarvam-edge">Edge</Link>
+              <Link href="/sarvam-demo">Roadmap</Link>
+              <Link href="/sarvam-day1">Day 1 · Bills</Link>
+              <Link href="/sarvam-demo/day-2">Day 2 · AI</Link>
+              <Link href="/sarvam-day1#sarvam-edge">Edge</Link>
               <a href={repoUrl} rel="noreferrer" target="_blank">GitHub ↗</a>
               <Link href="/sarvam-integration">Try the app</Link>
             </nav>

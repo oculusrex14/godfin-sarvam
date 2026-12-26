@@ -1,8 +1,19 @@
 # Judge walkthrough
 
-## One-minute path
+## Day 2 · The ₹830 question
 
-1. Open [godfin.dev/sarvam-demo](https://godfin.dev/sarvam-demo) and watch the 50-second film at the top.
+[Watch the 82-second film](../public/video/godfin-sarvam-day2-film.mp4) or open [Day 2](http://localhost:3000/sarvam-demo/day-2) after starting the project locally.
+
+1. Choose **Advisor** and ask about spending. Open **Check the figures** to trace the ₹33,000 left to ₹44,000 income and ₹11,000 spending.
+2. Choose **Companion** and check the emergency fund. ₹8,000 towards ₹50,000 equals 16%.
+3. Open the subscription review. The course has two recent uses. The storage plan has no recorded usage check. Ask what you would need to verify before pausing it.
+4. Compare the [eight replies](../examples/day-2/answers.json) with the film. The recording uses shorter on-screen lines. The interactive page keeps the original replies.
+
+Read the [Day 2 integration guide](DAY_2.md) to try the API separately or replay the examples offline.
+
+## Day 1 · One-minute path
+
+1. [Read more about the integrations](https://godfin.dev/sarvam-demo) or watch the [50-second Day 1 film](../public/video/godfin-sarvam-film.mp4).
 2. Choose **Try the app** or **Scan a bill** to open the interactive demo at [godfin.dev/sarvam-integration](https://godfin.dev/sarvam-integration), or open the scan flow directly.
 3. Confirm the featured bill is uploaded, tick the consent box and choose **Send to Sarvam Document AI**.
 4. Review the 4 line items, ₹3,170.30 total, vendor, buyer and page citations. Save the invoice to the example ledger.
@@ -41,7 +52,7 @@ The initial ledger has three example debtors and three invoices. **Reset example
 ## Local reproduction
 
 ```bash
-npm install
+npm ci
 npm run verify
 npm run dev
 ```

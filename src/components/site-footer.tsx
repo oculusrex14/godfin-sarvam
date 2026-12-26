@@ -14,13 +14,14 @@ export function SiteFooter() {
             <Link aria-label="GODFIN × Sarvam demo home" href="/">
               <GodfinLogo />
             </Link>
-            <p>Built in India, for India’s languages. A private receivables workflow for Track 03 — Save More Money.</p>
-            <small>Bundled outputs from real Sarvam calls keep the hosted demo credit-safe. Live API routes use a server-side key.</small>
+            <p>Built in India, for India’s languages. Collect a payment, check a budget and review the next renewal.</p>
+            <small>Explore the recorded Sarvam responses without connecting an account.</small>
           </div>
           <nav aria-label="Demo">
             <strong>Demo</strong>
             <Link href="/">Overview</Link>
-            <Link href="/#film">The film</Link>
+            <Link href="/sarvam-day1#film">Day 1 film</Link>
+            <Link href="/sarvam-demo/day-2#day-2-film">Day 2 film</Link>
             <Link href="/sarvam-integration">Try the app</Link>
           </nav>
           <nav aria-label="Project">

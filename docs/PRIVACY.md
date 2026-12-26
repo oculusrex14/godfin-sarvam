@@ -2,7 +2,13 @@
 
 GODFIN's full product is local-first. This public demo keeps that principle visible while using hosted Sarvam APIs only where consent is explicit.
 
-## What stays in the browser
+## Day 2 · A fixed household
+
+The questions, answers and supporting figures are public examples. The walkthrough reads them locally. It cannot access a visitor’s ledger or make a payment. The annual estimate uses twelve months at the rounded ₹830 rate. Usage is unknown. A person would need to check files, backups and dependencies before making a change.
+
+Running the [CLI](../examples/day-2/token-factory.mjs) with `--live` and your own key sends a question and selected example figures to Token Factory. That optional command can consume credits. The key stays in the process environment. No key is needed for browser playback or offline replay.
+
+## Day 1 · What stays in the browser
 
 - The example ledger of three debtors and three invoices.
 - Invoices, bills, payments and narration settings the visitor edits.
