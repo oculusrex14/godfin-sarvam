@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const manifest = JSON.parse(
-  readFileSync(resolve(root, "src/components/sarvam-demo/data/sarvam-prebuilt.json"), "utf8"),
+  readFileSync(resolve(root, "examples/day-1/outputs.json"), "utf8"),
 );
 
 if (manifest.provider !== "sarvam") {
@@ -41,8 +41,9 @@ const required = [
   ["public/video/godfin-sarvam-film.webm", 1_000_000],
   ["public/video/godfin-sarvam-film.poster.webp", 10_000],
   ["public/video/godfin-sarvam-film.en.vtt", 100],
-  ["public/fonts/manrope.woff2", 5_000],
-  ["public/og-card.png", 20_000],
+  ["public/video/godfin-sarvam-day2-film.mp4", 1_000_000],
+  ["public/video/godfin-sarvam-day2-film.poster.webp", 10_000],
+  ["public/video/godfin-sarvam-day2-film.en.vtt", 100],
 ];
 
 for (const [relative, minimum] of required) {
@@ -53,5 +54,5 @@ for (const [relative, minimum] of required) {
 }
 
 console.log(
-  `Verified ${new Set(media).size} demo media files, the 50-second film, captions and social card.`,
+  `Verified ${new Set(media).size} Sarvam example assets, both films, posters and English captions.`,
 );

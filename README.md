@@ -12,11 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://godfin.dev/sarvam-integration"><strong>Try the app →</strong></a>
+  <a href="https://godfin.dev/sarvam-integration-day1"><strong>Try Day 1 · Bills &amp; voice →</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://godfin.dev/sarvam-demo">Read more about the integrations</a>
-  &nbsp; · &nbsp;
-  <a href="docs/DAY_2.md">Day 2 integration guide</a>
+  <a href="https://godfin.dev/sarvam-integration-day2"><strong>Try Day 2 · Advisor &amp; Companion →</strong></a><br>
+  <a href="https://godfin.dev/sarvam-demo">Explore the five-day roadmap</a>
 </p>
 
 <p align="center">
@@ -26,6 +25,8 @@
 </p>
 
 ## Day 2 · The ₹830 question
+
+[**Try the app →**](https://godfin.dev/sarvam-integration-day2) · [Read more about Day 2](https://godfin.dev/sarvam-demo/day-2) · [Token Factory guide](docs/DAY_2.md)
 
 Two subscriptions cost this household about ₹1,830 a month. The ₹1,000 course has two recent uses. The ₹830 storage plan has no usage record. **Does anyone still need that storage?** Diallo can point out the gap. You decide whether to pause the plan. At the same price, a year on pause could save about **₹9,960**.
 
@@ -64,6 +65,8 @@ The [standalone example](examples/day-2/token-factory.mjs) also supports a singl
 
 ## Day 1 · Get paid in your language
 
+[**Try the app →**](https://godfin.dev/sarvam-integration-day1) · [Read more about Day 1](https://godfin.dev/sarvam-day1) · [Recorded API results](examples/day-1/outputs.json)
+
 <a href="https://raw.githubusercontent.com/oculusrex14/godfin-sarvam/main/public/video/godfin-sarvam-film.mp4">
   <img src="assets/banner.png" alt="Day 1. Turn a bill, a voice note and an outstanding balance into a reviewed payment workflow." width="100%">
 </a>
@@ -72,9 +75,9 @@ The [standalone example](examples/day-2/token-factory.mjs) also supports a singl
 
 | Try a workflow | What to look for |
 | --- | --- |
-| [Scan the featured bill](https://godfin.dev/sarvam-integration?view=invoices&flow=scan) | Check the four line items and the ₹3,170.30 total against Document AI’s page references. |
-| [Log a payment](https://godfin.dev/sarvam-integration?view=invoices&flow=voice) | Review the ₹4,000 UPI payment that Saaras v4 transcribed from a voice note. |
-| [Hear a balance](https://godfin.dev/sarvam-integration?view=invoices&flow=summary) | Mayura translates the explanation. Bulbul reads the verified balance aloud. |
+| [Scan the featured bill](https://godfin.dev/sarvam-integration-day1?view=invoices&flow=scan) | Check the four line items and the ₹3,170.30 total against Document AI’s page references. |
+| [Log a payment](https://godfin.dev/sarvam-integration-day1?view=invoices&flow=voice) | Review the ₹4,000 UPI payment that Saaras v4 transcribed from a voice note. |
+| [Hear a balance](https://godfin.dev/sarvam-integration-day1?view=invoices&flow=summary) | Mayura translates the explanation. Bulbul reads the verified balance aloud. |
 
 <details>
 <summary><strong>See the Day 1 screens</strong></summary>
@@ -130,7 +133,9 @@ The exact request shapes, model names, language rules, failure paths and guardra
 
 </details>
 
-## Run both days
+## Run the integration examples
+
+The app runs at [godfin.dev](https://godfin.dev). This repository contains Sarvam request handlers, a Token Factory CLI, recorded results, tests and the two films. Use Node.js 22 or later to run the API examples locally.
 
 ```bash
 git clone https://github.com/oculusrex14/godfin-sarvam.git
@@ -139,12 +144,12 @@ npm ci
 npm run dev
 ```
 
-Open the [five-day roadmap](http://localhost:3000/sarvam-demo), [Day 1](http://localhost:3000/sarvam-day1) or [Day 2](http://localhost:3000/sarvam-demo/day-2). The last three checkpoints describe planned experiments. Browser walkthroughs use bundled outputs and need no provider credentials.
+Check [the API index](http://localhost:3000/) and [Day 1 status](http://localhost:3000/api/sarvam-demo/status). Live calls are off by default. For Day 2, run `npm run day2 -- goal` to replay a saved answer without a key.
 
 <details>
 <summary><strong>Optional Day 1 live API setup</strong></summary>
 
-Use your own key for server requests. These can consume credits.
+Use your own key for server requests. These can consume credits. Keep these routes local when experimenting.
 
 ```bash
 cp .env.example .env.local
@@ -181,7 +186,7 @@ The live routes apply bounded upload sizes, file type checks, timeouts, response
 
 ## What stays private
 
-- The public project contains examples, films, the standalone walkthroughs and the Sarvam calls needed to reproduce them. The desktop app and customer records stay outside the repository.
+- The desktop app, browser interface, ledger implementation and customer records stay outside this integration repository.
 - The Day 1 ledger stays in the browser. The Day 2 questions use a fixed example household and never change the ledger, transfer money or cancel a plan.
 - GODFIN has requested [Sarvam Edge access](docs/SARVAM_EDGE.md) to explore on-device processing. The current recorded outputs came from hosted models.
 
@@ -191,7 +196,8 @@ Run `npm run verify` for lint, type checks, tests, bundled media checks and the 
 
 <p align="center">
   <strong>Built in India, for India.</strong><br>
-  <a href="https://godfin.dev/sarvam-integration">Try the app</a> ·
+  <a href="https://godfin.dev/sarvam-integration-day1">Try Day 1</a> ·
+  <a href="https://godfin.dev/sarvam-integration-day2">Try Day 2</a> ·
   <a href="https://godfin.dev/sarvam-demo">Read more about the integrations</a> ·
   <a href="LICENSE">PolyForm Noncommercial 1.0.0</a> ·
   <a href="THIRD_PARTY_NOTICES.md">Credits</a>

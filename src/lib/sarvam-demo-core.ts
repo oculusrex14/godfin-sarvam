@@ -793,19 +793,3 @@ export function normalizeExtraction(results: unknown): {
     usage: resultsRecord.usage ?? null,
   };
 }
-
-export function localISODate(date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(date);
-}
-
-export function shiftISODate(isoDate: string, days: number): string {
-  const parsed = new Date(isoDate + "T00:00:00Z");
-  if (Number.isNaN(parsed.getTime())) return isoDate;
-  parsed.setUTCDate(parsed.getUTCDate() + days);
-  return parsed.toISOString().slice(0, 10);
-}

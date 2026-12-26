@@ -35,8 +35,8 @@ export type SarvamDemoSettings = {
 };
 
 export function getSarvamDemoSettings(): SarvamDemoSettings {
-  const enabled = process.env.SARVAM_DEMO_ENABLED !== "false";
-  const rawKey = (process.env.SARVAM_API_KEY || "").trim();
+  const enabled = process.env.SARVAM_DEMO_ENABLED === "true";
+  const rawKey = enabled ? (process.env.SARVAM_API_KEY || "").trim() : "";
   const apiKey =
     rawKey && !rawKey.includes("\n") && !rawKey.includes("\r")
       ? rawKey

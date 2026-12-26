@@ -160,7 +160,6 @@ test("prebuilt Sarvam manifest is consistent and every embedded audio asset exis
     provider?: string;
     featuredBill: {
       fields: { currency?: string; total_minor?: number; line_items: unknown[] };
-      jobId?: string;
       annotations: Record<string, unknown>;
     };
     featuredVoiceNote: { transcript?: string; model?: string; audioUrl?: string };
@@ -173,7 +172,7 @@ test("prebuilt Sarvam manifest is consistent and every embedded audio asset exis
   };
   const manifest = JSON.parse(
     readFileSync(
-      new URL("../src/components/sarvam-demo/data/sarvam-prebuilt.json", import.meta.url),
+      new URL("../examples/day-1/outputs.json", import.meta.url),
       "utf8",
     ),
   ) as TestManifest;
@@ -181,7 +180,7 @@ test("prebuilt Sarvam manifest is consistent and every embedded audio asset exis
   assert.equal(manifest.featuredBill.fields.currency, "INR");
   assert.equal(manifest.featuredBill.fields.total_minor, 317_030);
   assert.equal(manifest.featuredBill.fields.line_items.length, 4);
-  assert.ok(manifest.featuredBill.jobId);
+  assert.doesNotMatch(JSON.stringify(manifest), /"(?:jobId|document_id|response_id|request_id)"\s*:/);
   assert.ok(manifest.featuredBill.annotations.total_amount);
   assert.match(manifest.featuredVoiceNote.transcript || "", /4000 rupees today by UPI/);
   assert.equal(manifest.featuredVoiceNote.model, "saaras:v4");
@@ -229,13 +228,12 @@ test("prebuilt Sarvam manifest is consistent and every embedded audio asset exis
 });
 
 
-test("film, captions, poster and font assets are present for the embedded page", () => {
+test("the Day 1 film, captions and poster are available", () => {
   const assets = [
     "../public/video/godfin-sarvam-film.mp4",
     "../public/video/godfin-sarvam-film.webm",
     "../public/video/godfin-sarvam-film.poster.webp",
     "../public/video/godfin-sarvam-film.en.vtt",
-    "../public/fonts/manrope.woff2",
   ];
   for (const relative of assets) {
     const path = fileURLToPath(new URL(relative, import.meta.url));

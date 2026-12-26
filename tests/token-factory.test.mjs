@@ -65,7 +65,7 @@ test("Provider failures reveal neither the body nor keys", async () => {
   await assert.rejects(call(Response.json({ choices: [] })), /no answer/);
 });
 
-test("The local Day 2 page ships the film with English captions and no live client", () => {
+test("Day 2 has its film, poster and month-neutral English captions", () => {
   const prefix = "public/video/godfin-sarvam-day2-film.";
   const caption = readFileSync(load(prefix + "en.vtt"), "utf8");
   assert.match(caption, /^WEBVTT/);
@@ -75,8 +75,6 @@ test("The local Day 2 page ships the film with English captions and no live clie
   assert.doesNotMatch(caption, /tax filing/);
   assert.ok(statSync(load(prefix + "poster.webp")).size > 10000);
   assert.equal(readFileSync(load(prefix + "mp4")).subarray(4, 8).toString(), "ftyp");
-  for (const file of ["page.tsx", "questions.tsx"]) {
-    const source = readFileSync(load("src/app/sarvam-demo/day-2/" + file), "utf8");
-    assert.doesNotMatch(source, /SARVAM_API_KEY|fetch\(|token-factory\.mjs|tax filing|\/demo-app\//i);
-  }
+  assert.doesNotMatch(caption, /\bJul(?:y)?\b/i);
+  assert.match(caption, /this month/i);
 });

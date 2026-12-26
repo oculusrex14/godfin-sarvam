@@ -8,7 +8,7 @@ The film uses “this month” throughout. The example behind it is July 2026. T
 
 ## What you can try
 
-Run `npm ci` and `npm run dev`, then open [the Day 2 walkthrough](http://localhost:3000/sarvam-demo/day-2). Select any of the eight questions, then open **Check the figures**. No provider account is needed. The film shows these interactions in GODFIN’s website demo. This repository contains a small, independent walkthrough and the integration example.
+[Open Advisor](https://godfin.dev/sarvam-integration-day2), [talk to Diallo](https://godfin.dev/sarvam-integration-day2/dashboard?companion=chat) or [check subscriptions](https://godfin.dev/sarvam-integration-day2/subscriptions). Pick a question and open **Check the figures** to see its evidence. No provider account is needed. [Watch the film and read about Day 2](https://godfin.dev/sarvam-demo/day-2).
 
 | Experience | What you can ask | Recorded model |
 | --- | --- | --- |

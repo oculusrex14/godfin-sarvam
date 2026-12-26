@@ -12,7 +12,6 @@
     "assetPath": "/sarvam-demo/featured-bill.png",
     "mimeType": "image/png",
     "sizeBytes": 146376,
-    "jobId": "01a2ac01-f467-767a-be5e-c5c34e7e2717",
     "status": "completed",
     "mode": "basic",
     "language": "en-IN",
@@ -63,7 +62,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "region_norm": [
               0.438125,
@@ -79,7 +77,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "bbox_norm": [
               0.211875,
@@ -101,7 +98,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "bbox_norm": [
               0.224375,
@@ -123,7 +119,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "bbox_norm": [
               0.709375,
@@ -146,7 +141,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "bbox_norm": [
               0.743125,
@@ -169,7 +163,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "bbox_norm": [
               0.74375,
@@ -191,7 +184,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "bbox_norm": [
               0.775625,
@@ -213,7 +205,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "region_norm": [
               0.715,
@@ -229,7 +220,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "region_norm": [
               0.7175,
@@ -245,7 +235,6 @@
         "sources": [
           {
             "page_num": 1,
-            "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
             "filename": "featured-bill.png",
             "bbox_norm": [
               0.71,
@@ -269,7 +258,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -285,7 +273,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -301,7 +288,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -319,7 +305,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -335,7 +320,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -351,7 +335,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -369,7 +352,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -385,7 +367,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -401,7 +382,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -419,7 +399,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -435,7 +414,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,
@@ -451,7 +429,6 @@
             "sources": [
               {
                 "page_num": 1,
-                "document_id": "01a2ac01-f467-78f5-9a38-95349e3c1ad2",
                 "filename": "featured-bill.png",
                 "region_norm": [
                   0.20485,

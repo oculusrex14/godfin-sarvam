@@ -9,7 +9,6 @@ This file records the licences and attributions for the main third-party materia
 | Next.js | 15.5.31 | MIT |
 | React | 19.1.9 | MIT |
 | React DOM | 19.1.9 | MIT |
-| Lucide React | 0.468.0 | ISC |
 
 The runtime dependency closure selected by npm on the reference install includes these packages as well.
 
@@ -52,7 +51,7 @@ Development-only transitive packages are resolved through `package-lock.json`. T
 
 ## Font
 
-The interface uses **Manrope**, Copyright 2019 The Manrope Project Authors. It is distributed under the SIL Open Font License 1.1. The full licence text is available in [`public/fonts/manrope-LICENSE.txt`](public/fonts/manrope-LICENSE.txt).
+The films and interface screenshots use **Manrope**, Copyright 2019 The Manrope Project Authors. It is distributed under the SIL Open Font License 1.1. The full licence text is available in [`public/fonts/manrope-LICENSE.txt`](public/fonts/manrope-LICENSE.txt).
 
 ## Featured bill
 

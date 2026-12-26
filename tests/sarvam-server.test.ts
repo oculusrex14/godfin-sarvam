@@ -67,6 +67,13 @@ test("settings report live only when a key and valid HTTPS base URL are present"
     assert.equal(missing.mode, "unconfigured");
 
     configure();
+    delete process.env.SARVAM_DEMO_ENABLED;
+    const disabled = getSarvamDemoSettings();
+    assert.equal(disabled.ready, false);
+    assert.equal(disabled.apiKey, null);
+    assert.equal(disabled.mode, "off");
+
+    process.env.SARVAM_DEMO_ENABLED = "true";
     const live = getSarvamDemoSettings();
     assert.equal(live.ready, true);
     assert.equal(live.mode, "live");
