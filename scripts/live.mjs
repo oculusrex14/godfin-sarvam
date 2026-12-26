@@ -7,8 +7,8 @@ import { summary } from "../src/lib/cases.ts";
 const args = process.argv.slice(2);
 const base = "http://127.0.0.1:5312";
 const [flag, day, save] = args;
-if (flag !== "--day" || !["1", "2"].includes(day) || args.length > 3 || (save && save !== "--save")) {
-  console.log("Paid check: npm run live -- --day 2  (or 1). Add --save to replace that day's local receipt.");
+if (flag !== "--day" || !["1", "2", "3", "4", "5"].includes(day) || args.length > 3 || (save && save !== "--save")) {
+  console.log("Paid check: npm run live -- --day 2  (choose a day from the README). Add --save to replace that day's local receipt.");
   process.exit(args.length ? 1 : 0);
 }
 const health = await fetch(base + "/api/sarvam-demo/status", { redirect: "error" });
@@ -78,7 +78,10 @@ async function dayTwo() {
 }
 
 const at = new Date().toISOString();
-const checks = await (day === "1" ? dayOne() : dayTwo());
+const checks = await (day === "1" ? dayOne() : day === "2" ? dayTwo() :
+  day === "3" ? (await import("./check-day-3.mjs")).run(base) :
+  day === "4" ? (await import("./check-day-4.mjs")).run(base) :
+  (await import("./check-day-5.mjs")).run(base));
 const receipt = JSON.stringify({ day: Number(day), at, checks }, null, 2) + "\n";
 assert.doesNotMatch(receipt, /"(?:job_id|request_id|response_id|access_token|api_key|audio_base64)"\s*:|https?:\/\/|\/Users\/|[a-z0-9+/]{128,}/i);
 if (save) await writeFile("examples/day-" + day + "/verified.json", receipt);

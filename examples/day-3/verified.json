@@ -1,0 +1,75 @@
+{
+  "day": 3,
+  "at": "2026-12-26T13:55:39.288Z",
+  "checks": [
+    {
+      "route": "/api/day-3",
+      "http": 200,
+      "input": {
+        "file": "day-3-note.wav"
+      },
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/v2/dictate",
+          "model": "dictate-v1",
+          "status": 200,
+          "ms": 685
+        },
+        {
+          "method": "POST",
+          "path": "/v2/chat/completions",
+          "model": "sarvam-105b",
+          "status": 200,
+          "ms": 328
+        },
+        {
+          "method": "POST",
+          "path": "/v2/systemone",
+          "model": "sarvam-prism",
+          "status": 200,
+          "ms": 75
+        }
+      ],
+      "output": {
+        "capture": {
+          "model": "dictate-v1-2026-11-11",
+          "transcript": "I paid 280 rupees for lunch, set my food budget to 12000 rupees, and add cloud storage at 830 rupees a month.",
+          "seconds": 10.96
+        },
+        "model": "sarvam-105b",
+        "drafts": {
+          "lunch": {
+            "kind": "expense",
+            "item": "lunch",
+            "rupees": 280
+          },
+          "budget": {
+            "kind": "budget",
+            "item": "food",
+            "rupees": 12000
+          },
+          "storage": {
+            "kind": "monthly",
+            "item": "cloud storage",
+            "rupees": 830
+          }
+        },
+        "prism": {
+          "model": "sarvam-prism",
+          "choice": "duplicate",
+          "probability": 0.9722406268119812
+        },
+        "preview": {
+          "spentBefore": 10000,
+          "spent": 10280,
+          "limit": 12000,
+          "remaining": 1720,
+          "storageStatus": "held",
+          "storageMonthly": 830,
+          "annualOverstatement": 9960
+        }
+      }
+    }
+  ]
+}

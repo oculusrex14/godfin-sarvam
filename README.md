@@ -2,22 +2,37 @@
 
 # GODFIN × Sarvam · Save More Money
 
-**An annual plan promises two months free. What if you only need nine?** Give GODFIN a renewal notice. Gemma 4 reads the prices, GODFIN compares the actual term and Sarvam 105B explains why paying monthly would leave ₹830 in your pocket.
+**An annual plan promises two months free. What if you only need nine?** Gemma 4 reads the renewal notice, GODFIN compares the prices and Sarvam 105B explains why monthly payments leave ₹830 in your pocket.
 
-[Run the integration app](#run-the-integration-app) · [Day 2 call evidence](examples/day-2/verified.json) · [Try the interactive demo](https://godfin.dev/sarvam-integration-day2) · [Watch the film](https://godfin.dev/sarvam-demo/day-2)
+[Run all 11 integrations](#run-the-integration-app) · [Check the calls and results](docs/SUBMISSION.md) · [Try the interactive demo](https://godfin.dev/sarvam-integration-day2) · [Read more and watch Day 2](https://godfin.dev/sarvam-demo/day-2)
 
 ## What you can verify
 
-This repository **runs a local Next.js app with live Sarvam calls**. The UI, HTTP routes, example inputs and checks are all here. The public website separately plays prebuilt examples, so visitors never use anyone’s API credits. The full GODFIN product stays private.
+All **11 Sarvam products** run from this repository’s [Next.js interface](src/app/CallPanel.tsx) through the [app’s own server routes](src/app/api). Choose a tab to inspect a recorded request or run it with your own credentials. [Five records](examples) cover 54 successful HTTP operations, including polls, transfers and cleanup, plus a two-way voice session.
+
+The [GODFIN website](https://godfin.dev/sarvam-demo) currently showcases Days 1 and 2 using prebuilt examples. The next three workflows are available in this app now. No private ledger, desktop source or shared API key is needed.
 
 | Product | Try this in the local app | Provider call | Evidence |
 | --- | --- | --- | --- |
+| **Dictate** | [One breath](src/app/DayThree.tsx) turns a [10.96-second note](public/day-3-note.wav) into a transcript. 105B splits it into three drafts. | [POST /v2/dictate](src/lib/day-3.ts) | [What the speaker said](examples/day-3/verified.json) |
+| **Prism Decisions** | Compare the proposed cloud storage charge with the existing ₹830 entry. | [POST /v2/systemone](src/lib/day-3.ts) | [Duplicate held for review](examples/day-3/verified.json) |
+| **Voice Agents** | [Voice companion](src/app/DayFour.tsx) sends a fixed question or opens the mic with permission. | [GET a signed grant](src/lib/day-4-session.ts) → [bidirectional web call](src/lib/day-4-voice.ts) | [Transcript and timings](examples/day-4/verified.json) · [Reply](public/day-4-reply.wav) |
+| **Content Studio · Dubbing** | Approve the separate English family memo and listen to the Hindi version. | [POST /dubbing/jobs · upload · start · poll · export](src/lib/day-4.ts) | [Job sequence](examples/day-4/verified.json) · [Hindi WAV](public/day-4-hindi.wav) |
+| **Cowork · Managed Agents** | [Tax rehearsal](src/app/DayFive.tsx) fills a practice return, checks two records and stages or holds a credit. | [Agent version · conversation · responses · three tool results · cleanup](src/lib/day-5-cowork.ts) | [Both cases, including cleanup](examples/day-5/verified.json) |
 | **Token Factory · Gemma 4 31B** | [Compare plans](src/app/DayTwo.tsx) reads [this image](public/renewal.png). The open model is required for this action. | [`gemma4` · POST /v2/chat/completions](src/lib/day-2.ts) | [Two prices from the image](examples/day-2/verified.json) |
 | **Sarvam 105B** | [Ask Advisor or Diallo](src/app/DayTwo.tsx) about spending or a goal. Also explains the checked plan comparison. | [`sarvam-105b` and `sarvam-105b-conversations` · POST /v2/chat/completions](src/lib/calls.ts) | [Three replies with token counts](examples/day-2/verified.json) |
 | **Document AI** | [Read a bill](src/app/DayOne.tsx) and check four lines against the image. | [POST /doc-ai/v1/job/extract · status · results](src/app/api/sarvam-demo/extract/route.ts) | [₹3,170.30](examples/day-1/verified.json) |
 | **Saaras v4** | [Hear a payment](src/app/DayOne.tsx) and compare it to the returned transcript. | [POST /speech-to-text](src/app/api/sarvam-demo/transcribe/route.ts) | [₹4,000 by UPI](examples/day-1/verified.json) |
 | **Mayura** | [Listen in Hindi](src/app/DayOne.tsx) translates the wording. GODFIN checks the amounts. | [POST /translate](src/lib/sarvam-demo-server.ts) | [Hindi text](examples/day-1/verified.json) |
 | **Bulbul v4 Flash** | Play the returned Hindi audio in the same view. | [POST /text-to-speech](src/app/api/sarvam-demo/narrate/route.ts) | [WAV size and digest](examples/day-1/verified.json) |
+
+## Inspect a run without a key
+
+After starting the app, choose a day and open **Inspect recorded calls**. Expand **Inspect returned data** to check the selected output, or download that day’s JSON. This panel only reads the [saved records](src/lib/product-runs.ts). Fresh results appear under the live action that requested them.
+
+[Local status](http://127.0.0.1:5312/api/sarvam-demo/status) lists the products in this build. Each entry points to a matching provider request and receipt. The [offline test](tests/product-runs.test.ts) checks each match. The status page makes no provider requests.
+
+[Check the 11-product evidence](tests/verified-calls.test.mjs) with `node --test tests/verified-calls.test.mjs`. This offline test checks recorded results. To reproduce the requests with your own keys, follow the steps below.
 
 ## Run the integration app
 
@@ -31,33 +46,35 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [127.0.0.1:5312](http://127.0.0.1:5312). With calls off, try 9, 10 and 12 months. Compare the totals without a key.
+Open [127.0.0.1:5312](http://127.0.0.1:5312). Choose **Tax rehearsal** and expand **Inspect recorded calls**. Select **Try locally** to test the matching and missing entries without credentials.
 
 **For live checks**, set `SARVAM_DEMO_ENABLED=true` and your own `SARVAM_API_KEY` in `.env.local`. Restart the server. Select a day, read the data notice, tick consent and run an action. Sarvam charges the configured account at [its published rates](https://docs.sarvam.ai/api/getting-started/pricing). The receipt under each answer shows the actual upstream requests.
 
 From a second terminal, verify the **same HTTP routes** without clicking through the UI. Each command below makes fresh, billable calls using only supplied examples.
 
 ```sh
-npm run live -- --day 2
 npm run live -- --day 1
+npm run live -- --day 2
+npm run live -- --day 3
+npm run live -- --day 4
+npm run live -- --day 5
 ```
+
+**Day 4 needs a second credential.** Follow [Voice Agents setup](docs/DAY_4.md) before running its command. The saved reply and Hindi memo can be played with calls off.
+
+**Day 5 creates temporary Cowork resources.** The live command runs two cases. Each creates a private agent version, opens a session, runs three tools and removes the session and agent. [Review the limits and cleanup](docs/DAY_5.md) first.
 
 [The checker](scripts/live.mjs) fails on an absent call or an incorrect result. Add `--save` to replace a local receipt after success. For offline checks use `npm run verify` with the dev server stopped. CI runs without a Sarvam key.
 
 ## Follow the build
 
-| Day | Money question | Try the app | Read more & watch | Implementation |
+| Day | Money question | Try the app | Film or call evidence | Implementation |
 | --- | --- | --- | --- | --- |
 | 1 · Dec 25 | Who still owes me money? | [Bills & payments](https://godfin.dev/sarvam-integration-day1) | [Day 1 · 50s](https://godfin.dev/sarvam-day1) | [Voice and documents](docs/SARVAM_INTEGRATION.md) |
 | 2 · Dec 26 | Is the annual plan actually cheaper? | [Advisor & Companion](https://godfin.dev/sarvam-integration-day2) | [Day 2 · 82s](https://godfin.dev/sarvam-demo/day-2) | [105B and Gemma 4](docs/DAY_2.md) |
-
-### Next on the roadmap
-
-The following are planned checkpoints. Only the table under **What you can verify** lists tested integrations in this revision.
-
-- **Dec 27 · One breath.** Dictate captures a lunch, a budget and a subscription together. Prism checks whether that subscription is already in the list.
-- **Dec 28 · Ask before you cancel.** Voice Agents checks who still needs the backups. Content Studio dubs a family recap into Hindi.
-- **Dec 29 · The ₹12,000 gap.** Cowork rehearses a job change across two employers. A missing tax credit stops the practice return for review.
+| 3 · Local | Did I count storage twice? | [Local · One breath](docs/DAY_3.md) | [Inspect all three requests](examples/day-3/verified.json) | [Dictate → 105B → Prism](src/lib/day-3.ts) |
+| 4 · Local | Who still needs these backups? | [Local · Voice companion](docs/DAY_4.md) | [Inspect the voice turn and Hindi dub](examples/day-4/verified.json) | [Voice and Hindi dub](src/lib/day-4.ts) |
+| 5 · Local | Why does the draft still say ₹4,000 due? | [Local · Tax rehearsal](docs/DAY_5.md) | [Compare both tax runs](examples/day-5/verified.json) | [Cowork, Prism and 105B](src/lib/day-5.ts) |
 
 [Five-day roadmap](https://godfin.dev/sarvam-demo) · [Review guide](docs/DEMO_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Data handling](docs/PRIVACY.md) · [Security](SECURITY.md) · [License](LICENSE)
 

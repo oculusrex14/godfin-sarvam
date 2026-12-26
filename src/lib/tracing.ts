@@ -25,8 +25,9 @@ export async function tracedFetch(url: string, init: RequestInit) {
   if (typeof init.body === "string") {
     try { model = JSON.parse(init.body)?.model; } catch { /* Not a model request. */ }
   } else if (init.body instanceof FormData) model = init.body.get("model");
-  const path = new URL(url).pathname.replace(/(\/job\/)[^/]+\/(status|results)$/, "$1{id}/$2");
-  const safe = /^\/(?:doc-ai\/v1\/job\/(?:extract|\{id\}\/(?:status|results))|speech-to-text|text-to-speech|translate|v2\/chat\/completions|decisions(?:\/v1)?|v1\/decisions)$/.test(path);
+  const path = new URL(url).pathname.replace(/(\/job\/)[^/]+\/(status|results)$/, "$1{id}/$2")
+    .replace(/^(\/dubbing\/jobs\/)[^/]+\//, "$1{id}/");
+  const safe = /^\/(?:doc-ai\/v1\/job\/(?:extract|\{id\}\/(?:status|results))|speech-to-text|text-to-speech|translate|v2\/chat\/completions|v2\/(?:dictate|systemone)|dubbing\/jobs(?:\/\{id\}\/(?:live-status|start|export-status))?)$/.test(path);
   recordCall({ method: init.method ?? "GET", path: safe ? path : "/{redacted}",
     ...(typeof model === "string" && /^[\w.:-]{1,48}$/.test(model) ? {model} : {}),
     status: response.status, ms: Date.now() - start });

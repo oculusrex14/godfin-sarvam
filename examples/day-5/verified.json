@@ -1,0 +1,226 @@
+{
+  "day": 5,
+  "at": "2026-12-26T14:26:31.613Z",
+  "checks": [
+    {
+      "route": "/api/day-5",
+      "input": {
+        "scenario": "matched"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/v2/systemone",
+          "model": "sarvam-prism",
+          "status": 200,
+          "ms": 204
+        },
+        {
+          "method": "POST",
+          "path": "/v2/agents",
+          "status": 201,
+          "ms": 324
+        },
+        {
+          "method": "POST",
+          "path": "/v2/agents/{id}/versions",
+          "status": 201,
+          "ms": 122
+        },
+        {
+          "method": "POST",
+          "path": "/v2/agents/{id}/deploy",
+          "status": 200,
+          "ms": 136
+        },
+        {
+          "method": "POST",
+          "path": "/v1/conversations",
+          "status": 201,
+          "ms": 99
+        },
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "status": 200,
+          "ms": 161
+        },
+        {
+          "method": "POST",
+          "path": "/v1/conversations/{id}/tool-results",
+          "status": 200,
+          "ms": 149
+        },
+        {
+          "method": "POST",
+          "path": "/v1/conversations/{id}/tool-results",
+          "status": 200,
+          "ms": 136
+        },
+        {
+          "method": "POST",
+          "path": "/v1/conversations/{id}/tool-results",
+          "status": 200,
+          "ms": 130
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/conversations/{id}",
+          "status": 204,
+          "ms": 85
+        },
+        {
+          "method": "DELETE",
+          "path": "/v2/agents/{id}",
+          "status": 204,
+          "ms": 92
+        },
+        {
+          "method": "POST",
+          "path": "/v2/chat/completions",
+          "model": "sarvam-105b",
+          "status": 200,
+          "ms": 332
+        }
+      ],
+      "output": {
+        "source": "live",
+        "practice": {
+          "scenario": "matched",
+          "status": "review",
+          "actions": [
+            "fill_salary",
+            "check_tds",
+            "stage_credit"
+          ],
+          "salary": {
+            "gross": 1425000,
+            "deduction": 75000,
+            "taxable": 1350000,
+            "tax": 85800
+          },
+          "tds": 81800,
+          "proposed": 12000
+        },
+        "decision": {
+          "choice": "omission",
+          "confidence": 0.9670720100402832
+        },
+        "explanation": "The second employer withheld ₹12,000, but the practice draft does not show it.",
+        "model": "sarvam-105b",
+        "cleanup": "deleted"
+      }
+    },
+    {
+      "route": "/api/day-5",
+      "input": {
+        "scenario": "missing"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/v2/systemone",
+          "model": "sarvam-prism",
+          "status": 200,
+          "ms": 79
+        },
+        {
+          "method": "POST",
+          "path": "/v2/agents",
+          "status": 201,
+          "ms": 171
+        },
+        {
+          "method": "POST",
+          "path": "/v2/agents/{id}/versions",
+          "status": 201,
+          "ms": 130
+        },
+        {
+          "method": "POST",
+          "path": "/v2/agents/{id}/deploy",
+          "status": 200,
+          "ms": 132
+        },
+        {
+          "method": "POST",
+          "path": "/v1/conversations",
+          "status": 201,
+          "ms": 96
+        },
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "status": 200,
+          "ms": 112
+        },
+        {
+          "method": "POST",
+          "path": "/v1/conversations/{id}/tool-results",
+          "status": 200,
+          "ms": 259
+        },
+        {
+          "method": "POST",
+          "path": "/v1/conversations/{id}/tool-results",
+          "status": 200,
+          "ms": 121
+        },
+        {
+          "method": "POST",
+          "path": "/v1/conversations/{id}/tool-results",
+          "status": 200,
+          "ms": 131
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/conversations/{id}",
+          "status": 204,
+          "ms": 72
+        },
+        {
+          "method": "DELETE",
+          "path": "/v2/agents/{id}",
+          "status": 204,
+          "ms": 111
+        },
+        {
+          "method": "POST",
+          "path": "/v2/chat/completions",
+          "model": "sarvam-105b",
+          "status": 200,
+          "ms": 307
+        }
+      ],
+      "output": {
+        "source": "live",
+        "practice": {
+          "scenario": "missing",
+          "status": "stopped",
+          "actions": [
+            "fill_salary",
+            "check_tds",
+            "hold_credit"
+          ],
+          "salary": {
+            "gross": 1425000,
+            "deduction": 75000,
+            "taxable": 1350000,
+            "tax": 85800
+          },
+          "tds": 81800,
+          "proposed": null
+        },
+        "decision": {
+          "choice": "mismatch",
+          "confidence": 0.9675720930099487
+        },
+        "explanation": "The second employer withheld ₹12,000, but the tax credit statement does not show it.",
+        "model": "sarvam-105b",
+        "cleanup": "deleted"
+      }
+    }
+  ]
+}

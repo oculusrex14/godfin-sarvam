@@ -1,0 +1,127 @@
+{
+  "day": 4,
+  "at": "2026-12-26T14:07:08.998Z",
+  "checks": [
+    {
+      "route": "/api/day-4",
+      "input": {
+        "action": "turn"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/api/app-runtime/orgs/{org}/workspaces/{workspace}/apps/{agent}/url",
+          "status": 200,
+          "ms": 174
+        }
+      ],
+      "output": {
+        "kind": "voice",
+        "lines": [
+          {
+            "role": "user",
+            "content": "My family needs these backups until exams in 4 months."
+          },
+          {
+            "role": "bot",
+            "content": "Keep the monthly plan for four months. At eight hundred and thirty rupees a month, that is three thousand three hundred and twenty rupees. You would spend four thousand nine hundred and eighty rupees less than the annual offer. Keep the files and check with everyone after exams."
+          },
+          {
+            "role": "user",
+            "content": "My family needs these backups until exams in 4 months. Could we pay for a whole year?"
+          },
+          {
+            "role": "bot",
+            "content": "Keep the monthly plan for four months. At eight hundred and thirty rupees a month, that is three thousand three hundred and twenty rupees. You would spend four thousand nine hundred and eighty rupees less than the annual offer. Keep the files and check with everyone after exams."
+          }
+        ],
+        "inputMs": 5920,
+        "replyMs": 15100,
+        "connected": true,
+        "completed": true,
+        "disconnected": true,
+        "wavBytes": 483244,
+        "sha256": "a79d5f7a0b080967b5ab8c3e8ca5aa245120f379014c46b14e681f871df31b97"
+      },
+      "at": "2026-12-26T14:11:59.703Z"
+    },
+    {
+      "route": "/api/day-4",
+      "input": {
+        "action": "dub"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/dubbing/jobs",
+          "status": 200,
+          "ms": 231
+        },
+        {
+          "method": "PUT",
+          "path": "/{signed-upload}",
+          "status": 200,
+          "ms": 304
+        },
+        {
+          "method": "POST",
+          "path": "/dubbing/jobs/{id}/start",
+          "status": 200,
+          "ms": 221
+        },
+        {
+          "method": "GET",
+          "path": "/dubbing/jobs/{id}/live-status",
+          "status": 200,
+          "ms": 199
+        },
+        {
+          "method": "GET",
+          "path": "/dubbing/jobs/{id}/live-status",
+          "status": 200,
+          "ms": 197
+        },
+        {
+          "method": "GET",
+          "path": "/dubbing/jobs/{id}/live-status",
+          "status": 200,
+          "ms": 192
+        },
+        {
+          "method": "GET",
+          "path": "/dubbing/jobs/{id}/export-status",
+          "status": 200,
+          "ms": 111
+        },
+        {
+          "method": "GET",
+          "path": "/dubbing/jobs/{id}/live-status",
+          "status": 200,
+          "ms": 290
+        },
+        {
+          "method": "GET",
+          "path": "/dubbing/jobs/{id}/export-status",
+          "status": 200,
+          "ms": 107
+        },
+        {
+          "method": "GET",
+          "path": "/{signed-export}",
+          "status": 200,
+          "ms": 144
+        }
+      ],
+      "output": {
+        "kind": "dub",
+        "language": "hi-IN",
+        "durationMs": 8320,
+        "wavBytes": 2201574,
+        "sha256": "a2d4dfc104587386a5a7fbfd0d2564a2dec7fe98c3b0b608b16817da02cc4298"
+      },
+      "at": "2026-12-26T14:07:08.998Z"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { tracedFetch } from "./tracing";
+import { products } from "./products";
 import { NextResponse } from "next/server";
 
 import {
@@ -81,14 +82,8 @@ export function demoStatusPayload() {
     enabled: settings.enabled,
     configured: settings.configured,
     ready: settings.ready,
-    capabilities: {
-      document_ai: true,
-      speech_to_text: true,
-      text_to_speech: true,
-      translation: true,
-      advisor: true,
-      renewal_comparison: true,
-    },
+    capabilities: Object.fromEntries(products.map(p => [p.capability, true])),
+    products: products.map(p => ({ ...p, receipt: "examples/day-" + p.day + "/verified.json" })),
     models: {
       document_ai: "sarvam-vision-v1",
       speech_to_text: "saaras:v4",
@@ -97,6 +92,8 @@ export function demoStatusPayload() {
       advisor: "sarvam-105b",
       companion: "sarvam-105b-conversations",
       renewal_vision: "gemma4",
+      dictation: "dictate-v1",
+      duplicate_check: "sarvam-prism",
     },
     languages: SARVAM_DEMO_LANGUAGES,
     limits: {

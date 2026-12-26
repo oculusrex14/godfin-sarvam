@@ -9,7 +9,21 @@ const text = path => readFileSync(new URL(path, root), "utf8");
 test("only approved Sarvam integration app files are tracked", () => {
   const paths = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
   const allowed = new Set([
+    "tests/verified-calls.test.mjs",
+    "scripts/check-day-5.mjs", "src/app/DayFive.tsx", "src/app/api/day-5/route.ts",
+    "src/app/day-5.css", "src/lib/day-5-case.ts", "src/lib/day-5-cowork.ts",
+    "src/lib/day-5.ts", "tests/day-5.test.ts", "examples/day-5/verified.json",
+    "public/day-4-reply.wav", "public/day-4-hindi.wav",
+    "public/day-4-mic.js", "public/day-4-question.wav", "public/day-4-recap.wav",
+    "scripts/check-day-4.mjs", "scripts/setup-day-4.ts", "src/app/DayFour.tsx",
+    "src/app/api/day-4/route.ts", "src/app/day-4-mic.ts", "src/app/day-4.css",
+    "src/lib/day-4-audio.ts", "src/lib/day-4-session.ts", "src/lib/day-4-voice.ts",
+    "src/lib/day-4.ts", "tests/day-4.test.ts", "examples/day-4/verified.json",
+    "public/day-3-note.wav", "scripts/check-day-3.mjs", "src/app/DayThree.tsx",
+    "src/app/api/day-3/route.ts", "src/app/day-3.css", "src/lib/day-3-preview.ts",
+    "src/lib/day-3.ts", "tests/day-3.test.ts", "examples/day-3/verified.json",
     "src/app/api/sarvam-demo/_http.ts", "src/middleware.ts",
+    "src/lib/products.ts", "src/lib/product-runs.ts", "src/app/RunProof.tsx", "tests/product-runs.test.ts",
     "src/app/layout.tsx", "src/app/page.tsx", "src/app/style.css", "src/app/Receipt.tsx",
     "src/app/CallPanel.tsx", "src/app/DayOne.tsx", "src/app/DayTwo.tsx", "src/app/api/day-2/route.ts",
     "src/lib/calls.ts", "src/lib/cases.ts", "src/lib/day-2.ts", "src/lib/tracing.ts",
@@ -33,7 +47,7 @@ test("only approved Sarvam integration app files are tracked", () => {
 });
 
 test("example outputs contain no provider identifiers or private file paths", () => {
-  for (const path of ["examples/day-1/outputs.json", "examples/day-2/answers.json", "examples/day-1/verified.json", "examples/day-2/verified.json"]) {
+  for (const path of ["examples/day-1/outputs.json", "examples/day-2/answers.json", "examples/day-1/verified.json", "examples/day-2/verified.json", "examples/day-3/verified.json", "examples/day-4/verified.json", "examples/day-5/verified.json"]) {
     const raw = text(path);
     assert.doesNotMatch(raw, /"(?:jobId|document_id|request_id|response_id|access_token|api_key)"\s*:|file:\/\/|\/Users\/|\/home\//i);
     assert.doesNotMatch(raw, /\b[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\b/i);

@@ -1,4 +1,7 @@
 import "./style.css";
+import "./day-3.css";
+import "./day-4.css";
+import "./day-5.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

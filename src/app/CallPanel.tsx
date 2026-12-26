@@ -1,15 +1,25 @@
 "use client";
 import { useState } from "react";
+import { RunProof } from "./RunProof";
 import DayOne from "./DayOne";
 import DayTwo from "./DayTwo";
+
+import DayThree from "./DayThree";
+
+import DayFour from "./DayFour";
+
+import DayFive from "./DayFive";
 
 const days = [
   { label: "Receivables", title: "Who still owes you?", share: "the example bill, UPI note or balance summary", Screen: DayOne },
   { label: "Advisor & Diallo", title: "Is a year really cheaper?", share: "the chosen question and figures or the renewal notice and term", Screen: DayTwo },
+  { label: "One breath", title: "One note. Three decisions.", share: "the recorded note and two storage entries", Screen: DayThree },
+  { label: "Voice companion", title: "Who still needs the backups?", share: "the selected voice recording, microphone audio or family recap", Screen: DayFour },
+  { label: "Tax rehearsal", title: "Where did ₹12,000 go?", share: "the fictional salary and tax credit amounts for this practice return", Screen: DayFive },
 ];
 
 export default function CallPanel({ready}: {ready:boolean}) {
-  const [day, setDay] = useState(2);
+  const [day, setDay] = useState(5);
   const [consent, setConsent] = useState(false);
   const { Screen, title, share } = days[day-1];
   return <>
@@ -31,6 +41,7 @@ export default function CallPanel({ready}: {ready:boolean}) {
           <span>I agree to send {share} to Sarvam. <small>Only the run buttons use my API credits.</small></span></label> :
           <details className="gate setup"><summary>Live calls are off. Set up your own key to run this example.</summary>
             <p>Copy <code>.env.example</code> to <code>.env.local</code>, set <code>SARVAM_API_KEY</code> and <code>SARVAM_DEMO_ENABLED=true</code>, then restart <code>npm run dev</code>. Keep the file private.</p></details>}
+        <RunProof key={"proof-" + day} day={day} />
         <Screen key={day} ready={ready} allowed={ready && consent} />
       </div>
     </main>

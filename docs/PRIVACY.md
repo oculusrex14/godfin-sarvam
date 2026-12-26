@@ -10,6 +10,9 @@ The [Day 1](https://godfin.dev/sarvam-integration-day1) and [Day 2](https://godf
 | --- | --- | --- |
 | Day 1 API | Disabled | A selected file after consent, a voice note after consent, or supplied narration data |
 | Day 2 app | Disabled | A chosen example question with selected figures, or a printed renewal offer followed by a numeric comparison |
+| Day 3 app | Disabled | One supplied voice note, its transcript and the two storage entries for comparison |
+| Day 4 app | Disabled | A fixed question or microphone audio goes to a web voice agent. Only the separately approved English memo goes to Dubbing. |
+| Day 5 app | Disabled | One of two fixed salary and TDS comparisons. An ephemeral managed agent uses three local tools. No real documents, portal, tax ID or bank details. |
 | Optional Day 2 CLI | Offline replay | One approved question and its figures when invoked with `--live` |
 
 Local app calls require `SARVAM_DEMO_ENABLED=true` and your own server-side key. Use only the included examples. The browser shows a consent step before running the app's paid actions. The command-line checker explicitly sends those examples when you choose a day. The interactive demos hosted on godfin.dev use saved outputs independently.
