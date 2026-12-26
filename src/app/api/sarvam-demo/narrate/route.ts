@@ -1,3 +1,4 @@
+import { traceRoute } from "@/lib/tracing";
 import { NextResponse } from "next/server";
 
 import { enforceSarvamDemoLimits } from "@/lib/sarvam-demo-guard";
@@ -9,7 +10,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-export async function POST(request: Request) {
+export const POST = traceRoute(async (request: Request) => {
   const limited = await enforceSarvamDemoLimits(request, "narrate");
   if (limited) return limited;
   try {
@@ -19,4 +20,4 @@ export async function POST(request: Request) {
   } catch (error) {
     return demoErrorResponse(error);
   }
-}
+});

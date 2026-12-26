@@ -6,10 +6,15 @@ import test from "node:test";
 const root = new URL("../", import.meta.url);
 const text = path => readFileSync(new URL(path, root), "utf8");
 
-test("only the Sarvam adapters, API handlers and standalone example are published as application code", () => {
+test("only approved Sarvam integration app files are tracked", () => {
   const paths = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
   const allowed = new Set([
-    "src/app/route.ts", "src/app/api/sarvam-demo/_http.ts",
+    "src/app/api/sarvam-demo/_http.ts", "src/middleware.ts",
+    "src/app/layout.tsx", "src/app/page.tsx", "src/app/style.css", "src/app/Receipt.tsx",
+    "src/app/CallPanel.tsx", "src/app/DayOne.tsx", "src/app/DayTwo.tsx", "src/app/api/day-2/route.ts",
+    "src/lib/calls.ts", "src/lib/cases.ts", "src/lib/day-2.ts", "src/lib/tracing.ts",
+    "public/renewal.png", "tests/day-2.test.ts", "scripts/live.mjs",
+    "examples/day-1/verified.json", "examples/day-2/verified.json",
     ...["status", "extract", "transcribe", "narrate"].map(action => "src/app/api/sarvam-demo/" + action + "/route.ts"),
     ...["core", "guard", "server"].map(name => "src/lib/sarvam-demo-" + name + ".ts"),
     "examples/day-1/outputs.json", "examples/day-2/answers.json", "examples/day-2/token-factory.mjs",
@@ -28,7 +33,7 @@ test("only the Sarvam adapters, API handlers and standalone example are publishe
 });
 
 test("example outputs contain no provider identifiers or private file paths", () => {
-  for (const path of ["examples/day-1/outputs.json", "examples/day-2/answers.json"]) {
+  for (const path of ["examples/day-1/outputs.json", "examples/day-2/answers.json", "examples/day-1/verified.json", "examples/day-2/verified.json"]) {
     const raw = text(path);
     assert.doesNotMatch(raw, /"(?:jobId|document_id|request_id|response_id|access_token|api_key)"\s*:|file:\/\/|\/Users\/|\/home\//i);
     assert.doesNotMatch(raw, /\b[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\b/i);

@@ -1,3 +1,4 @@
+import { traceRoute } from "@/lib/tracing";
 import { NextResponse } from "next/server";
 
 import { enforceSarvamDemoLimits } from "@/lib/sarvam-demo-guard";
@@ -26,7 +27,7 @@ function truthy(value: FormDataEntryValue | null): boolean {
   );
 }
 
-export async function POST(request: Request) {
+export const POST = traceRoute(async (request: Request) => {
   const limited = await enforceSarvamDemoLimits(request, "transcribe");
   if (limited) return limited;
   try {
@@ -86,4 +87,4 @@ export async function POST(request: Request) {
   } catch (error) {
     return demoErrorResponse(error);
   }
-}
+});

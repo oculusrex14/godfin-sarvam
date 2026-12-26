@@ -1,3 +1,4 @@
+import { tracedFetch } from "./tracing";
 import { NextResponse } from "next/server";
 
 import {
@@ -44,9 +45,11 @@ export function getSarvamDemoSettings(): SarvamDemoSettings {
   let baseUrl: string | null = null;
   let configurationError: string | null = null;
   try {
-    baseUrl = validateSarvamBaseUrl(
+    const configuredBase = validateSarvamBaseUrl(
       (process.env.SARVAM_BASE_URL || "").trim() || DEFAULT_BASE_URL,
     );
+    if (configuredBase !== DEFAULT_BASE_URL) throw Error("Use https://api.sarvam.ai for the local integration.");
+    baseUrl = DEFAULT_BASE_URL;
   } catch (error) {
     configurationError =
       error instanceof Error
@@ -83,12 +86,17 @@ export function demoStatusPayload() {
       speech_to_text: true,
       text_to_speech: true,
       translation: true,
+      advisor: true,
+      renewal_comparison: true,
     },
     models: {
       document_ai: "sarvam-vision-v1",
       speech_to_text: "saaras:v4",
       text_to_speech: "bulbul:v4-flash",
       translation: "mayura:v1",
+      advisor: "sarvam-105b",
+      companion: "sarvam-105b-conversations",
+      renewal_vision: "gemma4",
     },
     languages: SARVAM_DEMO_LANGUAGES,
     limits: {
@@ -149,10 +157,6 @@ export function demoErrorResponse(error: unknown): NextResponse {
       },
     );
   }
-  console.error(
-    "Sarvam demo route failed:",
-    error instanceof Error ? error.message : "unknown error",
-  );
   return NextResponse.json(
     {
       error: {
@@ -212,7 +216,7 @@ async function sarvamFetch(
     headers.set(key, value);
   }
   try {
-    return await fetch(baseUrl + path, {
+    return await tracedFetch(baseUrl + path, {
       ...init,
       headers,
       redirect: "manual",

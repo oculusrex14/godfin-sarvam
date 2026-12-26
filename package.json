@@ -2,15 +2,16 @@
   "name": "godfin-sarvam",
   "version": "1.0.0",
   "private": true,
-  "description": "GODFIN × Sarvam · Document AI, Saaras, Mayura, Bulbul and Token Factory API examples with recorded outputs.",
+  "description": "GODFIN × Sarvam | Local integration app for the Save More Money track.",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev --hostname 127.0.0.1 --port 5312",
+    "live": "node --import tsx scripts/live.mjs",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --hostname 127.0.0.1 --port 5312",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts tests/*.test.mjs",

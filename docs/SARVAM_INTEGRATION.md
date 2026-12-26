@@ -4,7 +4,7 @@ This document maps every Sarvam claim in the demo to a model, an API request, a 
 
 ## Day 2 · Token Factory and Sarvam 105B
 
-[Eight questions](../examples/day-2/answers.json) cover spending, budgets, behaviour, the emergency fund and recurring costs. Advisor and the subscription review use `sarvam-105b`. Diallo’s check-ins use `sarvam-105b-conversations`. [Read the integration guide](DAY_2.md) or inspect the [standalone request](../examples/day-2/token-factory.mjs) and [contract tests](../tests/token-factory.test.mjs). The optional CLI sends a single request to `POST /v2/chat/completions` with an explicit `--live` flag and a caller-supplied key. The browser displays the saved answers.
+[DayTwo](../src/app/DayTwo.tsx) sends a selected ID or term to [POST /api/day-2](../src/app/api/day-2/route.ts). [The handler](../src/lib/day-2.ts) selects the evidence for Sarvam 105B or its conversations variant. For a renewal, Gemma 4 reads the supplied image first. Local code validates the prices and computes the totals before 105B explains them. Each new call leaves a [redacted trace](../examples/day-2/verified.json). See the [Day 2 guide](DAY_2.md).
 
 ## Day 1 · API examples
 

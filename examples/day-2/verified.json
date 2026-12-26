@@ -1,0 +1,152 @@
+{
+  "day": 2,
+  "at": "2026-12-26T13:45:44.341Z",
+  "checks": [
+    {
+      "route": "/api/day-2",
+      "input": {
+        "action": "ask",
+        "id": "where-money-went"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/v2/chat/completions",
+          "model": "sarvam-105b",
+          "status": 200,
+          "ms": 429
+        }
+      ],
+      "output": {
+        "workflow": "advisor",
+        "question": "Where did my money go in July, and how much did I keep?",
+        "evidence": [
+          {
+            "label": "Verified income · July 2026",
+            "value": "₹44,000"
+          },
+          {
+            "label": "Included spending · July 2026",
+            "value": "₹11,000"
+          },
+          {
+            "label": "Left after spending",
+            "value": "₹33,000 · 75% savings rate"
+          },
+          {
+            "label": "Food & Dining · largest category",
+            "value": "₹10,000"
+          }
+        ],
+        "result": {
+          "text": "₹11,000 left your account in July through included spending, leaving you with ₹33,000. You should check the ₹10,000 Food & Dining figure since it is the largest category.",
+          "model": "sarvam-105b",
+          "usage": {
+            "input": 211,
+            "output": 50
+          }
+        },
+        "elapsedMs": 430
+      }
+    },
+    {
+      "route": "/api/day-2",
+      "input": {
+        "action": "ask",
+        "id": "goal"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/v2/chat/completions",
+          "model": "sarvam-105b-conversations",
+          "status": 200,
+          "ms": 193
+        }
+      ],
+      "output": {
+        "workflow": "companion",
+        "question": "How is my emergency fund going?",
+        "evidence": [
+          {
+            "label": "Emergency fund",
+            "value": "₹8,000 of ₹50,000 · 16%"
+          },
+          {
+            "label": "Still needed",
+            "value": "₹42,000"
+          },
+          {
+            "label": "Target date",
+            "value": "30 June 2027"
+          }
+        ],
+        "result": {
+          "text": "You have built up ₹8,000 of your ₹50,000 emergency fund, leaving a remaining gap of ₹42,000 to reach the 30 June 2027 deadline. Which payday would you like to set aside money on?",
+          "model": "sarvam-105b-conversations",
+          "usage": {
+            "input": 185,
+            "output": 60
+          }
+        },
+        "elapsedMs": 194
+      }
+    },
+    {
+      "route": "/api/day-2",
+      "input": {
+        "action": "renewal",
+        "months": 9,
+        "imageSha256": "a6f09a8cd656c580416a86024de3d3dca03e009b39bd00235e9c4f720354ca1c"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/v2/chat/completions",
+          "model": "gemma4",
+          "status": 200,
+          "ms": 265
+        },
+        {
+          "method": "POST",
+          "path": "/v2/chat/completions",
+          "model": "sarvam-105b",
+          "status": 200,
+          "ms": 261
+        }
+      ],
+      "output": {
+        "workflow": "renewal",
+        "vision": {
+          "text": "{\n\"monthly\": 830,\n\"annual\": 8300\n}",
+          "model": "gemma4",
+          "usage": {
+            "input": 323,
+            "output": 22
+          }
+        },
+        "math": {
+          "months": 9,
+          "monthly": 830,
+          "annual": 8300,
+          "cost": 7470,
+          "difference": 830,
+          "choice": "monthly",
+          "breakEven": 10
+        },
+        "result": {
+          "text": "The monthly plan costs less at ₹7,470 for the selected 9 months, which is ₹830 cheaper than the annual plan. The annual plan breaks even after 10 months.",
+          "model": "sarvam-105b",
+          "usage": {
+            "input": 147,
+            "output": 43
+          }
+        },
+        "elapsedMs": 531
+      }
+    }
+  ]
+}

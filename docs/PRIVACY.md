@@ -9,11 +9,12 @@ The [Day 1](https://godfin.dev/sarvam-integration-day1) and [Day 2](https://godf
 | Entry | Default | What a new request sends |
 | --- | --- | --- |
 | Day 1 API | Disabled | A selected file after consent, a voice note after consent, or supplied narration data |
-| Day 2 CLI | Offline replay | One example question and the evidence fields shown for that question |
+| Day 2 app | Disabled | A chosen example question with selected figures, or a printed renewal offer followed by a numeric comparison |
+| Optional Day 2 CLI | Offline replay | One approved question and its figures when invoked with `--live` |
 
-A Day 1 server request requires `SARVAM_DEMO_ENABLED=true` and a key. The Day 2 CLI requires `--live` and a key. A new request reaches Sarvam’s hosted services and may incur charges. Keep credentials in the local environment. Use the provided examples for evaluation.
+Local app calls require `SARVAM_DEMO_ENABLED=true` and your own server-side key. Use only the included examples. The browser shows a consent step before running the app's paid actions. The command-line checker explicitly sends those examples when you choose a day. The interactive demos hosted on godfin.dev use saved outputs independently.
 
-The included per-process limits are intended for local testing. Protect any separately hosted instance with authentication, durable rate limits and a spending cap before enabling paid requests. Never publish a configured environment file.
+Only test on loopback. The per-process limits protect against repeated clicks. They provide no authentication or billing guarantee. Revoke the key if exposed.
 
 ## Public material
 

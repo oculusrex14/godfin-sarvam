@@ -20,4 +20,4 @@ Start from the [five-day roadmap](https://godfin.dev/sarvam-demo) or open a day 
 
 ## On your machine
 
-The local package is an API reference. Run `node examples/day-2/token-factory.mjs --list` followed by `node examples/day-2/token-factory.mjs goal` for an offline reply. For Day 1, run `npm ci` and `npm run dev`. Open the [local API index](http://localhost:3000/) and [status](http://localhost:3000/api/sarvam-demo/status). The [README](../README.md) explains how to opt into a new paid request.
+[Run the integration app](../README.md#run-the-integration-app). Choose a day, read the data notice, and approve the supplied inputs. Select **Run both models** for the renewal comparison or **Ask Diallo → How is my emergency fund going?** for a Companion check. Compare the output with the [Day 2 receipt](../examples/day-2/verified.json). [Day 1](../examples/day-1/verified.json) covers the bill, note and Hindi balance. Each live check uses credits. The website walkthroughs above use saved results.

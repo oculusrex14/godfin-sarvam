@@ -17,9 +17,7 @@ The [Day 1 outputs](../examples/day-1/outputs.json) include a bill, a transcript
 
 ## Day 2 · Token Factory
 
-The [Node client](../examples/day-2/token-factory.mjs) loads [eight questions](../examples/day-2/answers.json). By default it reads the saved answer. An explicit `--live` request supplies a question and its selected figures to a supported model on Token Factory. The caller provides the key. Responses are printed as text and cannot run actions.
-
-See the [integration guide](DAY_2.md) for the two models, proposed open-weight deployment and evidence checks.
+[DayTwo](../src/app/DayTwo.tsx) sends a selected ID or term to [POST /api/day-2](../src/app/api/day-2/route.ts). [The handler](../src/lib/day-2.ts) selects the evidence for Sarvam 105B or its conversations variant. For a renewal, Gemma 4 reads the supplied image first. Local code validates the prices and computes the totals before 105B explains them. Each new call leaves a [redacted trace](../examples/day-2/verified.json). See the [Day 2 guide](DAY_2.md).
 
 ## Verification
 

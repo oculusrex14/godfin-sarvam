@@ -1,16 +1,12 @@
-# GODFIN × Sarvam · Track 03 · Save More Money
+# Track 03 · Save More Money
 
-[Follow the build](https://godfin.dev/sarvam-demo) · [Try the full GODFIN demo](https://godfin.dev/demo)
+[Setup and verified product table](../README.md) · [Walkthrough](DEMO_GUIDE.md) · [Privacy](PRIVACY.md)
 
-| Checkpoint | Try it | Film and API evidence |
-| --- | --- | --- |
-| [Day 1 · Receivables](https://godfin.dev/sarvam-day1) | [Bills and payments](https://godfin.dev/sarvam-integration-day1) | [50-second film](../public/video/godfin-sarvam-film.mp4) · [Document AI, Saaras, Mayura and Bulbul](SARVAM_INTEGRATION.md) · [API calls](../src/lib/sarvam-demo-server.ts) |
-| [Day 2 · The ₹830 question](https://godfin.dev/sarvam-demo/day-2) | [Advisor and Companion](https://godfin.dev/sarvam-integration-day2) | [82-second film](../public/video/godfin-sarvam-day2-film.mp4) · [Token Factory and Sarvam 105B](DAY_2.md) · [CLI](../examples/day-2/token-factory.mjs) |
+| Day | Open the code | Reproduce from a second terminal | Inspect the returned evidence |
+| --- | --- | --- | --- |
+| 1 | [Invoice, payment and Hindi balance](../src/app/DayOne.tsx) | `npm run live -- --day 1` | [Document AI, Saaras, Mayura, Bulbul](../examples/day-1/verified.json) |
+| 2 | [Advisor, Companion and renewal comparison](../src/app/DayTwo.tsx) | `npm run live -- --day 2` | [Sarvam 105B, Token Factory using Gemma 4](../examples/day-2/verified.json) |
 
-Two confirmed plans cost about ₹1,830 a month. The online course has recent activity. The ₹830 storage plan has no usage check. If the household can pause it for a full year at that price, it could keep about ₹9,960.
+These commands use a configured local server and incur charges. A reviewer can also follow the buttons from [the app shell](../src/app/CallPanel.tsx). The hosted examples are safe to explore without a key.
 
-## Reproduction
-
-Run `node examples/day-2/token-factory.mjs audit` with Node.js 22 or later for a recorded reply. For the full test suite, run `npm ci` and `npm run verify`. See the [guide](DEMO_GUIDE.md) for both interactive examples. Browser playback does not need a key. A new API call requires explicit opt-in.
-
-Days 3–5 are planned. GODFIN has requested access to Sarvam Edge.
+The receipts are application-generated records of successful runs. They omit credentials, signed URLs, provider identifiers and raw audio. They are reproducible with independent keys and are not certificates from the provider. Future work is listed separately in the roadmap.

@@ -1,3 +1,4 @@
+import { traceRoute } from "@/lib/tracing";
 import { NextResponse } from "next/server";
 
 import { enforceSarvamDemoLimits } from "@/lib/sarvam-demo-guard";
@@ -25,7 +26,7 @@ function truthy(value: FormDataEntryValue | null, fallback: boolean): boolean {
   return ["1", "true", "yes", "on"].includes(value.trim().toLowerCase());
 }
 
-export async function POST(request: Request) {
+export const POST = traceRoute(async (request: Request) => {
   const limited = await enforceSarvamDemoLimits(request, "extract");
   if (limited) return limited;
   try {
@@ -114,7 +115,6 @@ export async function POST(request: Request) {
       return NextResponse.json({
         status: "completed",
         provider: "sarvam",
-        job_id: extracted.job_id,
         fields: preview.fields,
         annotations: preview.annotations,
         usage: preview.usage,
@@ -136,4 +136,4 @@ export async function POST(request: Request) {
   } catch (error) {
     return demoErrorResponse(error);
   }
-}
+});

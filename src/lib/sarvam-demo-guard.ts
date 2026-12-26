@@ -9,7 +9,13 @@ type Limit = {
   globalWindowSeconds: number;
 };
 
-const LIMITS: Record<"extract" | "transcribe" | "narrate", Limit> = {
+const LIMITS: Record<"extract" | "transcribe" | "narrate" | "review", Limit> = {
+  review: {
+    ipLimit: 24,
+    ipWindowSeconds: 600,
+    globalLimit: 100,
+    globalWindowSeconds: 86_400,
+  },
   extract: {
     ipLimit: 4,
     ipWindowSeconds: 600,

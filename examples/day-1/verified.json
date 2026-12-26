@@ -1,0 +1,141 @@
+{
+  "day": 1,
+  "at": "2026-12-26T13:45:45.785Z",
+  "checks": [
+    {
+      "route": "/api/sarvam-demo/extract",
+      "input": {
+        "file": "featured-bill.png",
+        "sha256": "d46f6fda44aacbb98e5e3db25d294762db79d99adb71b1be978ad7409bbc5623",
+        "language": "en-IN"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/doc-ai/v1/job/extract",
+          "status": 201,
+          "ms": 290
+        },
+        {
+          "method": "GET",
+          "path": "/doc-ai/v1/job/{id}/status",
+          "status": 200,
+          "ms": 111
+        },
+        {
+          "method": "GET",
+          "path": "/doc-ai/v1/job/{id}/status",
+          "status": 200,
+          "ms": 43
+        },
+        {
+          "method": "GET",
+          "path": "/doc-ai/v1/job/{id}/status",
+          "status": 200,
+          "ms": 46
+        },
+        {
+          "method": "GET",
+          "path": "/doc-ai/v1/job/{id}/status",
+          "status": 200,
+          "ms": 45
+        },
+        {
+          "method": "GET",
+          "path": "/doc-ai/v1/job/{id}/status",
+          "status": 200,
+          "ms": 113
+        },
+        {
+          "method": "GET",
+          "path": "/doc-ai/v1/job/{id}/status",
+          "status": 200,
+          "ms": 59
+        },
+        {
+          "method": "GET",
+          "path": "/doc-ai/v1/job/{id}/status",
+          "status": 200,
+          "ms": 44
+        },
+        {
+          "method": "GET",
+          "path": "/doc-ai/v1/job/{id}/results",
+          "status": 200,
+          "ms": 70
+        }
+      ],
+      "output": {
+        "invoice_number": "INV-2026-042",
+        "currency": "INR",
+        "total_minor": 317030,
+        "lines": 4
+      }
+    },
+    {
+      "route": "/api/sarvam-demo/transcribe",
+      "input": {
+        "file": "audio/featured-payment-note.mp3",
+        "sha256": "c798cc17c3f464f2643712647d425cbe2e19d4bd463037e85d1729ccdfe3d74d",
+        "language": "en-IN"
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/speech-to-text",
+          "model": "saaras:v4",
+          "status": 200,
+          "ms": 258
+        }
+      ],
+      "output": {
+        "text": "Received 4000 rupees today by UPI.",
+        "transcript": "Received 4000 rupees today by UPI.",
+        "language_code": "en-IN",
+        "model": "saaras:v4",
+        "degraded": false,
+        "provider": "sarvam"
+      }
+    },
+    {
+      "route": "/api/sarvam-demo/narrate",
+      "input": {
+        "scope": "summary",
+        "language_code": "hi-IN",
+        "data": {
+          "outstanding_minor": 1965600,
+          "overdue_minor": 1416000,
+          "open_invoice_count": 2,
+          "owing_debtor_count": 2,
+          "top_debtor_name": "Meera Traders",
+          "top_debtor_outstanding_minor": 1416000
+        }
+      },
+      "http": 200,
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/translate",
+          "model": "mayura:v1",
+          "status": 200,
+          "ms": 1577
+        },
+        {
+          "method": "POST",
+          "path": "/text-to-speech",
+          "model": "bulbul:v4-flash",
+          "status": 200,
+          "ms": 1605
+        }
+      ],
+      "output": {
+        "spoken_text": "ग्राहकों से बकाया धन: 19,656 रुपये। बकाया राशि नियत तारीख से अधिक हो गई: 14,160 रुपये। Meera Traders का 14,160 रुपये बकाया हैं। खुले चालान: 2 जिन ग्राहकों पर पैसा बकाया है: 2",
+        "language_code": "hi-IN",
+        "wavBytes": 719756,
+        "sha256": "8c4bcf1897aad5784b9f71d35ef44115325a23c542f580a1c8293b603ef607eb"
+      }
+    }
+  ]
+}
