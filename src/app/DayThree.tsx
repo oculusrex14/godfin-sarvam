@@ -1,5 +1,6 @@
 "use client";
 
+import OfferCheck from "./OfferCheck";
 import { Receipt, type Call } from "./Receipt";
 import { useRef, useState } from "react";
 import type { DayThreeResult } from "@/lib/day-3";
@@ -151,6 +152,7 @@ export default function DayThree({ ready, allowed }: { ready: boolean; allowed: 
         </div>
       </section>
       <Receipt calls={calls}/>
+      <OfferCheck allowed={allowed}/>
     </section>
   );
 }

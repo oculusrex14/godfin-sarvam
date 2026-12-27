@@ -10,6 +10,17 @@ test("only approved Sarvam integration app files are tracked", () => {
   const paths = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
   const allowed = new Set([
     "tests/verified-calls.test.mjs",
+    "public/video/godfin-sarvam-day3-film.mp4",
+    "public/video/godfin-sarvam-day3-film.en.vtt",
+    "public/video/godfin-sarvam-day3-film.poster.webp",
+    "examples/day-3/offers.json",
+    "src/app/OfferCheck.tsx",
+    "src/app/StorageChoices.tsx",
+    "src/app/api/compare-storage/route.ts",
+    "src/app/checkpoint.css",
+    "src/lib/price-check.ts",
+    "src/lib/storage.ts",
+    "tests/storage.test.ts",
     "scripts/check-day-5.mjs", "src/app/DayFive.tsx", "src/app/api/day-5/route.ts",
     "src/app/day-5.css", "src/lib/day-5-case.ts", "src/lib/day-5-cowork.ts",
     "src/lib/day-5.ts", "tests/day-5.test.ts", "examples/day-5/verified.json",

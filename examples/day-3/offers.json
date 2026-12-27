@@ -1,0 +1,41 @@
+{
+  "route": "/api/compare-storage",
+  "at": "2026-12-26T16:47:31.412Z",
+  "input": {
+    "live": true,
+    "consent": true
+  },
+  "http": 200,
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/v2/chat/completions",
+      "model": "gemma4",
+      "status": 200,
+      "ms": 751
+    }
+  ],
+  "output": {
+    "checked": "2026-12-26T16:47:31.411Z",
+    "prices": {
+      "apple50": 75,
+      "apple200": 219,
+      "microsoft100": 149
+    },
+    "picks": [
+      50,
+      100,
+      200,
+      200
+    ],
+    "model": "gemma4",
+    "usage": {
+      "input": 187,
+      "output": 77
+    },
+    "sources": {
+      "apple": "https://www.apple.com/in/icloud/",
+      "microsoft": "https://www.microsoft.com/en-in/microsoft-365/onedrive/onedrive-plans-and-pricing"
+    }
+  }
+}

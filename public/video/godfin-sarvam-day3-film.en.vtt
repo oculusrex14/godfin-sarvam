@@ -1,0 +1,103 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.910
+GODFIN × Sarvam
+
+2
+00:00:02.000 --> 00:00:04.360
+Day 2 brought Advisor and Companion.
+
+3
+00:00:04.400 --> 00:00:07.870
+A rupee follows a paper trail into the city.
+Day 3. One breath.
+
+4
+00:00:08.000 --> 00:00:11.870
+Before I forget… Lunch, my food budget
+and cloud storage.
+
+5
+00:00:12.000 --> 00:00:15.890
+GODFIN shows ₹10,000 spent on food.
+I record one voice note.
+
+6
+00:00:16.000 --> 00:00:19.520
+Sarvam Dictate
+“I paid two hundred and eighty rupees for lunch.
+
+7
+00:00:19.560 --> 00:00:23.050
+Set my food budget to
+twelve thousand rupees
+
+8
+00:00:23.090 --> 00:00:27.780
+and add cloud storage at eight hundred
+and thirty rupees a month.”
+
+9
+00:00:28.000 --> 00:00:31.050
+sarvam-105b turns the transcript
+into three drafts.
+
+10
+00:00:31.080 --> 00:00:33.900
+₹280 lunch, ₹12,000 food budget,
+₹830 monthly storage.
+
+11
+00:00:34.000 --> 00:00:37.700
+Sarvam Prism Decisions API checks
+for a matching storage plan.
+
+12
+00:00:37.740 --> 00:00:40.800
+Both say ₹830 a month.
+It looks like a duplicate.
+
+13
+00:00:40.850 --> 00:00:45.400
+I keep the storage draft on hold.
+The existing plan stays as it is.
+
+14
+00:00:45.500 --> 00:00:49.930
+I review lunch and preview ₹280
+under Food & Dining.
+
+15
+00:00:50.000 --> 00:00:53.930
+I preview the monthly food budget of ₹12,000.
+
+16
+00:00:54.000 --> 00:00:57.870
+The lunch would take food spending
+from ₹10,000 to ₹10,280.
+
+17
+00:00:57.920 --> 00:01:01.850
+That leaves ₹1,720 of ₹12,000
+in the preview.
+
+18
+00:01:02.000 --> 00:01:05.520
+One extra entry at ₹830 a month,
+counted twelve times.
+
+19
+00:01:05.580 --> 00:01:09.910
+Counting storage twice would overstate
+spending by ₹9,960 a year.
+
+20
+00:01:10.000 --> 00:01:13.880
+Two in preview. One on hold.
+No changes made.
+
+21
+00:01:14.000 --> 00:01:17.920
+GODFIN × Sarvam
+godfin.dev/sarvam-integration-day3

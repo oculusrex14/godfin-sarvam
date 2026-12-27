@@ -17,3 +17,14 @@ With a local key, read the notice and approve the clip. Press **Run** or run `np
 | 3 | [Prism Decisions](https://docs.sarvam.ai/api-reference/decisions/systemone) · `POST /v2/systemone` | A choice between duplicate, conflicting and distinct entries. The returned choice and confidence are visible. A local rule independently holds the matching charge for review. |
 
 Only the bundled example is accepted. There is no automatic retry. The [live checker](../scripts/check-day-3.mjs) requires a correct preview and a duplicate decision. The [offline tests](../tests/day-3.test.ts) cover rejection paths without using credits.
+
+## Can the same ₹830 go further?
+
+Open **One breath** and choose a requirement. [The saved check](../examples/day-3/offers.json) is separate from the original three requests. For a fresh run, configure your key per the [README](../README.md), consent and use **Refresh prices with Gemma 4**. This costs one model call once both price lists are available.
+
+1. [The route](../src/app/api/compare-storage/route.ts) accepts only the live and consent flags. It cannot accept a URL or a personal query.
+2. [The reader](../src/lib/price-check.ts) checks the [Apple India](https://www.apple.com/in/icloud/) and [Microsoft India](https://www.microsoft.com/en-in/microsoft-365/onedrive/onedrive-plans-and-pricing) pages with no credentials or redirects. Only the three public offers and four fixed needs go to Gemma 4 through Token Factory. No page markup, browsing history or account details go to the model.
+3. Gemma recommends capacities. [Local rules](../src/lib/storage.ts) independently verify the figures, storage fit and iPhone constraint. If either site changes format or the model disagrees, the refresh stops. The prior sheet retains its date.
+4. Verify current terms, storage headroom, tax and any migration cost before switching. The example compares individual monthly prices for India. The ₹830 reference is a teaching example. No account is changed.
+
+[Film](../public/video/godfin-sarvam-day3-film.mp4) · [Captions](../public/video/godfin-sarvam-day3-film.en.vtt) · [Checks](../tests/storage.test.ts)

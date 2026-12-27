@@ -1,16 +1,16 @@
-<a href="https://godfin.dev/sarvam-demo/day-2"><img src="public/video/godfin-sarvam-day2-film.poster.webp" alt="GODFIN × Sarvam · The ₹830 question · Watch the Day 2 film" width="100%"></a>
+<a href="https://godfin.dev/sarvam-demo/day-3"><img src="public/video/godfin-sarvam-day3-film.poster.webp" alt="GODFIN × Sarvam · Day 3 · One breath. Three decisions." width="100%"></a>
 
 # GODFIN × Sarvam · Save More Money
 
-**An annual plan promises two months free. What if you only need nine?** Gemma 4 reads the renewal notice, GODFIN compares the prices and Sarvam 105B explains why monthly payments leave ₹830 in your pocket.
+**₹280 for lunch. ₹12,000 for food. ₹830 a month for storage. Did I just count storage twice?** Dictate captures the note. Sarvam 105B separates the expense, budget and subscription. Prism flags a likely duplicate. GODFIN keeps storage on hold and shows ₹1,720 left for food. Counting the same charge twice would overstate yearly spending by ₹9,960.
 
-[Run all 11 integrations](#run-the-integration-app) · [Check the calls and results](docs/SUBMISSION.md) · [Try the interactive demo](https://godfin.dev/sarvam-integration-day2) · [Read more and watch Day 2](https://godfin.dev/sarvam-demo/day-2)
+[Run all 11 integrations](#run-the-integration-app) · [Check the calls and results](docs/SUBMISSION.md) · [Try the interactive demo](https://godfin.dev/sarvam-integration-day3) · [Read more and watch Day 3](https://godfin.dev/sarvam-demo/day-3)
 
 ## What you can verify
 
 All **11 Sarvam products** run from this repository’s [Next.js interface](src/app/CallPanel.tsx) through the [app’s own server routes](src/app/api). Choose a tab to inspect a recorded request or run it with your own credentials. [Five records](examples) cover 54 successful HTTP operations, including polls, transfers and cleanup, plus a two-way voice session.
 
-The [GODFIN website](https://godfin.dev/sarvam-demo) currently showcases Days 1 and 2 using prebuilt examples. The next three workflows are available in this app now. No private ledger, desktop source or shared API key is needed.
+The [GODFIN website](https://godfin.dev/sarvam-demo) showcases Days 1–3 with prebuilt examples. All five workflows run in this app. No private ledger, desktop source or shared API key is needed.
 
 | Product | Try this in the local app | Provider call | Evidence |
 | --- | --- | --- | --- |
@@ -25,6 +25,12 @@ The [GODFIN website](https://godfin.dev/sarvam-demo) currently showcases Days 1 
 | **Saaras v4** | [Hear a payment](src/app/DayOne.tsx) and compare it to the returned transcript. | [POST /speech-to-text](src/app/api/sarvam-demo/transcribe/route.ts) | [₹4,000 by UPI](examples/day-1/verified.json) |
 | **Mayura** | [Listen in Hindi](src/app/DayOne.tsx) translates the wording. GODFIN checks the amounts. | [POST /translate](src/lib/sarvam-demo-server.ts) | [Hindi text](examples/day-1/verified.json) |
 | **Bulbul v4 Flash** | Play the returned Hindi audio in the same view. | [POST /text-to-speech](src/app/api/sarvam-demo/narrate/route.ts) | [WAV size and digest](examples/day-1/verified.json) |
+
+### Check a cheaper alternative
+
+The storage plan costs ₹830/month. For 80 GB of files, the lowest qualifying plan in [our three-offer check](examples/day-3/offers.json) cost ₹149. For an 80 GB iPhone device backup the ₹149 option cannot do the job. The qualifying plan cost ₹219. [Try both requirements](https://godfin.dev/sarvam-demo/day-3#extra).
+
+In **One breath**, [Refresh prices with Gemma 4](src/app/OfferCheck.tsx) reads two official India price lists through [the app route](src/app/api/compare-storage/route.ts). [Gemma proposes a plan for each need](src/lib/price-check.ts). [GODFIN checks the monthly amounts and compatibility locally](src/lib/storage.ts). Only the three listed offers are compared.
 
 ## Inspect a run without a key
 
@@ -72,7 +78,7 @@ npm run live -- --day 5
 | --- | --- | --- | --- | --- |
 | 1 · Dec 25 | Who still owes me money? | [Bills & payments](https://godfin.dev/sarvam-integration-day1) | [Day 1 · 50s](https://godfin.dev/sarvam-day1) | [Voice and documents](docs/SARVAM_INTEGRATION.md) |
 | 2 · Dec 26 | Is the annual plan actually cheaper? | [Advisor & Companion](https://godfin.dev/sarvam-integration-day2) | [Day 2 · 82s](https://godfin.dev/sarvam-demo/day-2) | [105B and Gemma 4](docs/DAY_2.md) |
-| 3 · Local | Did I count storage twice? | [Local · One breath](docs/DAY_3.md) | [Inspect all three requests](examples/day-3/verified.json) | [Dictate → 105B → Prism](src/lib/day-3.ts) |
+| 3 · Dec 27 | Did I count storage twice? | [One breath](https://godfin.dev/sarvam-integration-day3) | [Day 3 · 78s](https://godfin.dev/sarvam-demo/day-3) | [Dictate → 105B → Prism](src/lib/day-3.ts) |
 | 4 · Local | Who still needs these backups? | [Local · Voice companion](docs/DAY_4.md) | [Inspect the voice turn and Hindi dub](examples/day-4/verified.json) | [Voice and Hindi dub](src/lib/day-4.ts) |
 | 5 · Local | Why does the draft still say ₹4,000 due? | [Local · Tax rehearsal](docs/DAY_5.md) | [Compare both tax runs](examples/day-5/verified.json) | [Cowork, Prism and 105B](src/lib/day-5.ts) |
 
