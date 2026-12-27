@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 5312",
     "live": "node --import tsx scripts/live.mjs",
+    "studio": "node scripts/check-day-4.mjs --studio",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 5312",
     "lint": "next lint",

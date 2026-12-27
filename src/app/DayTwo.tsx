@@ -1,4 +1,5 @@
 "use client";
+import VoiceQuestion from "./VoiceQuestion";
 import Image from "next/image";
 import { useState } from "react";
 import questions from "../../examples/day-2/answers.json";
@@ -11,7 +12,7 @@ type Answer = {
   math?: ReturnType<typeof compareOffer>;
 };
 const tabs = [
-  ["renewal", "Compare plans"], ["advisor","Ask Advisor"], ["companion","Ask Diallo"], ["subscriptions","Audit renewals"]
+  ["voice","Ask by voice"], ["renewal", "Compare plans"], ["advisor","Ask Advisor"], ["companion","Ask Diallo"], ["subscriptions","Audit renewals"]
 ];
 
 export default function DayTwo({allowed}:{ready:boolean;allowed:boolean}) {
@@ -39,7 +40,9 @@ export default function DayTwo({allowed}:{ready:boolean;allowed:boolean}) {
     <div className="choices">{tabs.map(([key,label]) =>
       <button key={key} disabled={busy} aria-pressed={tab===key}
         onClick={()=>{setTab(key); reset();}}>{label}</button>)}</div>
-    <div className="split">
+    {tab==="voice" ? <VoiceQuestion allowed={allowed && !busy} onAsk={question=>{
+      reset(); setId(question); setTab("advisor");
+    }}/> : <div className="split">
       <section>
         <p className="eyebrow">01 / {renewal ? "The renewal notice" : "Your question"}</p>
         {renewal ? <>
@@ -69,6 +72,7 @@ export default function DayTwo({allowed}:{ready:boolean;allowed:boolean}) {
           <p className="help">This comparison uses the printed amounts. Run the check to have Gemma read both prices and 105B explain the result.</p>
         </> : <>
           <h2>{tab==="companion" ? "A quick check-in with Diallo." : "An answer you can check."}</h2>
+          {!answer && <details className="help"><summary>See recorded reply</summary><p>{current.answer}</p><p>{current.next_step}</p></details>}
           <p className="help">Only the selected question and its figures go to the model. Compare the reply with the numbers in the table.</p>
         </>}
         <button className="primary" disabled={!allowed||busy} onClick={ask}>
@@ -81,6 +85,6 @@ export default function DayTwo({allowed}:{ready:boolean;allowed:boolean}) {
           </div><Receipt calls={answer.calls}/>
         </>}</div>
       </section>
-    </div>
+    </div>}
   </section>;
 }

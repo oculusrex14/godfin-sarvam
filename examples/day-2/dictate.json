@@ -1,0 +1,25 @@
+{
+  "route": "/api/day-2/dictate",
+  "at": "2026-12-27T08:00:16.956Z",
+  "input": {
+    "live": true,
+    "consent": true
+  },
+  "http": 200,
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/v2/dictate",
+      "model": "dictate-v1",
+      "status": 200,
+      "ms": 680
+    }
+  ],
+  "output": {
+    "raw": "um, where can I save more, uh, without making life harder?",
+    "clean": "Where can I save more, without making life harder?",
+    "model": "dictate-v1-2026-11-11",
+    "seconds": 6.2,
+    "questionId": "save-more"
+  }
+}

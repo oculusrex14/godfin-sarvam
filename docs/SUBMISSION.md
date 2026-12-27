@@ -10,6 +10,12 @@
 | 4 | [A family storage decision](../src/app/DayFour.tsx) | `npm run live -- --day 4` | [Voice Agents and Content Studio](../examples/day-4/verified.json) |
 | 5 | [A two-employer tax rehearsal](../src/app/DayFive.tsx) | `npm run live -- --day 5` | [Cowork, Prism and 105B](../examples/day-5/verified.json) |
 
+## Three extra checks
+
+- **Content Studio alone** runs with the standard key. [Open the app action](../src/app/DayFour.tsx#L172-L189), [see the dubbing job](../src/lib/day-4.ts#L69-L117), [inspect every step](../examples/day-4/verified.json#L49-L125), then compare [English](../public/day-4-recap.wav) and [Hindi](../public/day-4-hindi.wav). [Run just the dub](DAY_4.md#check-content-studio-without-a-voice-agents-account) with `npm run studio -- --confirm`.
+- **Ask by voice** sends a short question to [Dictate](../src/lib/voice-question.ts). Check the [two versions](../examples/day-2/dictate.json) before running Advisor.
+- **Ask Gemma 4 what matters** returns [two questions](../examples/day-3/interview.json). Then [compare prices](../examples/day-3/offers.json) for the plans that meet the stated need.
+
 ## Inspect a run
 
 1. Start with the [11-product table](../README.md#what-you-can-verify). Follow the button to its handler and check the matching receipt above. The receipt gives the application route, input selection, upstream request paths, HTTP statuses, elapsed milliseconds and selected results.

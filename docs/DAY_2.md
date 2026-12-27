@@ -2,6 +2,12 @@
 
 [Run locally](../README.md#run-the-integration-app) · [Live HTTP evidence](../examples/day-2/verified.json) · [Try the app](https://godfin.dev/sarvam-integration-day2) · [Watch the film](https://godfin.dev/sarvam-demo/day-2) · [Captions](../public/video/godfin-sarvam-day2-film.en.vtt)
 
+## Ask by voice
+
+Open **Advisor & Diallo → Ask by voice**. [Listen to the 6.2-second question](../public/advisor-question.wav). The [Dictate route](../src/app/api/day-2/dictate/route.ts) sends only that clip to [Dictate with the clean preset](../src/lib/voice-question.ts). It returned [the original words and the clean question](../examples/day-2/dictate.json). Hear “um” and “uh” disappear from the text. The recording is unchanged.
+
+Review the wording. **Use in Advisor** selects the corresponding savings question. **Run Sarvam 105B** makes a separate request with the checked question and the matching figures. If the wording changes the meaning or the transcription is degraded, the route stops. No microphone or automatic send.
+
 ## Give the annual offer a fair test
 
 Select **Compare plans** and set the length of use. The slider compares two printed prices without a network call. **Run both models** then sends the [renewal notice](../public/renewal.png) to [Gemma 4 31B](https://docs.sarvam.ai/api/token-factory/models/gemma-4-31b) on Token Factory. Its job is to read the image. The route rejects a malformed answer, a price mismatch or an invalid term. Only a verified pair enters the comparison. [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/models/sarvam-105b) receives the resulting numbers and explains the trade-off.

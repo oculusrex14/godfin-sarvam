@@ -1,103 +1,109 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.910
+00:00:00.000 --> 00:00:01.950
 GODFIN × Sarvam
 
 2
-00:00:02.000 --> 00:00:04.360
-Day 2 brought Advisor and Companion.
+00:00:02.000 --> 00:00:07.950
+Day 3 brings two big updates.
 
 3
-00:00:04.400 --> 00:00:07.870
-A rupee follows a paper trail into the city.
-Day 3. One breath.
+00:00:08.000 --> 00:00:10.950
+Talk to GODFIN with Sarvam.
+You choose what it saves.
 
 4
-00:00:08.000 --> 00:00:11.870
-Before I forget… Lunch, my food budget
-and cloud storage.
+00:00:11.000 --> 00:00:13.950
+Find a cheaper plan that does what you need.
 
 5
-00:00:12.000 --> 00:00:15.890
-GODFIN shows ₹10,000 spent on food.
-I record one voice note.
+00:00:14.000 --> 00:00:17.950
+After lunch, I have three things to tell GODFIN.
 
 6
-00:00:16.000 --> 00:00:19.520
-Sarvam Dictate
-“I paid two hundred and eighty rupees for lunch.
+00:00:18.000 --> 00:00:21.950
+I tap Record a voice note.
 
 7
-00:00:19.560 --> 00:00:23.050
-Set my food budget to
-twelve thousand rupees
+00:00:22.220 --> 00:00:25.380
+I paid 280 rupees for lunch,
 
 8
-00:00:23.090 --> 00:00:27.780
-and add cloud storage at eight hundred
-and thirty rupees a month.”
+00:00:25.430 --> 00:00:28.650
+set my food budget to 12000 rupees,
 
 9
-00:00:28.000 --> 00:00:31.050
-sarvam-105b turns the transcript
-into three drafts.
+00:00:28.700 --> 00:00:33.650
+and add cloud storage at 830 rupees a month.
 
 10
-00:00:31.080 --> 00:00:33.900
-₹280 lunch, ₹12,000 food budget,
-₹830 monthly storage.
+00:00:34.000 --> 00:00:39.950
+Sarvam 105B picks out the three actions.
 
 11
-00:00:34.000 --> 00:00:37.700
-Sarvam Prism Decisions API checks
-for a matching storage plan.
+00:00:40.000 --> 00:00:45.950
+GODFIN already logged ₹830 for storage
+from a receipt in Gmail.
 
 12
-00:00:37.740 --> 00:00:40.800
-Both say ₹830 a month.
-It looks like a duplicate.
+00:00:46.000 --> 00:00:51.950
+Sarvam Prism spots the same plan and price.
+This looks like the same charge.
 
 13
-00:00:40.850 --> 00:00:45.400
-I keep the storage draft on hold.
-The existing plan stays as it is.
+00:00:52.000 --> 00:00:57.400
+I keep one storage entry.
 
 14
-00:00:45.500 --> 00:00:49.930
-I review lunch and preview ₹280
-under Food & Dining.
+00:00:57.450 --> 00:01:01.950
+I log ₹280 for lunch.
 
 15
-00:00:50.000 --> 00:00:53.930
-I preview the monthly food budget of ₹12,000.
+00:01:02.000 --> 00:01:05.950
+I set my food budget to ₹12,000.
 
 16
-00:00:54.000 --> 00:00:57.870
-The lunch would take food spending
-from ₹10,000 to ₹10,280.
+00:01:06.000 --> 00:01:09.950
+₹10,000 plus lunch comes to ₹10,280.
 
 17
-00:00:57.920 --> 00:01:01.850
-That leaves ₹1,720 of ₹12,000
-in the preview.
+00:01:10.000 --> 00:01:13.950
+That leaves ₹1,720 for food.
 
 18
-00:01:02.000 --> 00:01:05.520
-One extra entry at ₹830 a month,
-counted twelve times.
+00:01:14.000 --> 00:01:21.950
+Counting storage twice would add ₹9,960
+to my yearly total by mistake.
 
 19
-00:01:05.580 --> 00:01:09.910
-Counting storage twice would overstate
-spending by ₹9,960 a year.
+00:01:22.000 --> 00:01:25.150
+Gemma 4 asks how much space I use. 80 GB.
 
 20
-00:01:10.000 --> 00:01:13.880
-Two in preview. One on hold.
-No changes made.
+00:01:25.200 --> 00:01:29.950
+Do I need a full iPhone backup? Yes.
 
 21
-00:01:14.000 --> 00:01:17.920
+00:01:30.000 --> 00:01:34.750
+50 GB is too small. The ₹149 plan stores files
+but can’t back up the whole phone.
+
+22
+00:01:34.800 --> 00:01:37.950
+Of these three, iCloud+ at ₹219 is
+the cheapest plan that fits.
+
+23
+00:01:38.000 --> 00:01:43.950
+Switching from ₹830 to ₹219 could save
+₹611 each month. The choice is mine.
+
+24
+00:01:44.000 --> 00:01:47.950
+Lunch logged. Budget set. Storage counted once.
+
+25
+00:01:48.000 --> 00:01:51.950
 GODFIN × Sarvam
 godfin.dev/sarvam-integration-day3

@@ -2,13 +2,34 @@
 
 # GODFIN × Sarvam · Save More Money
 
-**₹280 for lunch. ₹12,000 for food. ₹830 a month for storage. Did I just count storage twice?** Dictate captures the note. Sarvam 105B separates the expense, budget and subscription. Prism flags a likely duplicate. GODFIN keeps storage on hold and shows ₹1,720 left for food. Counting the same charge twice would overstate yearly spending by ₹9,960.
+**“I already paid for storage. Why is it here twice?”**
+
+You say you spent ₹280 on lunch, want a ₹12,000 food budget and pay ₹830 for storage. GODFIN shows ₹1,720 left for food. It also spots the ₹830 receipt already on file. One payment, one entry. That fixes the total. To actually spend less, tell Gemma 4 what you need the storage for.
 
 [Run all 11 integrations](#run-the-integration-app) · [Check the calls and results](docs/SUBMISSION.md) · [Try the interactive demo](https://godfin.dev/sarvam-integration-day3) · [Read more and watch Day 3](https://godfin.dev/sarvam-demo/day-3)
 
+## One payment, four days
+
+| Day | What the person does | What GODFIN does with Sarvam |
+| --- | --- | --- |
+| [1 · Get the balance right](https://godfin.dev/sarvam-day1) | Scan the bill and say how much came in. | Document AI reads the bill. Saaras hears the payment. GODFIN subtracts it and checks the balance before Mayura and Bulbul read it back. |
+| [2 · Ask in your own words](https://godfin.dev/sarvam-integration-day2) | “Um, where can I save more, uh, without making life harder?” | [Dictate returns both versions](examples/day-2/dictate.json). Check the question, then ask Advisor. Sarvam 105B points to a renewal worth checking. |
+| [3 · Say what to do](https://godfin.dev/sarvam-integration-day3) | Record lunch, set a limit and add a plan in one go. | 105B separates the actions. Prism compares the plan with a saved entry from a Gmail receipt. You decide what to keep. The example has no inbox access. |
+| [4 · Let Diallo speak](docs/DAY_4.md) | Find out who still needs the family plan. | Voice Agents asks a follow-up. Content Studio turns an approved English memo into Hindi so everyone can weigh in. See the two planned conversations below. |
+
+## Verify Content Studio on its own
+
+**“Can we cancel storage?”** Someone still needs the backups until exams. Four monthly payments cost ₹3,320. The family can hear why paying ₹8,300 today might be premature.
+
+[Listen in English](public/day-4-recap.wav) → [Hear the Hindi export](public/day-4-hindi.wav) · [10 successful requests](examples/day-4/verified.json#L49-L125) · [File checks](tests/day-4.test.ts)
+
+The [Run Hindi dub button](src/app/DayFour.tsx#L172-L189) calls the [Day 4 route](src/app/api/day-4/route.ts). It creates a [Content Studio dubbing job](https://docs.sarvam.ai/creative/api/dubbing/overview), [uploads, starts, checks and fetches the audio](src/lib/day-4.ts#L69-L117). The export uses Ishita’s preset voice. This is separate from the Voice Agents conversation.
+
+With the [local server running](#run-the-integration-app) and your standard key enabled, select **Voice companion → Run Hindi dub** or run `npm run studio -- --confirm` once in a second terminal. Either action creates one paid job. The [standalone check](scripts/check-day-4.mjs) prints the calls, duration and SHA-256. No Voice Agents key is needed for this action.
+
 ## What you can verify
 
-All **11 Sarvam products** run from this repository’s [Next.js interface](src/app/CallPanel.tsx) through the [app’s own server routes](src/app/api). Choose a tab to inspect a recorded request or run it with your own credentials. [Five records](examples) cover 54 successful HTTP operations, including polls, transfers and cleanup, plus a two-way voice session.
+All **11 Sarvam products** run from this repository’s [Next.js interface](src/app/CallPanel.tsx) through the [app’s own server routes](src/app/api). Choose a tab to inspect a recorded request or run it with your own credentials. The [five core records](examples) cover 54 successful HTTP operations, including polls, transfers and cleanup, plus a two-way voice session. Additional runs show [Dictate cleaning a question](examples/day-2/dictate.json), [Gemma asking what matters](examples/day-3/interview.json) and [the price check](examples/day-3/offers.json).
 
 The [GODFIN website](https://godfin.dev/sarvam-demo) showcases Days 1–3 with prebuilt examples. All five workflows run in this app. No private ledger, desktop source or shared API key is needed.
 
@@ -26,9 +47,19 @@ The [GODFIN website](https://godfin.dev/sarvam-demo) showcases Days 1–3 with p
 | **Mayura** | [Listen in Hindi](src/app/DayOne.tsx) translates the wording. GODFIN checks the amounts. | [POST /translate](src/lib/sarvam-demo-server.ts) | [Hindi text](examples/day-1/verified.json) |
 | **Bulbul v4 Flash** | Play the returned Hindi audio in the same view. | [POST /text-to-speech](src/app/api/sarvam-demo/narrate/route.ts) | [WAV size and digest](examples/day-1/verified.json) |
 
+### The next two conversations · Day 4 design
+
+**A payment reminder.** “Diallo, ask when I can expect the balance.” Start with Day 1’s ledger, clean up the request like Day 2 and review the proposed action like Day 3. Confirm the person, invoice and language. Diallo would introduce itself as an AI assistant, check permission to talk and keep a transcript, then ask when payment is possible and whether anything is wrong. A Kannada reply would appear alongside the English translation.
+
+If GODFIN shows ₹10,000 due and the customer says only ₹5,000 remains, Diallo should stop and flag the difference. Check the original words, translation and payment reference before changing anything. A promise to pay is never a payment.
+
+**A vendor negotiation.** “Ask for a better rate, delivery included.” At ₹95 each for 100 units, ₹800 delivery and ₹200 packing make the quote ₹10,500. The previous delivered price was ₹10,000. Diallo would ask in Kannada if ₹89 a unit is possible with the same extras. That brings the total to ₹9,900. Review both languages, fees and the ₹100 difference before accepting anything.
+
+[How the calls would work](docs/DAY_4.md#two-conversations-to-build) · [What works today](examples/day-4/verified.json). The current web agent runs a family conversation. Phone follow-ups, live translated bargaining and a consented personal voice are proposed extensions. No one is dialled from this repository.
+
 ### Check a cheaper alternative
 
-The storage plan costs ₹830/month. For 80 GB of files, the lowest qualifying plan in [our three-offer check](examples/day-3/offers.json) cost ₹149. For an 80 GB iPhone device backup the ₹149 option cannot do the job. The qualifying plan cost ₹219. [Try both requirements](https://godfin.dev/sarvam-demo/day-3#extra).
+[Gemma asks](src/lib/plan-interview.ts) how much space you use and whether you need a full phone backup. The storage plan costs ₹830/month. For 80 GB of files, the lowest qualifying plan in [our three-offer check](examples/day-3/offers.json) cost ₹149. For an 80 GB iPhone device backup the ₹149 option cannot do the job. The qualifying plan cost ₹219. [Try both requirements](https://godfin.dev/sarvam-demo/day-3#extra).
 
 In **One breath**, [Refresh prices with Gemma 4](src/app/OfferCheck.tsx) reads two official India price lists through [the app route](src/app/api/compare-storage/route.ts). [Gemma proposes a plan for each need](src/lib/price-check.ts). [GODFIN checks the monthly amounts and compatibility locally](src/lib/storage.ts). Only the three listed offers are compared.
 
@@ -66,7 +97,7 @@ npm run live -- --day 4
 npm run live -- --day 5
 ```
 
-**Day 4 needs a second credential.** Follow [Voice Agents setup](docs/DAY_4.md) before running its command. The saved reply and Hindi memo can be played with calls off.
+**The Day 4 voice session needs a second credential.** Follow [Voice Agents setup](docs/DAY_4.md) before running its command. The saved reply and Hindi memo can be played with calls off.
 
 **Day 5 creates temporary Cowork resources.** The live command runs two cases. Each creates a private agent version, opens a session, runs three tools and removes the session and agent. [Review the limits and cleanup](docs/DAY_5.md) first.
 
@@ -77,8 +108,8 @@ npm run live -- --day 5
 | Day | Money question | Try the app | Film or call evidence | Implementation |
 | --- | --- | --- | --- | --- |
 | 1 · Dec 25 | Who still owes me money? | [Bills & payments](https://godfin.dev/sarvam-integration-day1) | [Day 1 · 50s](https://godfin.dev/sarvam-day1) | [Voice and documents](docs/SARVAM_INTEGRATION.md) |
-| 2 · Dec 26 | Is the annual plan actually cheaper? | [Advisor & Companion](https://godfin.dev/sarvam-integration-day2) | [Day 2 · 82s](https://godfin.dev/sarvam-demo/day-2) | [105B and Gemma 4](docs/DAY_2.md) |
-| 3 · Dec 27 | Did I count storage twice? | [One breath](https://godfin.dev/sarvam-integration-day3) | [Day 3 · 78s](https://godfin.dev/sarvam-demo/day-3) | [Dictate → 105B → Prism](src/lib/day-3.ts) |
+| 2 · Dec 26 | Is the annual plan actually cheaper? | [Advisor & Companion](https://godfin.dev/sarvam-integration-day2) | [Day 2 · 92s](https://godfin.dev/sarvam-demo/day-2) | [105B and Gemma 4](docs/DAY_2.md) |
+| 3 · Dec 27 | Did I count storage twice? | [One breath](https://godfin.dev/sarvam-integration-day3) | [Day 3 · 112s](https://godfin.dev/sarvam-demo/day-3) | [Dictate → 105B → Prism](src/lib/day-3.ts) |
 | 4 · Local | Who still needs these backups? | [Local · Voice companion](docs/DAY_4.md) | [Inspect the voice turn and Hindi dub](examples/day-4/verified.json) | [Voice and Hindi dub](src/lib/day-4.ts) |
 | 5 · Local | Why does the draft still say ₹4,000 due? | [Local · Tax rehearsal](docs/DAY_5.md) | [Compare both tax runs](examples/day-5/verified.json) | [Cowork, Prism and 105B](src/lib/day-5.ts) |
 

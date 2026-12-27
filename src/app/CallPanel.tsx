@@ -12,8 +12,8 @@ import DayFive from "./DayFive";
 
 const days = [
   { label: "Receivables", title: "Who still owes you?", share: "the example bill, UPI note or balance summary", Screen: DayOne },
-  { label: "Advisor & Diallo", title: "Is a year really cheaper?", share: "the chosen question and figures or the renewal notice and term", Screen: DayTwo },
-  { label: "One breath", title: "One note. Three decisions.", share: "the recorded note and two storage entries, or just the public offers and fixed storage needs", Screen: DayThree },
+  { label: "Advisor & Diallo", title: "Where can I save a little more?", share: "the example recording, selected question and figures, or the renewal offer and term", Screen: DayTwo },
+  { label: "One breath", title: "Say it once. Count it once.", share: "the sample recording and storage entries, the plan question, or public prices and example requirements", Screen: DayThree },
   { label: "Voice companion", title: "Who still needs the backups?", share: "the selected voice recording, microphone audio or family recap", Screen: DayFour },
   { label: "Tax rehearsal", title: "Where did ₹12,000 go?", share: "the fictional salary and tax credit amounts for this practice return", Screen: DayFive },
 ];

@@ -61,6 +61,7 @@ export default function DayThree({ ready, allowed }: { ready: boolean; allowed: 
         <div>
           <p className="d3-kicker">Track 03 · Save More Money</p>
           <h2>One breath</h2>
+          <p>Tell GODFIN about lunch, your budget and a bill. Check what it heard before you save.</p>
         </div>
         <span className="d3-status" role="status">
           {result ? "Live result" : busy ? "Running · Showing saved example" : "Saved example"}
@@ -140,10 +141,12 @@ export default function DayThree({ ready, allowed }: { ready: boolean; allowed: 
               : " will compare this draft with the existing charge."}
           </p>
           <p>
-            Cloud storage already appears at {money(totals.storageMonthly)}/month.
+            <strong>Gmail receipt · Cloud storage · {money(totals.storageMonthly)}/month</strong><br/>
+            GODFIN has already recorded this bill. This example uses just the entry, with no inbox access.
             The exact match stays on hold. Counting it twice would overstate yearly costs by{" "}
             <strong>{money(totals.annualOverstatement)}</strong>.
           </p>
+          <p>Two entries can describe one payment. If your bank shows two debits, check both before removing either.</p>
           <label className="d3-checked">
             <input type="checkbox" checked={review.reviewed}
               onChange={() => setReview((r) => ({ ...r, reviewed: !r.reviewed }))} />
