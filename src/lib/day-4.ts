@@ -66,7 +66,7 @@ async function transfer(link: string, signal: AbortSignal, body?: Buffer) {
   throw new CallError(body ? "Could not upload the English memo." : "Could not retrieve the Hindi export.", 502);
 }
 
-async function startDub(key: string, wav: Buffer, signal: AbortSignal) {
+export async function startDub(key: string, wav: Buffer, signal: AbortSignal) {
   const { data } = await provider<{ data: { job_id: string; upload_url: string } }>(key, "/dubbing/jobs", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dubRequest),
   });

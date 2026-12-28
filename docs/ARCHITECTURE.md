@@ -1,36 +1,47 @@
-# Sarvam API examples
+# How GODFIN uses Sarvam
 
-The public code demonstrates the Sarvam calls in this release. The interactive examples run on [godfin.dev](https://godfin.dev/sarvam-demo). The website and desktop builds are separate from this project.
+Start with [the interactive examples](https://godfin.dev/sarvam-demo). The local app lets you compare saved results with fresh requests.
 
 ## Day 1 · Documents, speech and translation
 
 | Call | Input | Result |
 | --- | --- | --- |
-| [Document AI](../src/app/api/sarvam-demo/extract/route.ts) | Consented document and a field schema | Structured fields, line items and page citations |
-| [Saaras v4](../src/app/api/sarvam-demo/transcribe/route.ts) | Consented audio clip and optional language code | Transcript |
-| [Mayura and Bulbul](../src/app/api/sarvam-demo/narrate/route.ts) | Language, narration scope and figures | English reference, translated text where available and audio |
-| [Status](../src/app/api/sarvam-demo/status/route.ts) | No input | Configuration state and capabilities |
+| [Document AI](../src/app/api/sarvam-demo/extract/route.ts) | Approved document and fields to read | Bill details, line items and page references |
+| [Saaras v4](../src/app/api/sarvam-demo/transcribe/route.ts) | Approved audio clip and optional language code | Transcript |
+| [Mayura and Bulbul](../src/app/api/sarvam-demo/narrate/route.ts) | Language, type of summary and figures | English reference, translated text where available and audio |
+| [Status](../src/app/api/sarvam-demo/status/route.ts) | No input | Available actions |
 
-The [server adapter](../src/lib/sarvam-demo-server.ts) makes bounded requests and keeps the subscription key on the server. [Schema and language helpers](../src/lib/sarvam-demo-core.ts) normalize responses and check that translated numbers match the source. The [guard](../src/lib/sarvam-demo-guard.ts) limits local API use per process. The handlers return data without writing financial records.
+The [server](../src/lib/sarvam-demo-server.ts) keeps the key private. The app [checks translated numbers](../src/lib/sarvam-demo-core.ts) against the original and [limits repeated requests](../src/lib/sarvam-demo-guard.ts). These actions leave financial records unchanged.
 
-The [Day 1 outputs](../examples/day-1/outputs.json) include a bill, a transcript and narration examples. The included recordings allow review without a key. See [request shapes and safeguards](SARVAM_INTEGRATION.md).
+The [Day 1 outputs](../examples/day-1/outputs.json) include a bill, a transcript and narration examples. The included recordings allow review without a key. See [what each request sends](SARVAM_INTEGRATION.md).
 
 ## Day 2 · Token Factory
 
-[DayTwo](../src/app/DayTwo.tsx) sends a selected ID or term to [POST /api/day-2](../src/app/api/day-2/route.ts). [The handler](../src/lib/day-2.ts) selects the evidence for Sarvam 105B or its conversations variant. For a renewal, Gemma 4 reads the supplied image first. Local code validates the prices and computes the totals before 105B explains them. Each new call leaves a [redacted trace](../examples/day-2/verified.json). See the [Day 2 guide](DAY_2.md).
+[Advisor and Diallo](../src/app/DayTwo.tsx) send your [chosen question or term](../src/app/api/day-2/route.ts) to the app. For a renewal, Gemma 4 reads the price image. [The app](../src/lib/day-2.ts) checks both prices and calculates the totals. Sarvam 105B explains the difference. [See the results](../examples/day-2/verified.json) or [try Day 2](DAY_2.md).
 
 ## Day 3 · Dictate and Prism Decisions
 
-[One breath](../src/app/DayThree.tsx) sends a consent flag to [POST /api/day-3](../src/app/api/day-3/route.ts). [The handler](../src/lib/day-3.ts) passes the bundled note to Dictate, the transcript to 105B and the candidate and existing entries to Prism. The app calculates the food balance and leaves the duplicate on hold. See the [Day 3 guide](DAY_3.md).
+[One breath](../src/app/DayThree.tsx) sends [the approved note](../src/app/api/day-3/route.ts) to Dictate. [Sarvam 105B](../src/lib/day-3.ts) splits it into three drafts. Prism compares the storage charge with the existing entry. The app calculates the food balance and holds the duplicate for review. See the [Day 3 guide](DAY_3.md).
 
-## Day 4 · Voice Agents and Content Studio
+## Day 4 · What changes the bill?
 
-[Voice companion](../src/app/DayFour.tsx) sends the selected action to [POST /api/day-4](../src/app/api/day-4/route.ts). A distinct workspace key signs a short web call. The fixed test checks both transcript roles and requires an audible, completed reply. The mic option connects from the browser. A separate dubbing job uses the general key and the approved English clip. Its opaque receipt polls the same job for a Hindi export. See the [Day 4 guide](DAY_4.md).
+[Try the recorded conversations](https://godfin.dev/sarvam-integration-day4) or follow the [Day 4 guide](DAY_4.md). The website plays saved audio and shows fixed examples. The [local app](../src/app/DialloCalls.tsx) can request fresh results with consent. Neither places a phone call, reads Gmail or verifies a real transfer.
 
-## Day 5 · Cowork, Prism and 105B
+| Question | What the local app checks | Evidence |
+| --- | --- | --- |
+| Who should Diallo ask? | [Dictate](../src/app/api/call-review/route.ts) hears “Mira”. The owner checks Meera on GF-104. [Saaras and Mayura](../src/lib/call-review.ts) transcribe and translate her Kannada reply. Prism compares her ₹5,000 claim with the ₹10,000 bill. | [Request, reply and decision](../examples/day-4/review.json) |
+| Did the money arrive? | [The payment route](../src/app/api/payment-check/route.ts) sends one bank example to Prism. [GODFIN checks the credit](../src/lib/payment-check.ts) and calculates the balance from the original invoice each time. | [Both outcomes](../examples/day-4/payments.json) |
+| Whose voice do you hear? | With separate approval, [Hear Diallo](../src/app/api/voice-copy/route.ts) sends [one fixed line and the fictional owner’s sample](../src/lib/owner-voice.ts) to Sarvam Voice Cloning. Bulbul speaks the replies. | [Audio results](../examples/day-4/owner-voice.json) |
+| What did the seller agree to? | In [Sauda](https://godfin.dev/sarvam-integration-day4#sauda), compare the delivered quotes. [Translate and hear a practice line](../src/app/api/call-line/route.ts) or try [web practice](../src/app/api/diallo-session/route.ts) with a separate Kannada agent. | [Kannada text](../examples/day-4/conversations.json) · [English captions](../examples/day-4/captions.json) |
+
+**How the call would work.** After you confirm Meera and approve the fictional owner’s voice, Diallo leads the call in Kannada. It identifies itself as AI and asks permission to talk and keep a transcript. GODFIN recognises bank alerts synced from Gmail. If a verified incoming payment of ₹5,000 matches Meera, GF-104 and reference ending **4821**, GODFIN automatically counts it once. **₹5,000 remains due.** No match leaves **₹10,000** open. Only after the owner checks the bank and approves one callback can Diallo ask for the transfer reference. There is no automatic debit.
+
+**Family plan.** [Voice companion](../src/app/DayFour.tsx) uses [the Day 4 route](../src/app/api/day-4/route.ts) for two separate actions. The Voice Agents session returns an English reply. Content Studio dubs a separate English memo into Hindi. [Compare the results](../examples/day-4/verified.json). The [household check](../src/app/api/family-overlap/route.ts) compares two payments and can request a second Hindi dub.
+
+## Day 5 · Local tax exercise
 
 [Tax rehearsal](../src/app/DayFive.tsx) sends a scenario ID to [POST /api/day-5](../src/app/api/day-5/route.ts). [Prism](../src/lib/day-5.ts) classifies the discrepancy. [Cowork](../src/lib/day-5-cowork.ts) operates three constrained tools against a fixed practice return. [Local checks](../src/lib/day-5-case.ts) reject the wrong order or amount and require human review. Sarvam 105B names the missing record. See the [Day 5 guide](DAY_5.md).
 
 ## Verification
 
-Run `npm ci` and `npm run verify`. Tests exercise the request shapes with a local responder, check the recorded numbers and media, and verify that only the approved files are tracked. Live Sarvam access is unnecessary.
+Run `npm ci` and `npm run verify`. The offline tests check requests, recorded amounts, media and the list of public files. They need no Sarvam key.

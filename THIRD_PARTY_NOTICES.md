@@ -63,6 +63,10 @@ The voice examples under `public/sarvam-demo/audio/` were produced with Sarvam A
 
 The Day 2 film uses GODFIN’s Diallo artwork and a character performance produced with Higgsfield from those references. Its instrumental score was made with ACE Music. Sound supplied isolated effects for the final mix. The film uses original motion design and shortened on-screen summaries of the Sarvam recordings. [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) was used during video restoration. The repository distributes the finished video, poster and English captions.
 
+Day 4 uses a fictional owner and original narration created for this project. No real person’s voice was cloned. The Kannada scenes draw on [Sarvam Voice Agents practice chats](examples/day-4/conversations.json). We adapted the bill conversation and wrote the follow-up and callback. [Sarvam Voice Cloning](https://docs.sarvam.ai/api-reference/voice-cloning/clone) produced Diallo’s lines from the approved example recording. Bulbul produced the replies. [Listen to the examples](docs/DAY_4.md#phone-calls-and-personal-voices).
+
+[Voice Agents supplied the English family reply](public/day-4-reply.wav). Content Studio dubbed a [separate memo](public/day-4-recap.wav) into [Hindi](public/day-4-hindi.wav) using a preset voice.
+
 ## Project licence
 
 Original GODFIN × Sarvam repository material is distributed under the PolyForm Noncommercial License 1.0.0 in [`LICENSE`](LICENSE). Third-party components remain under their respective licences above.

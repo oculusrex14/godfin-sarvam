@@ -1,0 +1,13 @@
+.diallo-calls {margin: 1rem 0 3rem; line-height: 1.58; overflow-wrap: anywhere;}
+.diallo-calls .d4-input p:not(:first-child) {margin-top: .9rem;}
+.diallo-calls article > p:nth-last-child(-n+2) {min-height: 0; margin-block: .6rem;}
+.diallo-bench {margin: 1rem 0; border: 1px solid var(--rule); border-radius: 1rem; padding: .1rem 1rem;}
+.diallo-bench > details {padding: 1rem 0;}
+.diallo-bench > details + details {border-top: 1px solid var(--rule);}
+.diallo-bench [role="status"]:not(:empty), .diallo-bench details p {margin-block: .9rem;}
+.diallo-bench summary {cursor: pointer; font-weight: 650;}
+.diallo-bench .diallo-turns {display:grid;gap:.5rem;padding:0;margin-block:1rem;list-style:none;}
+.diallo-turns button.d4-outline {width:100%;text-align:left;display:grid;line-height:1.6;gap:.35rem;padding:1rem;white-space:normal;border-radius:1rem;}
+.diallo-turns button[aria-pressed="true"] {background:#e3f7eb;box-shadow:inset 0 0 0 1px #156856;}
+.diallo-turns [lang="kn"] {font-weight:400;}
+.diallo-calls button:focus-visible {outline:3px solid #148066;outline-offset:3px;}

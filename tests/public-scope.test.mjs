@@ -9,6 +9,47 @@ const text = path => readFileSync(new URL(path, root), "utf8");
 test("only approved Sarvam integration app files are tracked", () => {
   const paths = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
   const allowed = new Set([
+    "src/app/PaymentCheck.tsx",
+    "src/app/api/payment-check/route.ts",
+    "src/lib/payment-check.ts",
+    "src/app/api/voice-copy/route.ts",
+    "src/lib/owner-voice.ts",
+    "examples/day-4/owner-voice.json",
+    "examples/day-4/payments.json",
+    "public/calls/diallo.wav",
+    "public/calls/kannada.wav",
+    "public/calls/follow-up.wav",
+    "tests/payment-check.test.ts",
+    "tests/owner-voice.test.ts",
+    "examples/day-4/captions.json",
+    "examples/day-4/conversations.json",
+    "examples/day-4/household.json",
+    "examples/day-4/review.json",
+    "examples/day-4/voices.json",
+    "public/calls/invoice.wav",
+    "public/calls/meera.wav",
+    "public/calls/quote.wav",
+    "public/calls/vendor.wav",
+    "public/family-dub.wav",
+    "public/family-source.wav",
+    "public/video/godfin-sarvam-day4-film.en.vtt",
+    "public/video/godfin-sarvam-day4-film.mp4",
+    "public/video/godfin-sarvam-day4-film.poster.webp",
+    "src/app/DialloCalls.tsx",
+    "src/app/FamilyCheck.tsx",
+    "src/app/FamilyReview.tsx",
+    "src/app/api/call-line/route.ts",
+    "src/app/api/call-review/route.ts",
+    "src/app/api/diallo-session/route.ts",
+    "src/app/api/family-overlap/route.ts",
+    "src/app/diallo.css",
+    "src/app/family.css",
+    "src/lib/call-lines.ts",
+    "src/lib/call-review.ts",
+    "src/lib/diallo-practice.ts",
+    "src/lib/household-review.ts",
+    "tests/household-review.test.ts",
+    "tests/conversations.test.ts",
     "public/advisor-question.wav", "examples/day-2/dictate.json", "examples/day-3/interview.json",
     "src/app/VoiceQuestion.tsx", "src/app/api/day-2/dictate/route.ts", "src/app/api/plan-interview/route.ts",
     "src/lib/voice-question.ts", "src/lib/plan-interview.ts", "tests/voice-plan.test.ts",
@@ -61,7 +102,7 @@ test("only approved Sarvam integration app files are tracked", () => {
 });
 
 test("example outputs contain no provider identifiers or private file paths", () => {
-  for (const path of ["examples/day-1/outputs.json", "examples/day-2/answers.json", "examples/day-1/verified.json", "examples/day-2/verified.json", "examples/day-3/verified.json", "examples/day-4/verified.json", "examples/day-5/verified.json"]) {
+  for (const path of ["examples/day-4/owner-voice.json", "examples/day-4/payments.json", "examples/day-4/voices.json", "examples/day-4/review.json", "examples/day-4/household.json", "examples/day-1/outputs.json", "examples/day-2/answers.json", "examples/day-1/verified.json", "examples/day-2/verified.json", "examples/day-3/verified.json", "examples/day-4/verified.json", "examples/day-5/verified.json"]) {
     const raw = text(path);
     assert.doesNotMatch(raw, /"(?:jobId|document_id|request_id|response_id|access_token|api_key)"\s*:|file:\/\/|\/Users\/|\/home\//i);
     assert.doesNotMatch(raw, /\b[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\b/i);

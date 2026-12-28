@@ -14,12 +14,12 @@ const days = [
   { label: "Receivables", title: "Who still owes you?", share: "the example bill, UPI note or balance summary", Screen: DayOne },
   { label: "Advisor & Diallo", title: "Where can I save a little more?", share: "the example recording, selected question and figures, or the renewal offer and term", Screen: DayTwo },
   { label: "One breath", title: "Say it once. Count it once.", share: "the sample recording and storage entries, the plan question, or public prices and example requirements", Screen: DayThree },
-  { label: "Voice companion", title: "Who still needs the backups?", share: "the selected voice recording, microphone audio or family recap", Screen: DayFour },
+  { label: "Voice companion", title: "Could you ask for me?", share: "the selected example audio, fictional bank alerts, figures, transcript, microphone audio or family memo", Screen: DayFour },
   { label: "Tax rehearsal", title: "Where did ₹12,000 go?", share: "the fictional salary and tax credit amounts for this practice return", Screen: DayFive },
 ];
 
 export default function CallPanel({ready}: {ready:boolean}) {
-  const [day, setDay] = useState(5);
+  const [day, setDay] = useState(4);
   const [consent, setConsent] = useState(false);
   const { Screen, title, share } = days[day-1];
   return <>

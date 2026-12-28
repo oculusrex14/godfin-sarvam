@@ -1,0 +1,112 @@
+{
+  "invoice": {
+    "route": "/api/call-review",
+    "at": "2026-12-27T11:07:38.022Z",
+    "input": {
+      "scene": "invoice"
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/v2/dictate",
+        "model": "dictate-v1",
+        "status": 200,
+        "ms": 480
+      },
+      {
+        "method": "POST",
+        "path": "/speech-to-text",
+        "model": "saaras:v4",
+        "status": 200,
+        "ms": 422
+      },
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 917
+      },
+      {
+        "method": "POST",
+        "path": "/v2/systemone",
+        "model": "sarvam-prism",
+        "status": 200,
+        "ms": 68
+      }
+    ],
+    "output": {
+      "task": {
+        "original": "um Can you call Mira and ask when she can pay the balance?",
+        "clean": "Can you call Mira and ask when she can pay the balance?"
+      },
+      "transcript": "ನಾನು ನಿನ್ನೆ 5000 ರೂಪಾಯಿ ಕಳಿಸಿದ್ದೇನೆ, ಈಗ 5000 ಮಾತ್ರ ಬಾಕಿ ಇದೆ.",
+      "translation": "I sent 5000 rupees yesterday, and only 5000 rupees are remaining.",
+      "amountsPresent": true,
+      "advice": {
+        "choice": "dispute",
+        "probability": 0.9567997455596924
+      },
+      "status": "hold-balance",
+      "contacted": false,
+      "paid": false,
+      "ordered": false
+    }
+  },
+  "quote": {
+    "route": "/api/call-review",
+    "at": "2026-12-27T11:07:39.979Z",
+    "input": {
+      "scene": "quote"
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/v2/dictate",
+        "model": "dictate-v1",
+        "status": 200,
+        "ms": 510
+      },
+      {
+        "method": "POST",
+        "path": "/speech-to-text",
+        "model": "saaras:v4",
+        "status": 200,
+        "ms": 506
+      },
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 745
+      },
+      {
+        "method": "POST",
+        "path": "/v2/systemone",
+        "model": "sarvam-prism",
+        "status": 200,
+        "ms": 73
+      }
+    ],
+    "output": {
+      "task": {
+        "original": "uh, ask the vendor for a better price on 100 boxes, including delivery.",
+        "clean": "Ask the vendor for a better price on 100 boxes, including delivery."
+      },
+      "transcript": "ಸರಿ, ಒಂದಕ್ಕೆ 89 ರೂಪಾಯಿ, ಎಲ್ಲವೂ ಸೇರಿ ಒಟ್ಟು 9,900 ರೂಪಾಯಿ.",
+      "translation": "Okay, so 89 for one, and total of 9,900 for all.",
+      "amountsPresent": true,
+      "advice": {
+        "choice": "clarify",
+        "probability": 0.5164376497268677
+      },
+      "status": "check-quote",
+      "contacted": false,
+      "paid": false,
+      "ordered": false
+    }
+  }
+}

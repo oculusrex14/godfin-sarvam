@@ -1,0 +1,9 @@
+.gx-house .gx-bills{display:grid;align-content:center;gap:12px}
+.gx-house .gx-bills p,.gx-house .gx-memo p{line-height:1.6;color:#28494a;margin:0}
+.gx-house meter{width:100%;display:block;height:18px;accent-color:#0a735d}
+.gx-house .gx-bills label{display:flex;gap:12px;align-items:center;background:#f3f8f5;border-radius:10px;min-height:48px;padding:10px 14px;cursor:pointer;font-size:.95rem;color:#113b36}
+.gx-house .gx-bills input{flex-shrink:0;width:21px;height:21px;margin:0;accent-color:#086455}
+.gx-house .gx-memo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px);margin-top:25px;padding-top:24px;border-top:1px solid var(--gx-line)}
+.gx-house .gx-memo>div{display:flex;flex-direction:column;min-width:0;gap:11px}
+.gx-house .gx-memo audio{width:100%;margin-top:auto;min-width:0}
+@media(max-width:690px){.gx-house .gx-memo{grid-template-columns:minmax(0,1fr)}}

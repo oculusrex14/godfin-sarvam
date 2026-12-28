@@ -2,7 +2,9 @@
 
 ## Hosted examples
 
-The [Day 1](https://godfin.dev/sarvam-integration-day1) and [Day 2](https://godfin.dev/sarvam-integration-day2) examples use recorded outputs. Visitors can review the results without supplying a bank account, uploading a real bill or making a provider request. The financial figures come from fixed examples. Day 1 includes a publicly documented [invoice image](../public/sarvam-demo/featured-bill-SOURCE.txt).
+The website uses saved results and example figures. [Day 1](https://godfin.dev/sarvam-integration-day1) includes a [public sample invoice](../public/sarvam-demo/featured-bill-SOURCE.txt). [Day 2](https://godfin.dev/sarvam-integration-day2) uses prepared questions. Day 3 uses a saved receipt.
+
+[Day 4](https://godfin.dev/sarvam-integration-day4) plays recordings and shows two fixed bank examples. The contact and voice approvals are part of the story. The website makes no phone calls and has no access to Gmail or a bank. It cannot verify a real payment. No real person’s voice was cloned.
 
 ## Opt-in requests
 
@@ -11,14 +13,21 @@ The [Day 1](https://godfin.dev/sarvam-integration-day1) and [Day 2](https://godf
 | Day 1 API | Disabled | A selected file after consent, a voice note after consent, or supplied narration data |
 | Day 2 app | Disabled | A chosen example question with selected figures, or a printed renewal offer followed by a numeric comparison |
 | Day 3 app | Disabled | One supplied voice note, its transcript and the two storage entries for comparison |
-| Day 4 app | Disabled | A fixed question or microphone audio goes to a web voice agent. Only the separately approved English memo goes to Dubbing. |
-| Day 5 app | Disabled | One of two fixed salary and TDS comparisons. An ephemeral managed agent uses three local tools. No real documents, portal, tax ID or bank details. |
+| Day 4 · Conversations | Disabled | The two supplied clips and figures for one conversation, or a selected practice line for translation and speech. A web session can send microphone audio. English captions require a separate choice to translate each completed Kannada turn. |
+| Day 4 · [Hear Diallo](../src/app/api/voice-copy/route.ts) | Separate approval | The [fictional owner’s recording](../public/calls/quote.wav) and a fixed English or Kannada line. The app accepts no personal voice upload or custom text. It creates no permanent voice. |
+| Day 4 · [Payment check](../src/app/api/payment-check/route.ts) | Disabled | Invoice GF-104, Meera’s reported amount and either one sample credit or an empty list go to Prism. No email, bank account or contact list is connected. |
+| Day 4 · Family plan | Disabled | Voice Agents receives an approved question or microphone audio. Content Studio receives a separate English memo for the Hindi dub. |
+| Storage offers | Disabled | Fixed requests to Apple and Microsoft India, then three public offers and four fixed requirements to Gemma 4. No personal query or chosen size. |
+| Household check | Disabled | Two fixed plan summaries to Prism. On a likely overlap, one approved Bulbul question to Content Studio. Sharing decisions stay local. |
+| Day 5 app | Disabled | One of two fixed salary and TDS comparisons. A temporary agent uses three local tools. No real documents, portal, tax ID or bank details. |
 | Optional Day 2 CLI | Offline replay | One approved question and its figures when invoked with `--live` |
 
-Local app calls require `SARVAM_DEMO_ENABLED=true` and your own server-side key. Use only the included examples. The browser shows a consent step before running the app's paid actions. The command-line checker explicitly sends those examples when you choose a day. The interactive demos hosted on godfin.dev use saved outputs independently.
+Live requests require `SARVAM_DEMO_ENABLED=true` and your own key. The app asks for consent before sending anything to Sarvam. Running a day’s command sends that day’s included examples.
 
-Only test on loopback. The per-process limits protect against repeated clicks. They provide no authentication or billing guarantee. Revoke the key if exposed.
+Run the app only on your own computer. Keep your key private. Repeated clicks can incur charges. Revoke any exposed key.
+
+Clearing the Kannada transcript removes it from the screen. Downloads and any copy held by the provider are separate. Use only the example details. The app sends no reminders, moves no money and places no orders.
 
 ## Public material
 
-The repository contains Sarvam API examples, selected outputs and the media needed to evaluate them. It excludes the GODFIN application, stored customer data, private capture receipts and production configuration. The [public scope test](../tests/public-scope.test.mjs) checks the file list and selected output fields. [Sarvam Edge](SARVAM_EDGE.md) is a proposed on-device option.
+This repository contains the integration app, examples, recordings and selected results. It excludes customer records and private credentials. The [public scope test](../tests/public-scope.test.mjs) checks the file list and selected output fields. [Sarvam Edge](SARVAM_EDGE.md) is a proposed on-device option.

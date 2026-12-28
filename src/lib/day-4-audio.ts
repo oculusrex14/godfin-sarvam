@@ -3,8 +3,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { CallError } from "@/lib/calls";
 
-// Pin the two consented recordings. Never accept media or a path from a request.
+// Pin the consented recordings. Never accept media or a path from a request.
 const inputs = {
+  household: ["family-source.wav", "12cb18a817bb931c708fed2cccf218da51b5291a092fec529f1c4567c5756b3a"],
   turn: ["day-4-question.wav", "40884328eacbb7931fa590826c08120b8ea4861b59a8164d15238769169ba05e"],
   dub: ["day-4-recap.wav", "29f82977e2ab05fa189f8b8e547069f26a3a4b17f74d22a4dd8880693a9d6fd5"],
 } as const;

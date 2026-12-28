@@ -1,0 +1,83 @@
+[
+  {
+    "route": "/api/payment-check",
+    "at": "2026-12-27T11:03:12.644Z",
+    "input": {
+      "scenario": "matched"
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/v2/systemone",
+        "model": "sarvam-prism",
+        "status": 200,
+        "ms": 212
+      }
+    ],
+    "output": {
+      "scenario": "matched",
+      "invoice": {
+        "id": "GF-104",
+        "customer": "Meera",
+        "openINR": 10000,
+        "reportedINR": 5000
+      },
+      "source": "Example bank alerts synced to Gmail",
+      "credits": [
+        {
+          "direction": "incoming",
+          "verified": true,
+          "payer": "Meera",
+          "amountINR": 5000,
+          "invoiceId": "GF-104",
+          "referenceEnding": "4821"
+        }
+      ],
+      "prism": {
+        "choice": "matched",
+        "probability": 0.9837396740913391
+      },
+      "status": "matched",
+      "contacted": false,
+      "balanceINR": 5000,
+      "nextStep": "Credit counted once. No callback is needed."
+    }
+  },
+  {
+    "route": "/api/payment-check",
+    "at": "2026-12-27T11:03:12.908Z",
+    "input": {
+      "scenario": "missing"
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/v2/systemone",
+        "model": "sarvam-prism",
+        "status": 200,
+        "ms": 129
+      }
+    ],
+    "output": {
+      "scenario": "missing",
+      "invoice": {
+        "id": "GF-104",
+        "customer": "Meera",
+        "openINR": 10000,
+        "reportedINR": 5000
+      },
+      "source": "Example bank alerts synced to Gmail",
+      "credits": [],
+      "prism": {
+        "choice": "missing",
+        "probability": 0.9825736880302429
+      },
+      "status": "hold",
+      "contacted": false,
+      "balanceINR": 10000,
+      "nextStep": "Payment is unconfirmed. The owner must check the bank first. If needed, they can approve one callback to ask Meera for the transfer reference."
+    }
+  }
+]

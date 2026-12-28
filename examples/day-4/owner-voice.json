@@ -1,0 +1,268 @@
+[
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:11:27.011Z",
+    "input": {
+      "line": "hello",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1480
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "ನಮಸ್ಕಾರ. ನಾನು ಗಾಡ್‌ಫಿನ್‌ನ ಎಐ ಸಹಾಯಕ ಡಯಾಲೋ. ನಿಮ್ಮ ಜೊತೆ ಮಾತಾಡಬಹುದಾ? ಈ ಮಾತುಕತೆಯನ್ನು ಬರೆದಿಟ್ಟುಕೊಳ್ಳಬಹುದಾ?",
+      "contacted": false,
+      "bytes": 373120,
+      "sha256": "ca77aa00da51618fa1709d136ffc6ffc512b7073569ae82aec1bbef7ae405b04"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:11:28.730Z",
+    "input": {
+      "line": "bill",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1450
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "ಮೀರಾ, ಹತ್ತು ಸಾವಿರ ರೂಪಾಯಿಯ ಬಿಲ್ ನಿಮಗೆ ಸಿಕ್ಕಿದೆಯಾ? ಬಾಕಿ ಹಣ ಯಾವಾಗ ಕಳಿಸಬಹುದು?",
+      "contacted": false,
+      "bytes": 285990,
+      "sha256": "523970e9e8bf9bffbc555119390b904c5d3437c45ec0fc2f9aea309b0d6d5d20"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:19.353Z",
+    "input": {
+      "line": "wait",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1312
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "ಸರಿ ಮೀರಾ, ಧನ್ಯವಾದಗಳು. ಐದು ಸಾವಿರ ರೂಪಾಯಿ ಬಂದಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸುತ್ತೇನೆ. ಈಗ ಮತ್ತೆ ಹಣ ಕಳಿಸಬೇಡಿ.",
+      "contacted": false,
+      "bytes": 389164,
+      "sha256": "f27e0ed009ddaa469d9eb5681e297aa63873d513866ea88e6fdaf899c4d3731c"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:14.701Z",
+    "input": {
+      "line": "boxes",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1107
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "ಸರಿ, ಧನ್ಯವಾದಗಳು. ನಮಗೆ ನೂರು identical boxes ಬೇಕು. delivery, packing ಮತ್ತು taxes ಎಲ್ಲವನ್ನೂ ಸೇರಿಸಿ ಒಟ್ಟು ಎಷ್ಟು ಆಗುತ್ತೆ ಅಂತ ಹೇಳ್ತೀರಾ?",
+      "contacted": false,
+      "bytes": 577026,
+      "sha256": "59c7b61f298cb4a4cd5a514229f7c00f3ff2df275a5fd0bb5a52517c83dee3dd"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:13.311Z",
+    "input": {
+      "line": "sauda",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1333
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "ಓಹ್ ಸರಿ. ಅದೇ delivery ಮತ್ತು packing charges ಇಟ್ಟುಕೊಂಡು, ಒಂದು ಬಾಕ್ಸ್‌ಗೆ ಎಂಭತ್ತೊಂಬತ್ತು ರೂಪಾಯಿ ಮಾಡೋಕೆ possibility ಇದೆಯಾ? ಅಂದ್ರೆ tax ಕೂಡ ಇದರಲ್ಲಿ ಸೇರಿರಬೇಕು.",
+      "contacted": false,
+      "bytes": 573442,
+      "sha256": "99ba80779486c5f5c58e8a25752fd70a4388ba06e9fd33a9c9daccd42141e167"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:16.308Z",
+    "input": {
+      "line": "thanks",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1246
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "ಸರಿ, ಅಂದ್ರೆ delivery ಮತ್ತು packing ಸೇರಿ ಒಟ್ಟು ಒಂಬತ್ತು ಸಾವಿರದ ಒಂಬೈನೂರು ರೂಪಾಯಿ ಆಗುತ್ತೆ ಅಲ್ವಾ? ಇದನ್ನು buyer ಅವರು decide ಮಾಡ್ತಾರೆ. ಧನ್ಯವಾದಗಳು.",
+      "contacted": false,
+      "bytes": 534530,
+      "sha256": "ef1e544140761e5e849bd49bccda0d865a0570f47cd8597c3372387975c5f232"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:08.453Z",
+    "input": {
+      "line": "again",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1336
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "ನಮಸ್ಕಾರ. ನಾನು ಗಾಡ್‌ಫಿನ್‌ನ ಎಐ ಸಹಾಯಕ ಡಯಾಲೋ. ಮತ್ತೊಮ್ಮೆ ಮಾತನಾಡಲು ಮತ್ತು ಮಾತುಕತೆಯನ್ನು ಬರೆದಿಡಲು ನಿಮ್ಮ ಅನುಮತಿ ಇದೆಯಾ?",
+      "contacted": false,
+      "bytes": 441264,
+      "sha256": "5e0b506a5108934abb63fc49fa4c21b698771dadeb5a2cf5deaee6e35043e27f"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:09.301Z",
+    "input": {
+      "line": "yes",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 665
+      }
+    ],
+    "output": {
+      "who": "Meera",
+      "text": "ಹೌದು, ನಾನು ಮೀರಾ. ಹೇಳಿ, ಬರೆದಿಟ್ಟುಕೊಳ್ಳಿ.",
+      "contacted": false,
+      "bytes": 107656,
+      "sha256": "ccbbc52ad904de56e927c389f810c32e5e56be9f2b6cd9b0f5fd2bb035e27bf0"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:10.885Z",
+    "input": {
+      "line": "reference",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1242
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "ಮೀರಾ, ನಮ್ಮ ಖಾತೆಗೆ ಇನ್ನೂ ಐದು ಸಾವಿರ ರೂಪಾಯಿ ಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಆ ಪಾವತಿಯ ರೆಫರೆನ್ಸ್ ನಂಬರ್ ಕಳಿಸುತ್ತೀರಾ?",
+      "contacted": false,
+      "bytes": 374828,
+      "sha256": "9cc332dd4a15f38b57bb5285b80adb024c76fe253e69c0101c5d3bb8ef855824"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:11.645Z",
+    "input": {
+      "line": "response",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 514
+      }
+    ],
+    "output": {
+      "who": "Meera",
+      "text": "ಸರಿ, ನಾನು ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ ರೆಫರೆನ್ಸ್ ನಂಬರ್ ಕಳಿಸುತ್ತೇನೆ.",
+      "contacted": false,
+      "bytes": 132660,
+      "sha256": "b3561b60006d35ff8a53a3331904d84f985248566a7e2669f1b04dc70b3341aa"
+    }
+  },
+  {
+    "route": "/api/voice-copy",
+    "at": "2026-12-27T11:08:06.750Z",
+    "input": {
+      "line": "preview",
+      "allowExampleVoice": true
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/voices/clone",
+        "status": 200,
+        "ms": 1128
+      }
+    ],
+    "output": {
+      "who": "Diallo",
+      "text": "Hi, I'm Diallo, Godfin's AI assistant. May I ask about the bill?",
+      "contacted": false,
+      "bytes": 265772,
+      "sha256": "1529661311bb28802d59aa9b15e2a9b43724ba96fb24556f214dbcf4692aa4fd"
+    }
+  }
+]

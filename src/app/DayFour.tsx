@@ -1,5 +1,7 @@
 "use client";
 
+import DialloCalls from "./DialloCalls";
+import FamilyCheck from "./FamilyCheck";
 import { useEffect, useRef, useState } from "react";
 import type { dayFour } from "@/lib/day-4";
 import type { Line } from "@/lib/day-4-voice";
@@ -35,7 +37,8 @@ export default function DayFour({ ready, allowed }: { ready: boolean; allowed: b
   const [receipt, setReceipt] = useState("");
   const [error, setError] = useState("");
   const permitted = ready && allowed;
-  const locked = !permitted || !!busy;
+  const [practising, setPractising] = useState(false);
+  const locked = !permitted || !!busy || practising;
   const calling = busy === "connect" || busy === "turn";
 
   useEffect(() => {
@@ -131,7 +134,8 @@ export default function DayFour({ ready, allowed }: { ready: boolean; allowed: b
   }
 
   return (
-    <section className="d4" aria-label="Ask before you cancel">
+    <section className="d4" aria-label="Talk to Diallo">
+      <DialloCalls allowed={permitted && !busy} onActive={setPractising}/>
       <div className="d4-plan">
         <div>
           <p className="d4-kicker">Family cloud storage</p>
@@ -205,6 +209,7 @@ export default function DayFour({ ready, allowed }: { ready: boolean; allowed: b
         </div>
       </details>
       <Receipt calls={calls} />
+      <FamilyCheck allowed={!locked}/>
       <p className="d4-note">This review cannot buy or cancel a plan, change a backup or delete a file.</p>
     </section>
   );

@@ -1,0 +1,343 @@
+[
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:30:58.553Z",
+    "input": {
+      "scene": "invoice",
+      "index": 0
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 831
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 1079
+      }
+    ],
+    "output": {
+      "speaker": "darshan_kn_customer",
+      "translation": "Hello. This is your GODFIN AI Assistant, Dialo. Are you comfortable with me sitting with you and taking down the conversation?",
+      "bytes": 396882,
+      "sha256": "ade5483fa4a21db799d81939d3bc8918e9a8d56c883e13e6a10c7304e12c8515"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:14.194Z",
+    "input": {
+      "scene": "invoice",
+      "index": 1
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 837
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 2314
+      }
+    ],
+    "output": {
+      "speaker": "sahana_kn_customer",
+      "translation": "Yes, you can speak. Write it down. I am Meera. About the bill, right?",
+      "bytes": 168264,
+      "sha256": "b783a190ee07f3d3c0c59f2066767834c6f837081016b5036ca077559a7b2a7c"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:16.846Z",
+    "input": {
+      "scene": "invoice",
+      "index": 2
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 868
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 1018
+      }
+    ],
+    "output": {
+      "speaker": "darshan_kn_customer",
+      "translation": "Thank you, Meera. Yes, this is regarding your invoice. Could you please clarify if you have received the invoice and if it contains the required details?",
+      "bytes": 380242,
+      "sha256": "3dc6f7be470919e08f935d31e40979375e76eea0df8e972d19f421e877708263"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:00.697Z",
+    "input": {
+      "scene": "invoice",
+      "index": 3
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 707
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 692
+      }
+    ],
+    "output": {
+      "speaker": "sahana_kn_customer",
+      "translation": "I sent five thousand rupees yesterday. Now, only five thousand is remaining.",
+      "bytes": 192870,
+      "sha256": "014f34344da9d36534033e2539fc743084161fb8d0e48eb454cb6991de26b5da"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:20.106Z",
+    "input": {
+      "scene": "invoice",
+      "index": 4
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 976
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 1490
+      }
+    ],
+    "output": {
+      "speaker": "darshan_kn_customer",
+      "translation": "Alright, you said you have already made the payment of five thousand. But our ledger shows that there is still a gap of Rs. We just need some time to verify what you said and our owner will check it. That's okay, we can look into it.",
+      "bytes": 601264,
+      "sha256": "b82744cc898c212bcc9c609bc4645913924480b0c3423f8dd4335eb85dc72a7e"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:22.265Z",
+    "input": {
+      "scene": "quote",
+      "index": 1
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 783
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 637
+      }
+    ],
+    "output": {
+      "speaker": "chetan_kn_conversation",
+      "translation": "Yes, please note it down. I'm a box hawker. How many boxes do you need?",
+      "bytes": 212936,
+      "sha256": "8400b950da8e1a19e106d6079d798089816912a275c6a268d7b20b20fe050f7f"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:24.695Z",
+    "input": {
+      "scene": "quote",
+      "index": 2
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 743
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 937
+      }
+    ],
+    "output": {
+      "speaker": "darshan_kn_customer",
+      "translation": "Okay, thank you. We need a hundred identical boxes. Could you please provide the total cost, including delivery, packaging, and taxes?",
+      "bytes": 368564,
+      "sha256": "96b4a4137caa6489aefc6ff34a063593f54a2af15d9540c6db34a8cc4ca5f05c"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:03.021Z",
+    "input": {
+      "scene": "quote",
+      "index": 3
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 845
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 718
+      }
+    ],
+    "output": {
+      "speaker": "chetan_kn_conversation",
+      "translation": "One box will be for ninety-five rupees. Delivery would be 800 and packing would be 200. It's included in the price.",
+      "bytes": 275008,
+      "sha256": "be50baec1947435b1564772ae66dcfa78a3316dcdd37df075d75bbe97c0e20be"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:27.479Z",
+    "input": {
+      "scene": "quote",
+      "index": 4
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 862
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 1151
+      }
+    ],
+    "output": {
+      "speaker": "darshan_kn_customer",
+      "translation": "Oh, alright. Is it possible to come up with eighty-nine rupees for the delivery and packing charges per box? That means that the tax must be included in the amount.",
+      "bytes": 487500,
+      "sha256": "84ab4dc0dca28c3a9e5aff86f1ae6aa06cac8cec8b701f1be4ec5f2bf78b96a0"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:29.711Z",
+    "input": {
+      "scene": "quote",
+      "index": 5
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 717
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 688
+      }
+    ],
+    "output": {
+      "speaker": "chetan_kn_conversation",
+      "translation": "Okay, one for eighty-nine rupees. The total amount is nine thousand nine hundred rupees.",
+      "bytes": 250894,
+      "sha256": "23c22d06d58aa6014c43dbdbdc514e9d5bcc068bd7c429d8bc7ee7c7a0815efb"
+    }
+  },
+  {
+    "route": "/api/call-line",
+    "at": "2026-12-27T08:31:32.222Z",
+    "input": {
+      "scene": "quote",
+      "index": 6
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/translate",
+        "model": "mayura:v1",
+        "status": 200,
+        "ms": 860
+      },
+      {
+        "method": "POST",
+        "path": "/text-to-speech",
+        "model": "bulbul:v4-flash",
+        "status": 200,
+        "ms": 872
+      }
+    ],
+    "output": {
+      "speaker": "darshan_kn_customer",
+      "translation": "Okay, so the total cost for delivery and packaging is 9900, right? The buyer decides on that. Thank you.",
+      "bytes": 355886,
+      "sha256": "bf7799533be8c0b9a4536f359529830cb213b2d702da5c84baa4a3072ee0ede0"
+    }
+  }
+]

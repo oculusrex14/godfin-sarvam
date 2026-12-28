@@ -1,0 +1,18 @@
+{
+  "invoice": [
+    "Hello. I’m Diallo, GODFIN’s AI assistant. May we talk and keep a transcript?",
+    "Yes, you can. I’m Meera. This is about the bill, right?",
+    "Thanks, Meera. Did you get the invoice? Could you check the details?",
+    "I sent ₹5,000 yesterday. Only ₹5,000 is left.",
+    "You said you paid ₹5,000. We still see ₹10,000 due. The owner will check your payment."
+  ],
+  "quote": [
+    "Hello. I’m Diallo, GODFIN’s AI assistant. May we talk and keep a transcript?",
+    "Yes, that’s fine. I sell boxes. How many do you need?",
+    "We need 100 identical boxes. How much for everything, including delivery, packing and tax?",
+    "₹95 a box, ₹800 for delivery and ₹200 for packing. Tax is included.",
+    "Can you do ₹89 a box, with the same delivery and packing charges and tax included?",
+    "Yes, ₹89 each. That’s ₹9,900 in total, everything included.",
+    "So that’s ₹9,900 with delivery and packing, right? The buyer will decide. Thank you."
+  ]
+}

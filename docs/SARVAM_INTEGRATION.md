@@ -1,10 +1,27 @@
 # Sarvam integration evidence
 
-This document maps every Sarvam claim in the demo to a model, an API request, a guardrail and a file in this repository.
+The [film guide](DEMO_GUIDE.md) pairs each example with its recorded result. Use the [request list](SUBMISSION.md) to find the code and checks.
+
+## Day 4 · Diallo speaks Kannada
+
+[Hear Meera’s reply](https://godfin.dev/sarvam-integration-day4) or [try Sauda](https://godfin.dev/sarvam-integration-day4#sauda). The website plays recordings and uses fixed bank examples. It makes no phone calls, reads no Gmail and verifies no real payment.
+
+| Local action | What Sarvam returns | What to compare |
+| --- | --- | --- |
+| [Review the conversation](../src/app/api/call-review/route.ts) | Dictate cleans the request. Saaras transcribes the Kannada reply. Mayura translates it. Prism flags the difference between the claim and the bill. | [Meera’s reply and the seller’s quote](../examples/day-4/review.json) |
+| [Check a payment](../src/app/api/payment-check/route.ts) | Prism compares Meera’s claim with one of two bank examples. [GODFIN calculates](../src/lib/payment-check.ts) the remaining balance. | [₹5,000 due with one matching credit or ₹10,000 with no match](../examples/day-4/payments.json) |
+| [Hear Diallo](../src/app/api/voice-copy/route.ts) | [Voice Cloning](https://docs.sarvam.ai/api-reference/voice-cloning/clone) returns audio for a fixed line after separate approval to use the [fictional owner’s voice](../src/lib/owner-voice.ts). Bulbul voices the replies. | [English and Kannada results](../examples/day-4/owner-voice.json) |
+| [Hear the family plan](../src/app/api/day-4/route.ts) | The Voice Agents session returns an English reply. Content Studio dubs a separate memo into Hindi. | [Both recorded results](../examples/day-4/verified.json) |
+
+The [Day 4 guide](DAY_4.md) explains the one-time callback, the practice conversations and how to try a new recording.
+
+## Day 3 · One note, three drafts
+
+[Play the note](../public/day-3-note.wav). Dictate transcribes it, Sarvam 105B separates the three requests and Prism spots a possible duplicate. [Compare the records](../examples/day-3/verified.json) or [try Day 3](DAY_3.md).
 
 ## Day 2 · Token Factory and Sarvam 105B
 
-[DayTwo](../src/app/DayTwo.tsx) sends a selected ID or term to [POST /api/day-2](../src/app/api/day-2/route.ts). [The handler](../src/lib/day-2.ts) selects the evidence for Sarvam 105B or its conversations variant. For a renewal, Gemma 4 reads the supplied image first. Local code validates the prices and computes the totals before 105B explains them. Each new call leaves a [redacted trace](../examples/day-2/verified.json). See the [Day 2 guide](DAY_2.md).
+[Advisor and Diallo](../src/app/DayTwo.tsx) send your [chosen question or term](../src/app/api/day-2/route.ts) to the app. For a renewal, Gemma 4 reads the price image. [The app](../src/lib/day-2.ts) checks both prices and calculates the totals. Sarvam 105B explains the difference. [See the results](../examples/day-2/verified.json) or [try Day 2](DAY_2.md).
 
 ## Day 1 · API examples
 
@@ -21,7 +38,7 @@ The local routes below demonstrate requests to Sarvam. Enable them explicitly an
 | Translation | `mayura:v1` | `POST /translate` JSON with `mode=formal` | `translateText` in `src/lib/sarvam-demo-server.ts` |
 | Text to speech | `bulbul:v4-flash` | `POST /text-to-speech` JSON | `synthesizeSpeech` in `src/lib/sarvam-demo-server.ts` |
 
-All calls use `api-subscription-key` from the server environment. `Accept-Encoding: identity` keeps the bounded JSON reader deterministic. The base URL must use HTTPS, apart from loopback test fixtures. Redirects are disabled and requests time out after 55 seconds.
+Day 1 requests use `api-subscription-key` on the server and `Accept-Encoding: identity` for uncompressed responses. They use HTTPS outside local tests, reject redirects and time out after 55 seconds.
 
 ## 1. Document AI Extract
 
@@ -49,13 +66,13 @@ The UI opens a review form after consent. It shows confidence and page reference
 
 The adapter sends a schema for document type, counterparty, debtor, invoice number, dates, currency, subtotal, tax, total and line items. The form parts are `file`, `schema`, `language`, `mode` and `auto_orient`. The request includes an `Idempotency-Key` header.
 
-Polling stops at `completed`, `partially_completed`, `failed` or `rejected`, with a 75-poll and 50-second ceiling. Results are normalized and size-capped before returning. If Document AI returns no structured object, the route reports a manual-entry result rather than inventing values.
+Polling stops at `completed`, `partially_completed`, `failed` or `rejected`, with a 75-poll and 50-second ceiling. Results are normalized and size-capped before returning. If Document AI cannot read the fields, the app offers manual entry.
 
 ### Code path
 
-- API handler: `src/app/api/sarvam-demo/extract/route.ts`
-- Sarvam adapter: `src/lib/sarvam-demo-server.ts`, `extractInvoiceDocument`
-- Normalization and schema: `src/lib/sarvam-demo-core.ts`, `normalizeExtraction`, `documentSchema`
+- [API handler](../src/app/api/sarvam-demo/extract/route.ts)
+- [Sarvam adapter](../src/lib/sarvam-demo-server.ts) · `extractInvoiceDocument`
+- [Normalization and schema](../src/lib/sarvam-demo-core.ts) · `normalizeExtraction`, `documentSchema`
 
 ## 2. Saaras v4 speech to text
 
@@ -81,8 +98,8 @@ The adapter sends multipart fields `file`, optional `language_code`, `model=saar
 
 ### Code path
 
-- API handler: `src/app/api/sarvam-demo/transcribe/route.ts`
-- Sarvam adapter: `src/lib/sarvam-demo-server.ts`, `transcribeAudio`
+- [API handler](../src/app/api/sarvam-demo/transcribe/route.ts)
+- [Sarvam adapter](../src/lib/sarvam-demo-server.ts) · `transcribeAudio`
 
 ## 3. Mayura Translate
 
@@ -95,7 +112,7 @@ Direct sentence translation can change a digit or drop a figure. GODFIN avoids t
 3. Mayura translates only that template into the requested language with `model=mayura:v1` and `mode=formal`.
 4. GODFIN inserts the locally computed values after translation.
 5. A numeric guard compares the English reference with the rendered translation. It normalizes Indic digits, removes grouping commas and rejects missing, extra or changed figures or leftover placeholders.
-6. If the guard fails or Mayura errors, GODFIN speaks the English narration and shows the reason instead of claiming a bad translation.
+6. If any number changes or Mayura fails, GODFIN reads the English version and explains why.
 
 ### Server request
 
@@ -105,9 +122,9 @@ Example response fields include `text`, `spoken_text`, `translated_text`, `trans
 
 ### Code path
 
-- Templates and guard: `src/lib/sarvam-demo-core.ts`, `buildSummaryNarration`, `buildDebtorNarration`, `numbersPreserved`, `renderNarrationTemplate`
-- Translation call: `src/lib/sarvam-demo-server.ts`, `translateText`, `narrateFromRequest`
-- API handler: `src/app/api/sarvam-demo/narrate/route.ts`
+- [Templates and guard](../src/lib/sarvam-demo-core.ts) · `buildSummaryNarration`, `buildDebtorNarration`, `numbersPreserved`, `renderNarrationTemplate`
+- [Translation call](../src/lib/sarvam-demo-server.ts) · `translateText`, `narrateFromRequest`
+- [API handler](../src/app/api/sarvam-demo/narrate/route.ts)
 
 ## 4. Bulbul v4 Flash
 
@@ -117,7 +134,7 @@ Bulbul makes dense balance tables easier to hear for low-vision, low-literacy an
 
 ### Supported voices
 
-Every bundled narration uses `bulbul:v4-flash`. The adapter selects a speaker per language and sends a 22,050 Hz sample rate with preprocessing enabled.
+The Day 1 balance summaries use `bulbul:v4-flash`. The adapter selects a speaker per language and sends a 22,050 Hz sample rate with preprocessing enabled.
 
 | Language | Code | Speaker |
 |---|---|---|
@@ -139,8 +156,8 @@ The speech text is capped at 2,500 characters and the returned base64 audio at 1
 
 ### Code path
 
-- Adapter and encoder: `src/lib/sarvam-demo-server.ts`, `synthesizeSpeech`, `narrateFromRequest`
-- Voice map: `src/lib/sarvam-demo-core.ts`, `voiceForLanguage`
+- [Adapter and encoder](../src/lib/sarvam-demo-server.ts) · `synthesizeSpeech`, `narrateFromRequest`
+- [Voice map](../src/lib/sarvam-demo-core.ts) · `voiceForLanguage`
 
 ## Bundled walkthrough outputs
 
@@ -153,14 +170,14 @@ The speech text is capped at 2,500 characters and the returned base64 audio at 1
 - 3 updated portfolio summaries for ledger states after saving the bill, recording a payment or both
 - 2 debtor narrations updated after payment
 
-`npm run verify:prebuilt` checks that every manifest path exists in `public/` and that the bill, 20 audio clips, film, captions and poster are present. The browser uses these files directly and makes no Sarvam call, which protects the shared credit allowance during judging.
+`npm run verify:prebuilt` checks that every manifest path exists in `public/` and that the bill, 20 audio clips, film, captions and poster are present. The browser plays the saved examples without using Sarvam credits.
 
 ## Error and safety map
 
 | Situation | Behaviour |
 |---|---|
 | Missing or invalid key | Status reports `off` unless explicitly enabled. With the flag on and no key, it reports `unconfigured`. Live routes return a clear configuration error. |
-| Consent missing | HTTP 422 `CONSENT_REQUIRED`. No upstream request is made. |
+| Consent missing | HTTP 422 `CONSENT_REQUIRED`. Nothing goes to Sarvam. |
 | Wrong file type or oversized upload | HTTP 422 validation error before the adapter call. |
 | Sarvam 401 or 403 | HTTP 502 `SARVAM_AUTH_FAILED`. |
 | Sarvam 402 or 429 | HTTP 429 `SARVAM_RATE_OR_QUOTA_LIMITED`, retriable. |
