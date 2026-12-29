@@ -12,7 +12,16 @@ The saved results below are free to read. Each new run uses your own key and inc
 | 4 | [Meera’s bill](../src/app/PaymentCheck.tsx) | Choose **Run with a credit** or **Run with no match** | [Two Prism decisions](../examples/day-4/payments.json) |
 | 4 | [Diallo’s voice](../src/app/api/voice-copy/route.ts) | Choose a line, approve the voice and select **Hear Diallo** | [Voice Cloning and Bulbul](../examples/day-4/owner-voice.json) |
 | 4 | [A family storage decision](../src/app/DayFour.tsx) | `npm run live -- --day 4` | [Voice Agents and Content Studio](../examples/day-4/verified.json) |
-| 5 · Local | [A two-employer tax rehearsal](../src/app/DayFive.tsx) | `npm run live -- --day 5` | [Cowork, Prism and 105B](../examples/day-5/verified.json) |
+| 5 | [Compare and fill](../src/app/TaxWalk.tsx) | In **Tax rehearsal** answer the two questions, then **Run GLM-5.3 live** with an enabled key and consent | [Token Factory · four checked tool calls](../examples/day-5/form-plan.json) |
+| 5 | [A two-employer tax rehearsal](../src/app/DayFive.tsx) | `npm run live -- --day 5` | [Cowork, Prism and 105B](../examples/day-5/verified.json) |
+
+## Verify the tax rehearsal
+
+**Fill the form** · [Try both layouts](https://godfin.dev/sarvam-integration-day5) → [one GLM-5.3 request](../src/app/api/practice-plan/route.ts) → [compare returned fields](../src/lib/tax-plan.ts) → [watch the clicks and keystrokes](../src/app/form-practice.ts). [The receipts](../examples/day-5/form-plan.json) show the exact values and where to stop. The website uses these recorded results. Run the local app to see a fresh call.
+
+**Check a missing credit**
+
+[Open the app](../src/app/DayFive.tsx) → [server route](../src/app/api/day-5/route.ts) → [Prism and 105B](../src/lib/day-5.ts) → [Cowork tool calls](../src/lib/day-5-cowork.ts) → [receipts for both outcomes](../examples/day-5/verified.json). Each run returns three actions and shows cleanup. [Step through them](https://godfin.dev/sarvam-demo/day-5#extra) without spending credits. [Try the same amount under a different employer](https://godfin.dev/sarvam-integration-day5#check). This last comparison uses local example rows with the recorded hold and review outcomes. [Read the checks and limits](DAY_5.md).
 
 ## Check the Kannada conversations
 

@@ -1,14 +1,34 @@
-<a href="https://godfin.dev/sarvam-demo/day-4"><img src="public/video/godfin-sarvam-day4-film.poster.webp" alt="GODFIN × Sarvam · Day 4 · Let Diallo ask for you. Watch the film." width="100%"></a>
+<a href="https://godfin.dev/sarvam-demo/day-5"><img src="public/video/godfin-sarvam-day5-film.poster.webp" alt="GODFIN × Sarvam · Day 5 · Two questions before you file. Watch the film." width="100%"></a>
 
 # GODFIN × Sarvam · Save More Money
 
-**Day 4 · Can Diallo make the call for me?**
+**Day 5 · I changed jobs. Which tax option costs less?**
 
-You sent a ₹10,000 bill. Meera says she paid half yesterday. Hear Diallo ask in Kannada, read the English transcript and see how one bank alert changes the balance.
+In this on-time salary example, the new regime looks cheaper. GODFIN finds a deposit you already recorded and asks two questions. Is it a five-year tax saver? When did the bank approve the electric car loan? Choose the **five-year tax saver** and **February 2023**. The old regime costs **₹5,200 less** in this example. Try April and the answer changes.
 
-[Try both payment outcomes](https://godfin.dev/sarvam-integration-day4) · [Watch Day 4](https://godfin.dev/sarvam-demo/day-4) · [Try Sauda](https://godfin.dev/sarvam-integration-day4#sauda) · [Run the app](#run-the-integration-app) · [Check Content Studio](#verify-content-studio-on-its-own) · [See the results](docs/SUBMISSION.md)
+[Try the interactive demo](https://godfin.dev/sarvam-integration-day5) · [Watch Day 5](https://godfin.dev/sarvam-demo/day-5#film) · [Run the app](#run-the-integration-app) · [Check Content Studio](#verify-content-studio-on-its-own) · [See the results](docs/SUBMISSION.md)
 
-## Three conversations you can check
+### Follow the pointer
+
+1. **You sign in yourself.** Pick the browser or desktop layout in this practice return.
+2. **[GLM-5.3 on Token Factory](src/app/api/practice-plan/route.ts)** proposes which figures go where. GODFIN checks them against the example, then [clicks the tabs and fills the fields](src/app/form-practice.ts). You can pause at any time.
+3. **One payment is missing?** The draft stops. Once both records agree, review what was filled. Nothing signs in, pays or files for you.
+
+[Run the local screen](src/app/TaxWalk.tsx) · [Four successful model responses](examples/day-5/form-plan.json) · [How to check the numbers](docs/DAY_5.md)
+
+### Same amount, wrong job
+
+The separate **new-regime** exercise keeps tax fixed at ₹85,800. A missing salary tax payment makes it look like you owe ₹4,000. Confirm the right entry and the draft shows a possible ₹8,000 refund. That is money already paid. The ₹5,200 above is a change in the tax itself.
+
+[Try the two entries](https://godfin.dev/sarvam-integration-day5#check). An April–June entry for ₹12,000 looks promising until you check the employer. It belongs to Job A. It’s already part of the ₹81,800. You need the October–December credit from Job B.
+
+1. **Both records match.** Cowork stages the missing line. Check your Form 16 and Form 26AS, approve the change in the practice draft and save the worksheet.
+2. **No entry for Job B.** Prism flags the discrepancy. Cowork leaves the credit out and GODFIN helps you ask payroll to check. A corrected example starts a fresh review.
+3. **The amounts are identical.** The [local exercise](src/app/AgentDesk.tsx) reuses both results so you can practise checking which employer paid.
+
+[See both API runs](examples/day-5/verified.json) · [Watch the agent steps](https://godfin.dev/sarvam-demo/day-5#extra) · [Follow the tool calls](src/lib/day-5-cowork.ts) · [Check the figures and official sources](docs/DAY_5.md)
+
+## Day 4 · Three conversations you can check
 
 ### 1 · Did Meera’s ₹5,000 arrive?
 
@@ -41,7 +61,7 @@ We adapted the bill conversation from [Voice Agents practice chats](examples/day
 
 In the [local app](src/app/DialloCalls.tsx), [check each pair of clips](src/app/api/call-review/route.ts), [translate and read a turn](src/app/api/call-line/route.ts) or start [web practice](src/app/api/diallo-session/route.ts). Compare the [original translations](examples/day-4/voices.json) with the [checked captions](examples/day-4/captions.json). One translation missed ₹10,000.
 
-## How the four days fit together
+## How the five days fit together
 
 | Day | What the person does | What GODFIN does with Sarvam |
 | --- | --- | --- |
@@ -49,8 +69,9 @@ In the [local app](src/app/DialloCalls.tsx), [check each pair of clips](src/app/
 | [2 · Ask in your own words](https://godfin.dev/sarvam-integration-day2) | “Um, where can I save more, uh, without making life harder?” | [Dictate returns both versions](examples/day-2/dictate.json). Check the question, then ask Advisor. Sarvam 105B points to a renewal worth checking. |
 | [3 · Say what to do](https://godfin.dev/sarvam-integration-day3) | Record lunch, set a limit and add a plan in one go. | 105B separates the actions. Prism compares the plan with a saved entry from a Gmail receipt. You decide what to keep. The example has no inbox access. |
 | [4 · Ask on my behalf](https://godfin.dev/sarvam-integration-day4) | “Meera says she paid half. Did it arrive?” | Hear Diallo ask in Kannada. Compare the transcript with the bill and [try both bank examples](examples/day-4/payments.json). |
+| [5 · Compare and fill](https://godfin.dev/sarvam-integration-day5) | “Which option is cheaper?” | GLM-5.3 suggests the form entries. In the separate credit check, Prism compares the records, Cowork stages or holds the credit and 105B explains why. |
 
-[Follow the Day 4 conversation](docs/DAY_4.md) from the first question to the bank check.
+[Follow the Day 4 conversation](docs/DAY_4.md) or [try both tax examples](docs/DAY_5.md).
 
 ## Verify Content Studio on its own
 
@@ -64,7 +85,7 @@ With the [local app running](#run-the-integration-app) and your standard key ena
 
 The [five main records](examples) cover **11 products** and 54 successful requests, including status checks and file transfers. See the [local app](src/app/CallPanel.tsx) and [its requests](src/app/api). The [voice results](examples/day-4/owner-voice.json) and [payment checks](examples/day-4/payments.json) have their own records, as do [Dictate’s cleaned question](examples/day-2/dictate.json), [Gemma’s questions](examples/day-3/interview.json) and [the price check](examples/day-3/offers.json).
 
-Explore Days 1–4 on the [GODFIN website](https://godfin.dev/sarvam-demo) without a key. [Try the two Kannada conversations](https://godfin.dev/sarvam-integration-day4) or [hear the Hindi memo](https://godfin.dev/sarvam-demo/day-4#extra).
+Explore all five days on the [GODFIN website](https://godfin.dev/sarvam-demo) without a key. [Try the two Kannada conversations](https://godfin.dev/sarvam-integration-day4) or [hear the Hindi memo](https://godfin.dev/sarvam-demo/day-4#extra).
 
 | Product | Try this in the local app | Provider call | Evidence |
 | --- | --- | --- | --- |
@@ -73,7 +94,7 @@ Explore Days 1–4 on the [GODFIN website](https://godfin.dev/sarvam-demo) witho
 | **Voice Agents** | [Voice companion](src/app/DayFour.tsx) sends a fixed question or opens the mic with permission. | [Request access](src/lib/day-4-session.ts) · [Two-way web conversation](src/lib/day-4-voice.ts) | [Transcript and timings](examples/day-4/verified.json) · [Reply](public/day-4-reply.wav) |
 | **Content Studio · Dubbing** | Approve the separate English family memo and listen to the Hindi version. | [POST /dubbing/jobs](src/lib/day-4.ts) | [Job sequence](examples/day-4/verified.json) · [Hindi WAV](public/day-4-hindi.wav) |
 | **Cowork · Managed Agents** | [Tax rehearsal](src/app/DayFive.tsx) fills a practice return, checks two records and stages or holds a credit. | [Three actions and cleanup](src/lib/day-5-cowork.ts) | [Both cases, including cleanup](examples/day-5/verified.json) |
-| **Token Factory · Gemma 4 31B** | [Compare plans](src/app/DayTwo.tsx) reads [this image](public/renewal.png). The open model is required for this action. | [`gemma4` · POST /v2/chat/completions](src/lib/day-2.ts) | [Two prices from the image](examples/day-2/verified.json) |
+| **Token Factory · Gemma 4 31B and GLM-5.3** | [Compare plans](src/app/DayTwo.tsx) reads [this image](public/renewal.png). [GLM-5.3](src/app/TaxWalk.tsx) maps the salary records to practice fields. | [`gemma4` · POST /v2/chat/completions](src/lib/day-2.ts) · [`glm5.3` tool request](src/app/api/practice-plan/route.ts) | [Two prices from the image](examples/day-2/verified.json) · [Four drafts](examples/day-5/form-plan.json) |
 | **Sarvam 105B** | [Ask Advisor or Diallo](src/app/DayTwo.tsx) about spending or a goal. Also explains the checked plan comparison. | [`sarvam-105b` and `sarvam-105b-conversations` · POST /v2/chat/completions](src/lib/calls.ts) | [Three replies with token counts](examples/day-2/verified.json) |
 | **Document AI** | [Read a bill](src/app/DayOne.tsx) and check four lines against the image. | [POST /doc-ai/v1/job/extract · status · results](src/app/api/sarvam-demo/extract/route.ts) | [₹3,170.30](examples/day-1/verified.json) |
 | **Saaras v4** | [Hear a payment](src/app/DayOne.tsx) and compare it to the returned transcript. | [POST /speech-to-text](src/app/api/sarvam-demo/transcribe/route.ts) | [₹4,000 by UPI](examples/day-1/verified.json) |
@@ -106,7 +127,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [127.0.0.1:5312](http://127.0.0.1:5312). Choose **Voice companion** to play the two requests. To check the tax case, choose **Tax rehearsal** and expand **Inspect recorded calls**. Select **Try locally** to test the matching and missing entries without credentials.
+Open [127.0.0.1:5312](http://127.0.0.1:5312). Choose **Voice companion** to play the two requests. Choose **Tax rehearsal**, answer two questions and click **Fill** for a recorded draft. With the server key enabled and consent checked, **Run GLM-5.3 live** makes one paid model request. The separate **Try locally** and **Run Cowork** buttons check the employer credits.
 
 **For live checks**, set `SARVAM_DEMO_ENABLED=true` and your own `SARVAM_API_KEY` in `.env.local`. Restart the server. Select a day, read the data notice, tick consent and run an action. Sarvam charges the configured account at [its published rates](https://docs.sarvam.ai/api/getting-started/pricing). Each result lists the requests sent to Sarvam.
 
@@ -122,7 +143,7 @@ npm run live -- --day 5
 
 **The Day 4 command runs the English family conversation and the Hindi dub.** Follow [Voice Agents setup](docs/DAY_4.md) for the second key. **Hear Diallo** and the two payment checks are separate actions in the app. Each uses the standard key and costs one request.
 
-**Day 5 creates temporary Cowork resources.** The live command runs two cases. Each creates a private agent version, opens a session, runs three tools and removes the session and agent. [Review the limits and cleanup](docs/DAY_5.md) first.
+**The Day 5 command and Run Cowork create temporary resources.** The live command runs two cases. Each creates a private agent version, opens a session, runs three tools and removes the session and agent. [Review the limits and cleanup](docs/DAY_5.md) first.
 
 [The checker](scripts/live.mjs) fails on an absent call or an incorrect result. Add `--save` to replace a local receipt after success. For offline checks use `npm run verify` with the dev server stopped. CI runs without a Sarvam key.
 
@@ -134,7 +155,7 @@ npm run live -- --day 5
 | 2 · Dec 26 | Is the annual plan actually cheaper? | [Advisor & Companion](https://godfin.dev/sarvam-integration-day2) | [Day 2 · 92s](https://godfin.dev/sarvam-demo/day-2) | [105B and Gemma 4](docs/DAY_2.md) |
 | 3 · Dec 27 | Did I count storage twice? | [One breath](https://godfin.dev/sarvam-integration-day3) | [Day 3 · 112s](https://godfin.dev/sarvam-demo/day-3) | [Dictate → 105B → Prism](src/lib/day-3.ts) |
 | 4 · Dec 28 | Could you ask for me? | [Meera](https://godfin.dev/sarvam-integration-day4) · [Sauda](https://godfin.dev/sarvam-integration-day4#sauda) | [Day 4 · Watch the film](https://godfin.dev/sarvam-demo/day-4) | [Diallo and the payment check](docs/DAY_4.md) |
-| 5 · Local | Why does the draft still say ₹4,000 due? | [Local · Tax rehearsal](docs/DAY_5.md) | [Compare both tax runs](examples/day-5/verified.json) | [Cowork, Prism and 105B](src/lib/day-5.ts) |
+| 5 · Dec 29 | Which tax regime costs less? | [Compare and fill](https://godfin.dev/sarvam-integration-day5) | [Day 5 · 3 min 10s](https://godfin.dev/sarvam-demo/day-5) | [Token Factory, Cowork, Prism and 105B](docs/DAY_5.md) |
 
 [Five-day roadmap](https://godfin.dev/sarvam-demo) · [Film guide](docs/DEMO_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Data handling](docs/PRIVACY.md) · [Security](SECURITY.md) · [License](LICENSE)
 

@@ -38,7 +38,9 @@ The [Day 1 outputs](../examples/day-1/outputs.json) include a bill, a transcript
 
 **Family plan.** [Voice companion](../src/app/DayFour.tsx) uses [the Day 4 route](../src/app/api/day-4/route.ts) for two separate actions. The Voice Agents session returns an English reply. Content Studio dubs a separate English memo into Hindi. [Compare the results](../examples/day-4/verified.json). The [household check](../src/app/api/family-overlap/route.ts) compares two payments and can request a second Hindi dub.
 
-## Day 5 · Local tax exercise
+## Day 5 · Token Factory, Cowork, Prism and 105B
+
+[TaxWalk](../src/app/TaxWalk.tsx) sends a fixed case ID after consent. [POST /api/practice-plan](../src/app/api/practice-plan/route.ts) requests one GLM-5.3 tool response. [A field check](../src/lib/tax-plan.ts) validates the numbers and stop point on both sides. [The practice form](../src/app/form-practice.ts) only acts on its own page. The old and new comparisons are fixed figures. The other tax action below has its own route.
 
 [Tax rehearsal](../src/app/DayFive.tsx) sends a scenario ID to [POST /api/day-5](../src/app/api/day-5/route.ts). [Prism](../src/lib/day-5.ts) classifies the discrepancy. [Cowork](../src/lib/day-5-cowork.ts) operates three constrained tools against a fixed practice return. [Local checks](../src/lib/day-5-case.ts) reject the wrong order or amount and require human review. Sarvam 105B names the missing record. See the [Day 5 guide](DAY_5.md).
 

@@ -2,6 +2,10 @@
 
 The [film guide](DEMO_GUIDE.md) pairs each example with its recorded result. Use the [request list](SUBMISSION.md) to find the code and checks.
 
+## Day 5 · Two questions before you file
+
+[Try the tax example](https://godfin.dev/sarvam-integration-day5). See [four form drafts](../examples/day-5/form-plan.json) and [both checks for the missing credit](../examples/day-5/verified.json). The [Day 5 guide](DAY_5.md) explains the figures.
+
 ## Day 4 · Diallo speaks Kannada
 
 [Hear Meera’s reply](https://godfin.dev/sarvam-integration-day4) or [try Sauda](https://godfin.dev/sarvam-integration-day4#sauda). The website plays recordings and uses fixed bank examples. It makes no phone calls, reads no Gmail and verifies no real payment.

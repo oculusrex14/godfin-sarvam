@@ -1,6 +1,46 @@
-# Day Five · The ₹12,000 gap
+# Day Five · Which tax regime costs less?
 
-## Try it
+[Try the interactive demo](https://godfin.dev/sarvam-integration-day5) · [Film with English captions](https://godfin.dev/sarvam-demo/day-5) · [Step through the form](https://godfin.dev/sarvam-demo/day-5#extra)
+
+## Two questions before you file
+
+Take one on-time return for AY 2026–27 with ₹14,25,000 in salary. The new regime gives ₹85,800 in tax. With just the eligible rent exemption and employee PF in this example, the old regime costs more. Check the deposit receipt, then check the date **the bank approved the loan**.
+
+| What you confirm | Old regime | Cheaper option |
+| --- | ---: | --- |
+| Regular deposit, April 2023 loan | ₹1,24,800 | New by ₹39,000 |
+| Five-year tax saver, April 2023 loan | ₹1,01,400 | New by ₹15,600 |
+| Five-year tax saver, February 2023 loan | ₹80,600 | Old by ₹5,200 |
+
+The deposit and eligible interest are ₹1,00,000 each. The EV example assumes a qualifying bank loan. The [Income Tax Department’s deduction guide](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1?mobile-app=1) covers the sanction window. These are fixed examples including cess. Owning an electric car alone does not qualify.
+
+### Watch the boxes fill in
+
+[Compare and fill](https://godfin.dev/sarvam-integration-day5) or choose **Tax rehearsal** in the [local app](../src/app/TaxWalk.tsx). Pick **Yes, five-year tax saver**, then **February 2023**. Choose a browser or desktop layout and press **Fill**. Watch the wages add up, pause the pointer or try a missing payment. If both payments match, ₹93,800 paid less ₹80,600 tax leaves a **possible ₹13,200 refund**. The ₹5,200 saving is already included in this comparison.
+
+To verify the live call, enable a local key and consent, then press **Run GLM-5.3 live** once. Each click makes a paid [Token Factory](https://docs.sarvam.ai/api/token-factory/models) request. [The route](../src/app/api/practice-plan/route.ts) asks for one `prepare_draft` tool call. [The field check](../src/lib/tax-plan.ts) rejects extra fields, changed amounts and a wrong stop point. [The practice screen](../src/app/form-practice.ts) clicks its own controls and types the checked amounts. Both layouts run inside the page. It cannot access another window, sign in, pay, submit or verify a return.
+
+[Four successful requests](../examples/day-5/form-plan.json) cover each regime with the second payment present or missing. [Offline tests](../tests/practice-plan.test.ts) check the results. The hosted walkthrough replays these responses without taking a key.
+
+## Same amount, different employer
+
+This second exercise keeps the new regime fixed. It checks how much you already paid.
+
+[Start at the question](https://godfin.dev/sarvam-integration-day5#check). Job B’s Form 16 shows ₹12,000 in October–December. Another ₹12,000 appears in the first employer’s April–June figures. Should you add it?
+
+| Part of the year | Employer | Amount in this exercise | Already in the draft? |
+| --- | --- | ---: | --- |
+| Apr–Jun | A | ₹12,000 | Yes |
+| Jul–Sep | A | ₹69,800 | Yes |
+| Oct–Dec | B | ₹12,000 | No. Check the second record first. |
+
+The first two amounts add up to ₹81,800. Reusing the earlier line would count it twice. Check the employer and period as well as the amount. [Form 16, Part A](https://incometaxindia.gov.in/forms/income-tax%20rules/103120000000007849.pdf) identifies the deductor and groups TDS by quarter. The labels A and B stand in for the employers in this exercise. They contain no real identifiers.
+
+If Job B is missing, [the department's guidance](https://www.incometax.gov.in/iec/foportal/help/e-filing-manage-tax-credit-mismatch-faq) is to ask the deductor to check the TDS reporting. **Save payroll note** prepares a text file. It does not contact the employer. **Try a corrected 26AS** shows what to recheck if the employer corrects the record. The old approval is cleared. Only the matching case can produce a worksheet after a fresh check.
+
+The quarter split is an extra local illustration. The two [actual agent runs](../examples/day-5/verified.json) used annual figures. The [practice screen](../src/app/AgentDesk.tsx) replays their three actions, or those of a fresh successful local request. [The checks](../src/app/practice-commands.ts) lock review if a figure, decision or step disagrees. [Offline tests](../tests/practice-commands.test.ts) cover reordered steps, changed amounts and the wrong employer.
+
+## Try the Cowork credit check
 
 [Open the integration app](../README.md#run-the-integration-app) · [See the two runs](../examples/day-5/verified.json)
 
@@ -10,7 +50,7 @@ Choose **Tax rehearsal**. **Try locally** exercises the field rules offline. **R
 2. Check the review box and apply to the practice draft. TDS moves to ₹93,800. The app stops before declaration. There is no portal login, filing, payment or transfer.
 3. Choose **Second missing**. The case resets. The missing 26AS entry blocks the credit and any refund estimate. Ask the employer to check its TDS reporting and recheck the statement after correction.
 
-## Evidence and arithmetic
+## Evidence and arithmetic for the credit check
 
 Indian ordinary salary only, FY 2025–26, AY 2026–27, new regime. No other income, tax credits, interest, fees or adjustments. These are fixed teaching figures. The app has no connection to taxpayer records.
 
@@ -28,7 +68,7 @@ Use the shell’s server key and consent guard. The [same Sarvam key](https://do
 - The route attempts to stop failed turns and delete its [session](https://docs.sarvam.ai/managed-agents/features/sessions-and-history) and agent even on errors. After interruption or a cleanup warning, check the dashboard for that run’s temporary agent and session before retrying. Deletion does not establish provider log retention.
 - [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/chat-completions) explains the omitted withholding through `/v2/chat/completions` with a 384-token cap. The app checks the text and derives every balance locally.
 
-## Reproduce both branches
+## Reproduce both Cowork branches
 
 Run `node --import tsx --test tests/day-5.test.ts` offline. With the configured local server running, `npm run live -- --day 5` makes **two paid runs**, first matched and then missing. The [checker](../scripts/check-day-5.mjs) requires both branches to finish. Each of the [recorded cases](../examples/day-5/verified.json) includes the following calls.
 

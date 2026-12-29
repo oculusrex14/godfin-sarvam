@@ -1,5 +1,8 @@
 "use client";
 
+import TaxWalk from "./TaxWalk";
+import AgentDesk from "./AgentDesk";
+import recording from "../../examples/day-5/verified.json";
 import { useState } from "react";
 import { Receipt, type Call } from "./Receipt";
 import {
@@ -102,10 +105,12 @@ export default function DayFive({ ready, allowed }: { ready: boolean; allowed: b
   }
 
   return (
-    <section className="d5" aria-label="Day Five tax rehearsal">
+    <>
+    <TaxWalk ready={ready} allowed={allowed} />
+    <section className="d5" id="credit-exercise" aria-label="Day Five tax rehearsal">
       <header className="d5-header">
         <div>
-          <p>FY 2025–26 · AY 2026–27 · New regime</p>
+          <p>Separate exercise · AY 2026–27 · New regime</p>
           <h2>The {rupees(gap)} gap</h2>
           <p>Two jobs in one year. The draft counts both salaries but only the first employer’s tax deducted at source (TDS).</p>
         </div>
@@ -197,10 +202,13 @@ export default function DayFive({ ready, allowed }: { ready: boolean; allowed: b
       </div>
 
       <Receipt calls={calls} />
+      <AgentDesk key={live ? "live-" + live.practice.scenario : "recorded"} live={live}
+        matched={recording.checks[0].output} missing={recording.checks[1].output} />
       <footer>Income Tax Department · <a href="https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1?mobile-app=1">Slabs and cess</a>
         {" · "}<a href="https://www.incometaxindia.gov.in/income-from-salary">Salary deduction</a>
         {" · "}<a href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-credit-mismatch">Missing TDS</a>
       </footer>
     </section>
+    </>
   );
 }

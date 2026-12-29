@@ -1,0 +1,130 @@
+{
+  "new": {
+    "route": "/api/practice-plan",
+    "at": "2026-12-27T09:45:15.471Z",
+    "input": {
+      "preset": "new"
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/v2/chat/completions",
+        "model": "glm5.3",
+        "status": 200,
+        "ms": 9629
+      }
+    ],
+    "output": {
+      "preset": "new",
+      "model": "glm5.3",
+      "tool": "prepare_draft",
+      "draft": {
+        "optOut": "N",
+        "gross": 1425000,
+        "hra": 0,
+        "savings": 0,
+        "evInterest": 0,
+        "tdsA": 81800,
+        "tdsB": 12000,
+        "stopAt": "review"
+      }
+    }
+  },
+  "old": {
+    "route": "/api/practice-plan",
+    "at": "2026-12-27T09:44:56.074Z",
+    "input": {
+      "preset": "old"
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/v2/chat/completions",
+        "model": "glm5.3",
+        "status": 200,
+        "ms": 10545
+      }
+    ],
+    "output": {
+      "preset": "old",
+      "model": "glm5.3",
+      "tool": "prepare_draft",
+      "draft": {
+        "optOut": "Y",
+        "gross": 1425000,
+        "hra": 300000,
+        "savings": 150000,
+        "evInterest": 100000,
+        "tdsA": 81800,
+        "tdsB": 12000,
+        "stopAt": "review"
+      }
+    }
+  },
+  "new-hold": {
+    "route": "/api/practice-plan",
+    "at": "2026-12-27T09:45:34.432Z",
+    "input": {
+      "preset": "new-hold"
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/v2/chat/completions",
+        "model": "glm5.3",
+        "status": 200,
+        "ms": 6243
+      }
+    ],
+    "output": {
+      "preset": "new-hold",
+      "model": "glm5.3",
+      "tool": "prepare_draft",
+      "draft": {
+        "optOut": "N",
+        "gross": 1425000,
+        "hra": 0,
+        "savings": 0,
+        "evInterest": 0,
+        "tdsA": 81800,
+        "tdsB": 0,
+        "stopAt": "hold"
+      }
+    }
+  },
+  "old-hold": {
+    "route": "/api/practice-plan",
+    "at": "2026-12-27T09:45:28.050Z",
+    "input": {
+      "preset": "old-hold"
+    },
+    "http": 200,
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/v2/chat/completions",
+        "model": "glm5.3",
+        "status": 200,
+        "ms": 12444
+      }
+    ],
+    "output": {
+      "preset": "old-hold",
+      "model": "glm5.3",
+      "tool": "prepare_draft",
+      "draft": {
+        "optOut": "Y",
+        "gross": 1425000,
+        "hra": 300000,
+        "savings": 150000,
+        "evInterest": 100000,
+        "tdsA": 81800,
+        "tdsB": 0,
+        "stopAt": "hold"
+      }
+    }
+  }
+}

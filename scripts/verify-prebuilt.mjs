@@ -41,6 +41,9 @@ const required = [
   ["public/video/godfin-sarvam-film.webm", 1_000_000],
   ["public/video/godfin-sarvam-film.poster.webp", 10_000],
   ["public/video/godfin-sarvam-film.en.vtt", 100],
+  ["public/video/godfin-sarvam-day5-film.mp4", 1_000_000],
+  ["public/video/godfin-sarvam-day5-film.en.vtt", 100],
+  ["public/video/godfin-sarvam-day5-film.poster.webp", 10_000],
   ["public/video/godfin-sarvam-day4-film.mp4", 1_000_000],
   ["public/video/godfin-sarvam-day4-film.en.vtt", 100],
   ["public/video/godfin-sarvam-day4-film.poster.webp", 10_000],
@@ -60,5 +63,5 @@ for (const [relative, minimum] of required) {
 }
 
 console.log(
-  `Verified ${new Set(media).size} Sarvam example assets, 4 films, posters and English captions.`,
+  `Verified ${new Set(media).size} Sarvam example assets, 5 films, posters and English captions.`,
 );

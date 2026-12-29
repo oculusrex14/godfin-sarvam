@@ -1,6 +1,6 @@
 # GODFIN × Sarvam · Film guide
 
-This guide covers the films for Days 1–4. Day 5 is a local exercise. Start on the [five-day roadmap](https://godfin.dev/sarvam-demo) or open the [GODFIN dashboard](https://godfin.dev/demo) to explore on your own.
+This guide covers all five films. Start on the [five-day roadmap](https://godfin.dev/sarvam-demo) or open the [GODFIN dashboard](https://godfin.dev/demo) to explore on your own.
 
 ## [Day 1 · Bills and payments](https://godfin.dev/sarvam-integration-day1)
 
@@ -35,11 +35,17 @@ The website plays recordings and uses fixed bank examples. It makes no phone cal
 3. **[Sauda](https://godfin.dev/sarvam-integration-day4#sauda)** means “a bargain” in Hindi. Listen for the price of 100 boxes with delivery, packing and tax. The seller cuts ₹600. At ₹9,900 the offer beats the other supplier by ₹100.
 4. **[Family plan](https://godfin.dev/sarvam-demo/day-4#extra).** Listen to the [English answer](../public/day-4-reply.wav), then the [separate Hindi memo](../public/day-4-hindi.wav). Four months of backups cost ₹3,320. That’s ₹4,980 less than the ₹8,300 annual plan if four months are enough.
 
-## Day 5 · Local tax exercise
+## [Day 5 · Two questions before you file](https://godfin.dev/sarvam-integration-day5)
 
-[Local version](DAY_5.md) · [Recorded results](../examples/day-5/verified.json)
+[Film version · 3 min 10s](https://godfin.dev/sarvam-demo/day-5) · [English captions](../public/video/godfin-sarvam-day5-film.en.vtt) · [Recorded results](../examples/day-5/verified.json)
 
-Open **Tax rehearsal** in the local app. Choose **Both in 26AS**, then **Try locally**. Check the ₹12,000 entry before adding it to the practice draft. Choose **Second missing**. The credit stays on hold.
+Choose the five-year deposit and February 2023. The old regime now costs ₹5,200 less in this example. Try April and compare. [Fill a practice return](https://godfin.dev/sarvam-integration-day5) in either layout. Pause on any field. [Run GLM-5.3 with a local key](DAY_5.md#watch-the-boxes-fill-in) for a fresh proposal.
+
+### A separate check on the second job
+
+[Compare two ₹12,000 entries](https://godfin.dev/sarvam-integration-day5#check). Pick **Hold it** or **Count it**. Check the employer and save the note. Try a corrected 26AS. Once both records match, approve the change and save the review sheet.
+
+In the [local app](../README.md#run-the-integration-app), choose **Tax rehearsal → Both in 26AS → Try locally**. Check the ₹12,000 entry. Choose **Second missing** and watch the credit stay on hold. **Run Cowork** makes a paid request with [these permissions](DAY_5.md#live-contract-and-limits).
 
 ## On your machine
 

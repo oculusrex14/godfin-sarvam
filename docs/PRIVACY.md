@@ -6,6 +6,8 @@ The website uses saved results and example figures. [Day 1](https://godfin.dev/s
 
 [Day 4](https://godfin.dev/sarvam-integration-day4) plays recordings and shows two fixed bank examples. The contact and voice approvals are part of the story. The website makes no phone calls and has no access to Gmail or a bank. It cannot verify a real payment. No real person’s voice was cloned.
 
+Day 5 uses fixed figures in both tax layouts. They stay inside the page, with no access to your desktop or tax account.
+
 ## Opt-in requests
 
 | Entry | Default | What a new request sends |
@@ -19,7 +21,8 @@ The website uses saved results and example figures. [Day 1](https://godfin.dev/s
 | Day 4 · Family plan | Disabled | Voice Agents receives an approved question or microphone audio. Content Studio receives a separate English memo for the Hindi dub. |
 | Storage offers | Disabled | Fixed requests to Apple and Microsoft India, then three public offers and four fixed requirements to Gemma 4. No personal query or chosen size. |
 | Household check | Disabled | Two fixed plan summaries to Prism. On a likely overlap, one approved Bulbul question to Content Studio. Sharing decisions stay local. |
-| Day 5 app | Disabled | One of two fixed salary and TDS comparisons. A temporary agent uses three local tools. No real documents, portal, tax ID or bank details. |
+| Day 5 · GLM-5.3 | Disabled | One of four fixed salary, deduction and tax payment examples. Only the local app can request a new proposal. No documents or screen capture. |
+| Day 5 · Cowork | Disabled | One of two fixed salary and TDS comparisons. A temporary agent uses three local tools. No real documents, portal, tax ID or bank details. |
 | Optional Day 2 CLI | Offline replay | One approved question and its figures when invoked with `--live` |
 
 Live requests require `SARVAM_DEMO_ENABLED=true` and your own key. The app asks for consent before sending anything to Sarvam. Running a day’s command sends that day’s included examples.
@@ -31,3 +34,7 @@ Clearing the Kannada transcript removes it from the screen. Downloads and any co
 ## Public material
 
 This repository contains the integration app, examples, recordings and selected results. It excludes customer records and private credentials. The [public scope test](../tests/public-scope.test.mjs) checks the file list and selected output fields. [Sarvam Edge](SARVAM_EDGE.md) is a proposed on-device option.
+
+## Practice tax files
+
+The credit check uses fixed figures. Downloads are plain text prepared on your device. No mail client opens. The exercise accepts no taxpayer ID, attachments, bank details or login credentials. A live Cowork run can only ask for the three [practice actions](DAY_5.md#live-contract-and-limits). Nothing signs, submits or pays. Keep any saved files in a location you control.
