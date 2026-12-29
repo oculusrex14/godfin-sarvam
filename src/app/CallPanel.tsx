@@ -41,6 +41,7 @@ export default function CallPanel({ready}: {ready:boolean}) {
           <span>I agree to send {share} to Sarvam. <small>Only the run buttons use my API credits.</small></span></label> :
           <details className="gate setup"><summary>Live calls are off. Set up your own key to run this example.</summary>
             <p>Copy <code>.env.example</code> to <code>.env.local</code>, set <code>SARVAM_API_KEY</code> and <code>SARVAM_DEMO_ENABLED=true</code>, then restart <code>npm run dev</code>. Keep the file private.</p></details>}
+        {day===5 && <a href="/sarvam-demo/cases">Try four money checks · Invoices, salary, UPI and joining bonuses →</a>}
         <RunProof key={"proof-" + day} day={day} />
         <Screen key={day} ready={ready} allowed={ready && consent} />
       </div>

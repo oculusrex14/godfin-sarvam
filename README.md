@@ -1,8 +1,39 @@
-<a href="https://godfin.dev/sarvam-demo/day-5"><img src="public/video/godfin-sarvam-day5-film.poster.webp" alt="GODFIN × Sarvam · Day 5 · Two questions before you file. Watch the film." width="100%"></a>
-
 # GODFIN × Sarvam · Save More Money
 
-**Day 5 · I changed jobs. Which tax option costs less?**
+**A client says your ₹1,00,000 invoice is paid. Your bank shows ₹90,000. Should you chase the other ₹10,000?**
+
+[**Try the four money checks →**](https://godfin.dev/sarvam-demo/cases) · [Five-day roadmap](https://godfin.dev/sarvam-demo) · [Day 5 film](https://godfin.dev/sarvam-demo/day-5#film) · [Run locally](#run-the-integration-app) · [11 Sarvam products](#what-you-can-verify)
+
+GODFIN checks what each record can prove. A bank entry can confirm cash. A tax entry can support withholding. Neither one establishes both. Try changing one piece of evidence at a time. No sign-up, key or personal paperwork required on the website.
+
+## Try it in 60 seconds
+
+1. Open the [freelance invoice](https://godfin.dev/sarvam-demo/cases#invoice). The client reports ₹10,000 withheld as tax deducted at source (TDS). Try **Wrong payer**. The amount matches but the client does not. Diallo prepares a polite Form 16A request in English, Hindi or Kannada.
+2. Select **Matches**. The draft disappears. Now choose **No transfer**. The matching tax entry stays, but the bank can’t confirm ₹90,000. The follow-up changes to a transfer-reference request.
+3. Under **Behind this check**, choose **Remove credit**. A real recorded Sarvam Prism prediction stays on screen, while the evidence that supported it disappears. GODFIN blocks the deduction from that separate Day 4 invoice.
+
+## Four cases you can change
+
+| Open a case | Try this | What to look for |
+| --- | --- | --- |
+| [01 · Freelance invoice](https://godfin.dev/sarvam-demo/cases#invoice) | Toggle cash and TDS independently. | A matching tax credit alone never closes the invoice. Save the appropriate draft without contacting anyone. |
+| [02 · Two Form 16s](https://godfin.dev/sarvam-demo/cases#salary) | Compare **Includes A**, **Left blank** and **Conflicting figure**. | ₹8,55,000 + ₹5,70,000 = ₹14,25,000. Adding the first job twice would show ₹22,80,000. Conflicting amounts stop the calculation. |
+| [03 · Double UPI](https://godfin.dev/sarvam-demo/cases#upi) | Choose **Settled → One order → Bank reversed**. | Two distinct ₹895 payments can justify a draft. A linked reversal withdraws it. Try a repeated alert, a different shop or two credits. |
+| [04 · Joining bonus](https://godfin.dev/sarvam-demo/cases#bonus) | Compare **Day before** with **Cutoff day**, then switch from gross to net. | Under this fictional agreement, receiving ₹1,60,000 and repaying ₹2,00,000 creates a ₹40,000 cash gap. The exact cutoff changes the result. |
+
+**Challenge the AI** loads a deliberately misleading claim and a fixed counterexample. **Show the work** lists the underlying rows and arithmetic. **Save worksheet** downloads the current decision and any draft. **See a saving instead** compares two delivered quotes from Day 4. A ₹600 negotiation only beats the next offer by ₹100. Add ₹150 delivery and even that advantage disappears.
+
+### What runs where
+
+- **Public website** · The four cases run deterministic checks in the browser. The separate replay panels use [recorded Prism results](examples/day-4/payments.json) and [GLM-5.3 tool calls](examples/day-5/form-plan.json). You can deliberately remove a credit or alter a salary and see the checks catch it. No live model runs on the site.
+- **Local app** · Open [the same four cases](http://127.0.0.1:5312/sarvam-demo/cases) after setup. With a local key, expand **Independent review with Sarvam Prism**, approve one built-in example and choose **Ask Prism**. The [server](src/app/api/case-review/route.ts) reconstructs that example, sends one paid classification request and compares it with the rule-based result. Low confidence or disagreement calls for manual review. No model can move money or send a message.
+- **Files and privacy** · Under **Try a sample file**, download a synthetic text template, change a whole-rupee amount or date and load it back. Only the supplied .txt format up to 4 KB is supported. Files stay in the tab. Use fictional data only. A local device voice can read the three certificate drafts when available. Nothing is filed, paid or sent to a contact.
+
+[Case rules, test matrix and privacy boundaries](docs/CASES.md) · [Calculation code](src/app/sarvam-demo/cases/records.ts) · [Automated cases](tests/cases.test.ts) · [Setup](#run-the-integration-app)
+
+## Day 5 · I changed jobs. Which tax option costs less?
+
+<a href="https://godfin.dev/sarvam-demo/day-5#film"><img src="public/video/godfin-sarvam-day5-film.poster.webp" alt="GODFIN × Sarvam · Day 5 · Two questions before you file. Watch the film." width="100%"></a>
 
 In this on-time salary example, the new regime looks cheaper. GODFIN finds a deposit you already recorded and asks two questions. Is it a five-year tax saver? When did the bank approve the electric car loan? Choose the **five-year tax saver** and **February 2023**. The old regime costs **₹5,200 less** in this example. Try April and the answer changes.
 
@@ -128,6 +159,19 @@ npm run dev
 ```
 
 Open [127.0.0.1:5312](http://127.0.0.1:5312). Choose **Voice companion** to play the two requests. Choose **Tax rehearsal**, answer two questions and click **Fill** for a recorded draft. With the server key enabled and consent checked, **Run GLM-5.3 live** makes one paid model request. The separate **Try locally** and **Run Cowork** buttons check the employer credits.
+
+### Verify the four cases offline
+
+From the repository root, after `npm ci`, run the focused tests or the full local CI sequence. Neither requires a paid provider request.
+
+```sh
+node --import tsx --test tests/cases.test.ts
+npm run verify
+```
+
+The focused suite covers the six invoice combinations, three salary states, payment status and purchase combinations, the date cutoff, sample parsing, response tampering and the route’s consent checks. It substitutes a test response for Prism. The live provider path requires a separate opt-in.
+
+### Optional live calls
 
 **For live checks**, set `SARVAM_DEMO_ENABLED=true` and your own `SARVAM_API_KEY` in `.env.local`. Restart the server. Select a day, read the data notice, tick consent and run an action. Sarvam charges the configured account at [its published rates](https://docs.sarvam.ai/api/getting-started/pricing). Each result lists the requests sent to Sarvam.
 

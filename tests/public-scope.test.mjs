@@ -9,6 +9,9 @@ const text = path => readFileSync(new URL(path, root), "utf8");
 test("only approved Sarvam integration app files are tracked", () => {
   const paths = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
   const allowed = new Set([
+    "src/app/sarvam-demo/cases/page.tsx", "src/app/sarvam-demo/cases/CaseDesk.tsx",
+    "src/app/sarvam-demo/cases/records.ts", "src/app/sarvam-demo/cases/review.ts",
+    "src/app/sarvam-demo/cases/Replay.tsx", "src/app/sarvam-demo/cases/cases.css", "src/app/api/case-review/route.ts", "tests/cases.test.ts",
     "src/app/TaxWalk.tsx", "src/app/form-practice.ts", "src/app/form-practice.css",
     "src/lib/tax-plan.ts", "src/app/api/practice-plan/route.ts",
     "examples/day-5/form-plan.json", "tests/practice-plan.test.ts",
