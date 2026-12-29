@@ -1,6 +1,6 @@
 # GODFIN × Sarvam · Save More Money
 
-[**Try GODFIN with Diallo**](https://godfin.dev/try) · [Watch all five days in 2:17](https://godfin.dev/video/godfin-sarvam-walkthrough.mp4) · [English captions](https://godfin.dev/video/godfin-sarvam-walkthrough.en.vtt) · [Run the integration app locally](#run-the-integration-app)
+[**Try GODFIN with Diallo**](https://godfin.dev/try) · [Watch the five-day film · 4:31](https://godfin.dev/video/godfin-sarvam-walkthrough.mp4) · [English captions](https://godfin.dev/video/godfin-sarvam-walkthrough.en.vtt) · [Run the integration app locally](#run-the-integration-app)
 
 Say **“I paid 280 rupees for lunch.”** Review the draft, add it and see what is left for food. GODFIN uses Sarvam to understand the input. The ledger calculates how the decision changes your budget and net worth.
 
@@ -10,6 +10,18 @@ Say **“I paid 280 rupees for lunch.”** Review the draft, add it and see what
 2. With a key, choose **Speak an expense**. Record the sentence above, stop and select **Transcribe audio**. Dictate returns editable text. Select **Review drafts** for a Sarvam 105B proposal. Check ₹280, Debit, Food & Dining and the example savings account before choosing **Add Transaction**.
 3. Check the July household. Spending goes from ₹11,000 to ₹11,280. That leaves ₹32,720 from ₹44,000 income. Food has ₹1,720 left from ₹12,000 and net worth moves from ₹88,300 to ₹88,020.
 4. Open **Tax guidance**. Choose **5-year tax saver** and **February 2023**. Ask “Which regime costs less?” by voice or select the question. With a key, **Hear answer** plays Diallo’s explanation. Open the slab breakdown to verify why the old regime costs ₹5,200 less in this particular educational case.
+
+### Follow the film
+
+| Start | What to watch for |
+| --- | --- |
+| 0:30 · Invoices | Hear the Hindi total, check a bill and see how a ₹4,000 payment changes the balance. |
+| 1:05 · Ask Diallo | Drag the renewal slider through the ten-month tie. See how much you could set aside at four months. |
+| 1:53 · Voice entry | Review the lunch draft, check the remaining food budget and catch a duplicate subscription. |
+| 2:32 · Sauda | Listen to the Kannada rehearsal. Compare both delivered prices to see what switching would save. |
+| 3:11 · Tax guidance | Change the loan date and check both employers’ credits. The possible refund already includes the regime difference. |
+
+The film uses animated reconstructions of the interface, sample records and recorded voice examples. The supplier exchange is a rehearsal. In the trial you can record your own expense, check the draft and try the same decisions yourself.
 
 **Without a key**, choose **Add a sample by hand** and edit the ₹120 café entry. Or open **Sarvam review** for the recorded lunch note. Try four months of storage at ₹830 versus the ₹8,300 annual offer. If you can stop after month four, paying monthly costs ₹4,980 less. At ten months they tie. Plan the difference toward a goal, then decide whether to record a sample deposit.
 
