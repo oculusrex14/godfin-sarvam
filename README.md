@@ -1,10 +1,29 @@
 # GODFIN × Sarvam · Save More Money
 
+[**Try GODFIN with Diallo**](https://godfin.dev/try) · [Watch all five days in 2:17](https://godfin.dev/video/godfin-sarvam-walkthrough.mp4) · [English captions](https://godfin.dev/video/godfin-sarvam-walkthrough.en.vtt) · [Run the integration app locally](#run-the-integration-app)
+
+Say **“I paid 280 rupees for lunch.”** Review the draft, add it and see what is left for food. GODFIN uses Sarvam to understand the input. The ledger calculates how the decision changes your budget and net worth.
+
+## Try the household in one minute
+
+1. Open [the trial](https://godfin.dev/try). Enter your own [Sarvam key](https://dashboard.sarvam.ai/) for live requests or choose **Explore without a key**. No GODFIN account is required. Use fictional data.
+2. With a key, choose **Speak an expense**. Record the sentence above, stop and select **Transcribe audio**. Dictate returns editable text. Select **Review drafts** for a Sarvam 105B proposal. Check ₹280, Debit, Food & Dining and the example savings account before choosing **Add Transaction**.
+3. Check the July household. Spending goes from ₹11,000 to ₹11,280. That leaves ₹32,720 from ₹44,000 income. Food has ₹1,720 left from ₹12,000 and net worth moves from ₹88,300 to ₹88,020.
+4. Open **Tax guidance**. Choose **5-year tax saver** and **February 2023**. Ask “Which regime costs less?” by voice or select the question. With a key, **Hear answer** plays Diallo’s explanation. Open the slab breakdown to verify why the old regime costs ₹5,200 less in this particular educational case.
+
+**Without a key**, choose **Add a sample by hand** and edit the ₹120 café entry. Or open **Sarvam review** for the recorded lunch note. Try four months of storage at ₹830 versus the ₹8,300 annual offer. If you can stop after month four, paying monthly costs ₹4,980 less. At ten months they tie. Plan the difference toward a goal, then decide whether to record a sample deposit.
+
+**Five-day lab** lets you try the invoice, payment note, translation, renewal image, duplicate check, voice session, Hindi dub and practice tax tools. Live actions send your key and the selected input through GODFIN to Sarvam and can use credits. Some tools need extra provider access. Voice Agents needs your committed agent and workspace details. The supplier conversation is a replay. No phone call, payment or filing takes place. [Data handling and reset](docs/PRIVACY.md)
+
+The hosted trial uses GODFIN’s dashboard and a tab-local sample ledger. This repository contains the standalone integration app, runnable examples and recorded results. Follow the setup below to reproduce the individual Sarvam calls locally.
+
+## Four more ways to test GODFIN
+
 **A client says your ₹1,00,000 invoice is paid. Your bank shows ₹90,000. Should you chase the other ₹10,000?**
 
 [**Try the four money checks →**](https://godfin.dev/sarvam-demo/cases) · [Five-day roadmap](https://godfin.dev/sarvam-demo) · [Day 5 film](https://godfin.dev/sarvam-demo/day-5#film) · [Run locally](#run-the-integration-app) · [11 Sarvam products](#what-you-can-verify)
 
-GODFIN checks what each record can prove. A bank entry can confirm cash. A tax entry can support withholding. Neither one establishes both. Try changing one piece of evidence at a time. No sign-up, key or personal paperwork required on the website.
+GODFIN checks what each record can prove. A bank entry can confirm cash. A tax entry can support withholding. Neither one establishes both. Try changing one piece of evidence at a time. The four cases work without a key, sign-up or personal paperwork.
 
 ## Try it in 60 seconds
 
@@ -25,7 +44,7 @@ GODFIN checks what each record can prove. A bank entry can confirm cash. A tax e
 
 ### What runs where
 
-- **Public website** · The four cases run deterministic checks in the browser. The separate replay panels use [recorded Prism results](examples/day-4/payments.json) and [GLM-5.3 tool calls](examples/day-5/form-plan.json). You can deliberately remove a credit or alter a salary and see the checks catch it. No live model runs on the site.
+- **Public website** · The four cases run deterministic checks in the browser. The separate replay panels use [recorded Prism results](examples/day-4/payments.json) and [GLM-5.3 tool calls](examples/day-5/form-plan.json). You can deliberately remove a credit or alter a salary and see the checks catch it. These four hosted cases use recorded results. The separate [trial](https://godfin.dev/try) supports live requests.
 - **Local app** · Open [the same four cases](http://127.0.0.1:5312/sarvam-demo/cases) after setup. With a local key, expand **Independent review with Sarvam Prism**, approve one built-in example and choose **Ask Prism**. The [server](src/app/api/case-review/route.ts) reconstructs that example, sends one paid classification request and compares it with the rule-based result. Low confidence or disagreement calls for manual review. No model can move money or send a message.
 - **Files and privacy** · Under **Try a sample file**, download a synthetic text template, change a whole-rupee amount or date and load it back. Only the supplied .txt format up to 4 KB is supported. Files stay in the tab. Use fictional data only. A local device voice can read the three certificate drafts when available. Nothing is filed, paid or sent to a contact.
 

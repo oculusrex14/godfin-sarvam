@@ -1,6 +1,14 @@
 # Data handling
 
-## Hosted examples
+## Hosted trial at [godfin.dev/try](https://godfin.dev/try)
+
+The household and tax case use fictional records. Explore without a key to edit the sample ledger or listen to recordings. The microphone is optional. Use made-up details, avoid other people’s voices and never upload a real financial document.
+
+Live actions can use Sarvam credits. Your browser sends the key in a request header to GODFIN’s trial server, which uses it for requests to Sarvam. Depending on the action, input can include a recording, editable transcript, question, selected text, image, practice records or workspace identifiers. Diallo uses your spoken question to select a supported explanation. The tax calculation runs in the app.
+
+The app holds your key in tab memory. **Manage key → Remove key** clears it. **Reset** or reload clears the key and the temporary household. These actions cannot undo a provider charge, delete a completed dub or erase data already received by the provider. Check the provider account before retrying an interrupted paid job. A Voice Agents test uses one web session with your own configured agent. No outbound phone call is placed.
+
+## Hosted recorded examples
 
 The website uses saved results and example figures. [Day 1](https://godfin.dev/sarvam-integration-day1) includes a [public sample invoice](../public/sarvam-demo/featured-bill-SOURCE.txt). [Day 2](https://godfin.dev/sarvam-integration-day2) uses prepared questions. Day 3 uses a saved receipt.
 
@@ -8,7 +16,7 @@ The website uses saved results and example figures. [Day 1](https://godfin.dev/s
 
 Day 5 uses fixed figures in both tax layouts. They stay inside the page, with no access to your desktop or tax account.
 
-## Opt-in requests
+## Opt-in requests in the local integration app
 
 | Entry | Default | What a new request sends |
 | --- | --- | --- |
@@ -25,7 +33,7 @@ Day 5 uses fixed figures in both tax layouts. They stay inside the page, with no
 | Day 5 · Cowork | Disabled | One of two fixed salary and TDS comparisons. A temporary agent uses three local tools. No real documents, portal, tax ID or bank details. |
 | Optional Day 2 CLI | Offline replay | One approved question and its figures when invoked with `--live` |
 
-Live requests require `SARVAM_DEMO_ENABLED=true` and your own key. The app asks for consent before sending anything to Sarvam. Running a day’s command sends that day’s included examples.
+In the local app, live requests require `SARVAM_DEMO_ENABLED=true` and your own key. The app asks for consent before sending anything to Sarvam. Running a day’s command sends that day’s included examples.
 
 Run the app only on your own computer. Keep your key private. Repeated clicks can incur charges. Revoke any exposed key.
 
